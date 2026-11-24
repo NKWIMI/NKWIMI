@@ -15,7 +15,7 @@
 - 🌍 Software developer from the **DR Congo**, now based in **South Korea**
 - 🎓 **M.S. in Applied Artificial Intelligence** (Digital Innovation), Hanyang University ERICA — **GPA 4.00/4.00**, KOICA full scholarship
 - 💼 Web application developer at **PROCLADE Congo** since 2021 (Python / Django)
-- 📄 Co-author of **10 research papers** in computer vision, predictive modelling and explainable AI (XAI)
+- 📄 Co-author of **11 research papers** (8 peer-reviewed, incl. *Scientific African* and 2 IEEE conference papers) in computer vision, predictive modelling and explainable AI (XAI)
 - 👨‍🏫 University teaching assistant in programming, software engineering and databases since 2017
 - 🔭 Open to **software developer / AI engineer** roles in Korea
 - 🤖 I build **AI applications end to end**: a tomato quality-inspection web app with a CNN I trained, and a health app whose assistant answers from official WHO/CDC documents (**RAG**) with cited sources
@@ -132,16 +132,22 @@ A web application that keeps land records **transparent and tamper-resistant**, 
 
 ### 📚 Research (co-author)
 
-- **An Explainable Hybrid GraphRAG Framework for Diabetes Risk Stratification** — *accepted at IEEE WiMob 2026*
-- Explainable AI (XAI) for Obesity Prediction: An Optimized MLP Approach with SHAP Interpretability
-- Deep Learning-Enhanced Automatic License Plate Recognition: A CNN-Based Framework for Real-Time Traffic Management
-- Enhancing the Robustness of Computer Vision Models to Adversarial Perturbations Using Multi-Scale Attention Mechanisms
-- A Cost-Aware Comparative Study of Deep Learning Models for Industrial Tomato Quality Grading
-- AI-Generated Sneaker Detection: Leveraging GANs and CNNs for Image Classification
-- Multi-Model Optimization for Telecom Churn Prediction
-- A Hybrid Approach to Vehicle Price Prediction: Combining PCA and Supervised Learning
-- Contrasting Classical and Symbolic Approaches to Classification in Data Warehousing Systems
-- Strengthening Electoral Trust in the DRC: A Multimodal Biometric and RFID Voting Prototype
+**Peer-reviewed**
+
+- **An Explainable Hybrid GraphRAG Framework for Diabetes Risk Stratification** — *IEEE WiMob 2026* · DOI: [10.1109/WiMob70978.2026.11778003](https://doi.org/10.1109/WiMob70978.2026.11778003)
+- **A Cost-Aware Comparative Study of Deep Learning Models for Industrial Tomato Quality Grading** — *Scientific African* (Elsevier), 2026 · DOI: [10.1016/j.sciaf.2026.e03454](https://doi.org/10.1016/j.sciaf.2026.e03454)
+- Strengthening Electoral Trust in the DRC: Evidence from a Multimodal Biometric and RFID Voting Prototype — *Journal of Cultural Analysis and Social Change*, 2026 · DOI: [10.64753/jcasc.v11i1.4758](https://doi.org/10.64753/jcasc.v11i1.4758)
+- AI-Powered Early Warning Systems for Resource-Constrained Schools: A Lightweight Machine Learning Framework for Predicting Student Performance — *IEEE GCET 2025* · DOI: [10.1109/gcet68529.2025.11450684](https://doi.org/10.1109/gcet68529.2025.11450684)
+- Enhancing the Robustness of Computer Vision Models to Adversarial Perturbations Using Multi-Scale Attention Mechanisms — *IJISRT*, 2025 · DOI: [10.38124/ijisrt/25apr2118](https://doi.org/10.38124/ijisrt/25apr2118)
+- AI-Generated Sneaker Detection: Leveraging GANs and CNNs for Image Classification — *IJISRT*, 2025 · DOI: [10.38124/ijisrt/25apr1963](https://doi.org/10.38124/ijisrt/25apr1963)
+- Explainable AI (XAI) for Obesity Prediction: An Optimized MLP Approach with SHAP Interpretability — *IJISRT*, 2025 · DOI: [10.38124/ijisrt/25apr1962](https://doi.org/10.38124/ijisrt/25apr1962)
+- Multi-Model Optimization for Telecom Churn Prediction — *IJFMR*, 2025 · DOI: [10.36948/ijfmr.2025.v07i02.41263](https://doi.org/10.36948/ijfmr.2025.v07i02.41263)
+
+**Preprints**
+
+- Deep Learning-Enhanced Automatic License Plate Recognition: A CNN-Based Framework for Real-Time Traffic Management — *Zenodo*, 2025 · DOI: [10.5281/zenodo.15657392](https://doi.org/10.5281/zenodo.15657392)
+- A Hybrid Approach to Vehicle Price Prediction: Combining PCA and Supervised Learning — *Zenodo*, 2025 · DOI: [10.5281/zenodo.15657326](https://doi.org/10.5281/zenodo.15657326)
+- Contrasting Classical and Symbolic Approaches to Classification in Data Warehousing Systems — *Zenodo*, 2025 · DOI: [10.5281/zenodo.15657368](https://doi.org/10.5281/zenodo.15657368)
 
 📖 Full list on [ORCID](https://orcid.org/0009-0008-9836-5863)
 
