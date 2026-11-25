@@ -13,7 +13,7 @@
 ### 🧑‍💻 About me
 
 - 🌍 Software developer from the **DR Congo**, now based in **South Korea**
-- 🎓 **M.S. in Applied Artificial Intelligence** (Digital Innovation), Hanyang University ERICA — **GPA 4.00/4.00**, KOICA full scholarship
+- 🎓 **M.S. in Applied Artificial Intelligence** (Digital Innovation), Hanyang University ERICA — **GPA 4.0/4.5**, KOICA full scholarship
 - 💼 Web application developer at **PROCLADE Congo** since 2021 (Python / Django)
 - 📄 Co-author of **11 research papers** (8 peer-reviewed, incl. *Scientific African* and 2 IEEE conference papers) in computer vision, predictive modelling and explainable AI (XAI)
 - 👨‍🏫 University teaching assistant in programming, software engineering and databases since 2017
