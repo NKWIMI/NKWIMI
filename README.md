@@ -17,7 +17,7 @@
 - 💼 Web application developer at **PROCLADE Congo** since 2021 (Python / Django)
 - 📄 Co-author of **11 research papers** (8 peer-reviewed, incl. *Scientific African* and 2 IEEE conference papers) in computer vision, predictive modelling and explainable AI (XAI)
 - 👨‍🏫 University teaching assistant in programming, software engineering and databases since 2017
-- 🔭 Open to **software developer / AI engineer** roles in Korea
+- 🔭 Open to **software developer / AI engineer** roles worldwide: based in Korea, open to relocation and remote work
 - 🤖 I build **AI applications end to end**: a tomato quality-inspection web app with a CNN I trained, and a health app whose assistant answers from official WHO/CDC documents (**RAG**) with cited sources
 - 🌱 Currently learning: running AI in production at scale (monitoring, CI/CD) and publishing apps on Google Play
 - 🗣️ French (native) · English (professional) · Korean (basic)
