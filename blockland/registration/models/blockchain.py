@@ -108,7 +108,7 @@ class Block(models.Model):
             return None, False
 
     def get_absolute_url(self):
-        return reverse('block_detail', kwargs={'pk': self.pk})
+        return reverse('blockchain:block_detail', kwargs={'height': self.height})
 
     @property
     def short_hash(self):
@@ -211,7 +211,7 @@ class BlockchainTransaction(models.Model):
             return None, False
 
     def get_absolute_url(self):
-        return reverse('transaction_detail', kwargs={'pk': self.pk})
+        return reverse('blockchain:transaction_detail', kwargs={'tx_hash': self.tx_hash})
 
     @property
     def short_tx_hash(self):
@@ -227,3 +227,14 @@ class BlockchainTransaction(models.Model):
     def short_recipient(self):
         """Return truncated recipient address for display"""
         return f"{self.recipient[:8]}...{self.recipient[-4:]}" if self.recipient else ""
+
+class ExplorerSyncState(models.Model):
+    """How far the block explorer has scanned a public network for this
+    contract's events (on the local chain the explorer imports every block)."""
+    network = models.CharField(max_length=40, unique=True)
+    contract_address = models.CharField(max_length=42)
+    last_block = models.BigIntegerField()
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.network} {self.contract_address} @ {self.last_block}"

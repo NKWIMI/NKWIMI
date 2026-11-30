@@ -459,7 +459,9 @@ class Transfer(models.Model):
         # Check for active transfers for the same parcel
         active_transfers = Transfer.objects.filter(
             parcel=self.parcel,
-            status__in=[self.PENDING, self.SENDER_APPROVED, self.RECIPIENT_APPROVED, self.COMPLETED]
+            # COMPLETED transfers are history, not active; counting them would
+            # block a parcel from ever being transferred a second time.
+            status__in=[self.PENDING, self.SENDER_APPROVED, self.RECIPIENT_APPROVED]
         )
         
         if active_transfers.exists():
@@ -475,53 +477,61 @@ class Transfer(models.Model):
         if not self.expires_at and self.status == self.PENDING:
             self.expires_at = timezone.now() + timezone.timedelta(days=7)
         
-        # Auto-complete if both parties approve
-        if self.sender_approved and self.recipient_approved and self.status != self.COMPLETED:
-            self.status = self.COMPLETED
-            self.completed_at = timezone.now()
-        
+        # NOTE: no auto-complete here. COMPLETED is only set by approve_by_recipient()
+        # after the on-chain acceptTransfer() succeeded.
+
         super().save(*args, **kwargs)
         self.sync_to_couchdb()
 
+    # Approval order matches the contract: the sender approves first, then the
+    # recipient accepts, which calls acceptTransfer() on chain (only the nominee
+    # can do that). The transfer becomes COMPLETED only once that call succeeded.
+
     def approve_by_sender(self):
-        """Approve transfer by sender"""
-        if self.status not in [self.PENDING, self.RECIPIENT_APPROVED]:
+        """Approve transfer by sender (off-chain step; must come first)."""
+        if self.status != self.PENDING:
             raise ValueError("Transfer cannot be approved by sender at this time")
-        
+
         if self.sender_approved:
             raise ValueError("Sender has already approved this transfer")
-        
+
         self.sender_approved = True
         self.sender_approved_at = timezone.now()
-        
-        if self.recipient_approved:
-            self.status = self.COMPLETED
-            self.completed_at = timezone.now()
-        else:
-            self.status = self.SENDER_APPROVED
-        
+        self.status = self.SENDER_APPROVED
+
         self.save()
         self._create_transfer_history("Approved by sender")
 
-    def approve_by_recipient(self):
-        """Approve transfer by recipient"""
-        if self.status not in [self.PENDING, self.SENDER_APPROVED]:
-            raise ValueError("Transfer cannot be approved by recipient at this time")
-        
+    def approve_by_recipient(self, tx_hash):
+        """Record the recipient's acceptance AFTER acceptTransfer succeeded on chain.
+
+        Marks the transfer COMPLETED and moves the parcel to the recipient in one
+        database transaction.
+        """
+        from django.db import transaction
+
+        if self.status != self.SENDER_APPROVED or not self.sender_approved:
+            raise ValueError("Transfer cannot be accepted by recipient at this time")
+
         if self.recipient_approved:
             raise ValueError("Recipient has already approved this transfer")
-        
-        self.recipient_approved = True
-        self.recipient_approved_at = timezone.now()
-        
-        if self.sender_approved:
+
+        if not tx_hash:
+            raise ValueError("A blockchain transaction hash is required to complete the transfer")
+
+        now = timezone.now()
+        with transaction.atomic():
+            self.recipient_approved = True
+            self.recipient_approved_at = now
             self.status = self.COMPLETED
-            self.completed_at = timezone.now()
-        else:
-            self.status = self.RECIPIENT_APPROVED
-        
-        self.save()
-        self._create_transfer_history("Approved by recipient")
+            self.completed_at = now
+            self.transaction_hash = tx_hash
+            self.save()
+
+            self.parcel.owner = self.recipient
+            self.parcel.save()
+
+            self._create_transfer_history("Accepted by recipient and completed on blockchain")
 
     def complete_transfer(self, user):
         """Complete the transfer on blockchain (called when both parties approve)"""
@@ -591,9 +601,9 @@ class Transfer(models.Model):
     def can_be_approved_by(self, user):
         """Check if user can approve this transfer"""
         if user == self.sender:
-            return not self.sender_approved and self.status in [self.PENDING, self.RECIPIENT_APPROVED]
+            return not self.sender_approved and self.status == self.PENDING
         elif user == self.recipient:
-            return not self.recipient_approved and self.status in [self.PENDING, self.SENDER_APPROVED]
+            return not self.recipient_approved and self.status == self.SENDER_APPROVED
         return False
 
     def can_be_canceled_by(self, user):
@@ -629,7 +639,7 @@ class Transfer(models.Model):
         """Sync transfer data to CouchDB"""
         from .utils import get_couchdb_connection
         db = get_couchdb_connection()
-        if db:
+        if db is not None:
             transfer_doc = {
                 'type': 'transfer',
                 'postgres_id': self.id,
@@ -678,7 +688,7 @@ class Transfer(models.Model):
         """Override delete to also remove from CouchDB"""
         from .utils import get_couchdb_connection
         db = get_couchdb_connection()
-        if db and self.couchdb_id:
+        if db is not None and self.couchdb_id:
             try:
                 doc = db[self.couchdb_id]
                 db.delete(doc)
@@ -725,7 +735,7 @@ class TransferHistory(models.Model):
     def sync_to_couchdb(self):
         from .utils import get_couchdb_connection
         db = get_couchdb_connection()
-        if db:
+        if db is not None:
             history_doc = {
                 'type': 'transfer_history',
                 'postgres_id': self.id,
@@ -788,7 +798,7 @@ class PendingTransfer(models.Model):
     def sync_to_couchdb(self):
         from .utils import get_couchdb_connection
         db = get_couchdb_connection()
-        if db:
+        if db is not None:
             pending_doc = {
                 'type': 'pending_transfer',
                 'postgres_id': self.transfer_id,

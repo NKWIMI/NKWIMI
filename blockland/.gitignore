@@ -18,3 +18,15 @@ logs/
 staticfiles/
 blockchain/artifacts/
 blockchain/cache/
+
+# Database copies and backups (contain user data and wallet keys)
+*.sqlite3*
+*.bak-*
+*.bak.*
+
+# Uploaded/sample personal documents
+/contracts/
+
+# Tooling
+.coverage
+htmlcov/

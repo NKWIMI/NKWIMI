@@ -1,0 +1,267 @@
+{% extends "core/docs/_shell.html" %}
+{% block docs_title %}문서 - Blockland{% endblock %}
+
+{% block docs %}
+<div class="row g-4 py-3">
+    <aside class="col-lg-3 d-none d-lg-block">
+        <nav class="docs-nav card shadow-sm" id="docs-nav" aria-label="문서 목차">
+            <div class="card-header fw-semibold">이 페이지의 내용</div>
+            <div class="list-group list-group-flush py-2">
+                <a class="list-group-item list-group-item-action" href="#overview">개요</a>
+                <a class="list-group-item list-group-item-action" href="#accounts">내 계정</a>
+                <a class="list-group-item list-group-item-action sub" href="#wallet">내 지갑</a>
+                <a class="list-group-item list-group-item-action sub" href="#verification">신원 확인</a>
+                <a class="list-group-item list-group-item-action" href="#parcels">토지(필지)</a>
+                <a class="list-group-item list-group-item-action" href="#transfers">토지 이전하기</a>
+                <a class="list-group-item list-group-item-action sub" href="#transfer-steps">단계별 안내</a>
+                <a class="list-group-item list-group-item-action sub" href="#transfer-statuses">상태</a>
+                <a class="list-group-item list-group-item-action sub" href="#transfer-stop">취소 또는 거절</a>
+                <a class="list-group-item list-group-item-action" href="#verify">기록 확인하기</a>
+                <a class="list-group-item list-group-item-action" href="#staff">등기소 직원용</a>
+                <a class="list-group-item list-group-item-action" href="#developers">개발자용</a>
+                <a class="list-group-item list-group-item-action" href="#troubleshooting">문제 해결</a>
+            </div>
+        </nav>
+    </aside>
+
+    <div class="col-lg-9">
+        <header class="mb-4">
+            <h1 class="mb-2">Blockland 문서</h1>
+            <p class="lead text-body-secondary mb-0">Blockland에서 토지 기록, 소유권, 이전이 어떻게 처리되는지 소유자, 등기소 직원, 개발자를 위해 설명합니다.</p>
+        </header>
+
+        <details class="card shadow-sm mb-4 d-lg-none">
+            <summary class="card-header fw-semibold">이 페이지의 내용</summary>
+            <div class="list-group list-group-flush">
+                <a class="list-group-item list-group-item-action" href="#overview">개요</a>
+                <a class="list-group-item list-group-item-action" href="#accounts">내 계정</a>
+                <a class="list-group-item list-group-item-action" href="#parcels">토지(필지)</a>
+                <a class="list-group-item list-group-item-action" href="#transfers">토지 이전하기</a>
+                <a class="list-group-item list-group-item-action" href="#verify">기록 확인하기</a>
+                <a class="list-group-item list-group-item-action" href="#staff">등기소 직원용</a>
+                <a class="list-group-item list-group-item-action" href="#developers">개발자용</a>
+                <a class="list-group-item list-group-item-action" href="#troubleshooting">문제 해결</a>
+            </div>
+        </details>
+
+        <section id="overview" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-map-marked-alt me-2 text-primary"></i>개요</h2>
+                <p>Blockland는 토지 등기 시스템입니다. 모든 토지에는 식별번호(예: <code>LOT05</code>)와 소유자가 있습니다. 소유권은 두 곳에 기록됩니다.</p>
+                <ul>
+                    <li><strong>Blockland 웹사이트</strong>에는 면적, 위치, 문서, 이력 등 토지의 세부 정보가 저장됩니다.</li>
+                    <li><strong>블록체인 스마트 계약</strong>에는 각 토지의 소유자가 기록됩니다. 블록체인 기록은 나중에 수정하거나 삭제할 수 없으므로, 누구나 등기소 모르게 소유권이 바뀌지 않았는지 확인할 수 있습니다.</li>
+                </ul>
+                <p>계약서 같은 증빙 문서는 IPFS에 저장할 수 있습니다. 블록체인은 문서의 각 버전에 대한 지문(해시)을 보관하므로, 이후 문서가 바뀌면 이를 알아낼 수 있습니다.</p>
+                <div class="alert alert-info mb-0">
+                    <i class="fas fa-info-circle me-1"></i>
+                    <strong>가장 중요한 규칙:</strong> 토지의 현재 소유자만 이전을 시작할 수 있으며, 새 소유자가 직접 수락해야 합니다. 이 규칙은 웹사이트뿐 아니라 블록체인이 강제합니다.
+                    블록체인이 처음이신가요? <a href="{% url 'info:how_it_works' %}">작동 방식</a>을 참고하세요.
+                </div>
+            </div>
+        </section>
+
+        <section id="accounts" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-user-circle me-2 text-primary"></i>내 계정</h2>
+                <p>계정은 등기소 직원이 만들며, 일반 회원가입은 없습니다. 계정이 준비되면 사용자 이름을 받게 되고, 다음을 할 수 있습니다.</p>
+                <ul>
+                    <li>사용자 이름과 비밀번호로 <a href="{% url 'auth:login' %}">로그인</a>합니다.</li>
+                    <li>비밀번호를 잊었다면 <a href="{% url 'auth:password_reset' %}">비밀번호 재설정</a> 페이지에서 재설정합니다.</li>
+                    {% if user.is_authenticated %}
+                    <li><a href="{% url 'profile:profile_detail' %}">프로필</a>에서 내 정보를 확인하고, <a href="{% url 'profile:user_dashboard' %}">대시보드</a>에서 내 토지와 이전 내역을 봅니다.</li>
+                    {% else %}
+                    <li>로그인한 뒤 프로필에서 내 정보를 확인하고, 대시보드에서 내 토지와 이전 내역을 봅니다.</li>
+                    {% endif %}
+                </ul>
+
+                <h3 id="wallet" class="docs-section">내 지갑</h3>
+                <p>모든 계정에는 <strong>블록체인 지갑</strong>이 자동으로 만들어집니다. 지갑 주소(<code>0x</code>로 시작)는 프로필에 표시되며, 블록체인이 나를 식별하는 정보입니다. 블록체인에서 토지는 사용자 이름이 아니라 지갑 주소에 속합니다.</p>
+                <p>이전을 승인하거나 수락할 때 Blockland가 대신 블록체인 거래에 서명하므로, 지갑을 직접 다룰 필요가 없습니다.</p>
+
+                <h3 id="verification" class="docs-section">신원 확인</h3>
+                <p>직원은 신분증 사본과 함께 계정을 만듭니다. 직원이 이를 검토한 뒤 계정을 <strong>확인됨</strong>으로 표시합니다. 확인 여부는 프로필과 등기 기록에 표시됩니다.</p>
+            </div>
+        </section>
+
+        <section id="parcels" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-layer-group me-2 text-primary"></i>토지(필지)</h2>
+                <p>
+                    {% if user.is_authenticated %}<a href="{% url 'parcel:parcel_list' %}">내 토지</a>{% else %}<strong>내 토지</strong>{% endif %}
+                    페이지에는 내가 소유한 토지가 표시됩니다. 토지를 열면 다음을 볼 수 있습니다.
+                </p>
+                <ul>
+                    <li>토지의 <strong>식별번호, 면적, 위치</strong></li>
+                    <li><strong>소유자 주소</strong>: 블록체인에서 이 토지를 소유한 지갑</li>
+                    <li><strong>메타데이터 이력</strong>: 토지 문서의 모든 버전(최신순), 각 버전의 IPFS 해시와 날짜</li>
+                    <li><strong>거래 해시</strong>: 토지를 등록한 블록체인 거래. <a href="{% url 'blockchain-explorer' %}">블록 탐색기</a>에서 조회할 수 있습니다.</li>
+                </ul>
+                <p>토지 페이지에서는 온라인 기록으로 연결되는 QR 코드가 담긴 증명서를 <strong>인쇄</strong>할 수도 있습니다.</p>
+
+                <h3>새 토지 등록</h3>
+                <p>새 토지는 등기소 직원이 등록합니다. 직원이 식별번호, 면적, 소유자를 입력하고 증빙 문서를 첨부하면, 토지가 소유자의 지갑 이름으로 블록체인에 기록됩니다. 같은 식별번호는 한 번만 등록할 수 있습니다.</p>
+
+                <h3>동결된 토지</h3>
+                <p>등기소는 분쟁 중이거나 법원 명령이 있을 때 토지를 <strong>동결</strong>할 수 있습니다. 동결된 토지는 이전할 수 없으며, 동결은 블록체인이 강제합니다. 토지의 동결과 해제는 등기소 직원만 할 수 있습니다.</p>
+            </div>
+        </section>
+
+        <section id="transfers" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-exchange-alt me-2 text-primary"></i>토지 이전하기</h2>
+                <p>이전은 토지를 현재 소유자(<strong>보내는 사람</strong>)에게서 다른 사람(<strong>받는 사람</strong>)에게 넘기는 것입니다. 받는 사람에게도 Blockland 계정이 있어야 합니다. 이전은 항상 다음 순서로 세 단계를 거칩니다.</p>
+
+                <div class="docs-flow my-3" role="img" aria-label="보내는 사람이 이전을 시작하고 승인한 뒤, 받는 사람이 수락하면 이전이 완료됩니다">
+                    <div class="stage"><strong>1. 시작</strong><small>보내는 사람</small></div>
+                    <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+                    <div class="stage"><strong>2. 승인</strong><small>보내는 사람</small></div>
+                    <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+                    <div class="stage"><strong>3. 수락</strong><small>받는 사람</small></div>
+                    <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+                    <div class="stage border-success"><strong class="text-success">완료</strong><small>새 소유자 기록됨</small></div>
+                </div>
+
+                <h3 id="transfer-steps" class="docs-section">단계별 안내</h3>
+                <ol class="docs-steps">
+                    <li>
+                        <strong>보내는 사람이 이전을 시작합니다.</strong>
+                        {% if user.is_authenticated %}<a href="{% url 'transfer:transfer_create' %}">새 이전</a>{% else %}<strong>이전 → 새 이전</strong>{% endif %}으로 이동해 내 토지 중 하나와 받는 사람을 고르고, 필요한 조건을 적고, 계약서가 있으면 첨부합니다.
+                        Blockland는 내가 실제로 그 토지를 소유하고 있는지 블록체인에서 확인한 뒤, 대기 중인 이전을 블록체인에 기록합니다.
+                    </li>
+                    <li>
+                        <strong>보내는 사람이 승인합니다.</strong>
+                        이전을 열고 승인을 확인합니다. 마음을 바꿀 수 있는 마지막 기회이며, 승인한 뒤에는 받는 사람의 수락을 기다립니다.
+                    </li>
+                    <li>
+                        <strong>받는 사람이 수락합니다.</strong>
+                        받는 사람은
+                        {% if user.is_authenticated %}<a href="{% url 'transfer:transfer_list' %}">이전 목록</a>{% else %}이전 목록{% endif %}에서
+                        이전을 열고 수락합니다. 수락이 블록체인에 전송되면 토지가 받는 사람의 지갑으로 옮겨집니다.
+                    </li>
+                </ol>
+                <p>블록체인이 변경을 확인한 뒤에만 이전이 <strong>완료</strong>로 표시되고 토지에 새 소유자가 나타납니다. 블록체인 단계가 실패하면 아무것도 바뀌지 않으며, 받는 사람은 다시 수락하면 됩니다.</p>
+
+                <h3 id="transfer-statuses" class="docs-section">상태</h3>
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle">
+                        <thead><tr><th scope="col">상태</th><th scope="col">의미</th><th scope="col">다음 처리자</th></tr></thead>
+                        <tbody>
+                            <tr><td><span class="badge bg-warning text-dark">대기 중</span></td><td>이전이 시작되어 블록체인에 기록됨</td><td>보내는 사람이 승인(또는 취소)</td></tr>
+                            <tr><td><span class="badge bg-info text-dark">보내는 사람 승인</span></td><td>보내는 사람이 이전을 확인함</td><td>받는 사람이 수락(또는 거절)</td></tr>
+                            <tr><td><span class="badge bg-success">완료</span></td><td>블록체인이 토지를 받는 사람에게 옮김</td><td>없음. 이전이 확정됨</td></tr>
+                            <tr><td><span class="badge bg-secondary">취소됨</span></td><td>보내는 사람이 이전을 철회함</td><td>없음</td></tr>
+                            <tr><td><span class="badge bg-danger">거절됨</span></td><td>받는 사람이 이전을 거절함</td><td>없음</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="mb-0">한 토지에는 한 번에 하나의 진행 중인 이전만 있을 수 있습니다. 이전이 완료되면 새 소유자가 다시 이전할 수 있습니다.</p>
+
+                <h3 id="transfer-stop" class="docs-section">취소 또는 거절</h3>
+                <ul class="mb-0">
+                    <li><strong>취소</strong>: 보내는 사람은 이전이 아직 <em>대기 중</em>일 때, 승인하기 전에 취소할 수 있습니다.</li>
+                    <li><strong>거절</strong>: 받는 사람은 이전이 <em>대기 중</em>이거나 <em>보내는 사람 승인</em> 상태일 때 거절할 수 있습니다.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="verify" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-search me-2 text-primary"></i>기록 확인하기</h2>
+                <p>누구나 로그인하지 않고 <a href="{% url 'blockchain-explorer' %}">블록 탐색기</a>에서 등기 활동을 확인할 수 있습니다. 로그인한 사용자는 블록, 거래, 지갑 주소를 검색할 수도 있습니다.</p>
+                <ul class="mb-0">
+                    <li><strong>거래 해시</strong>(토지와 완료된 이전에 표시)는 어떤 작업이 언제 이루어졌고 누가 서명했는지 증명합니다.</li>
+                    <li><strong>지갑 주소</strong> 페이지에는 그 지갑의 활동이 표시됩니다.</li>
+                    <li>인쇄된 증명서의 QR 코드는 온라인 기록으로 연결되므로, 종이 사본을 등기 기록과 대조할 수 있습니다.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="staff" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-user-shield me-2 text-primary"></i>등기소 직원용</h2>
+                <p>직원 계정에는 <strong>관리자</strong> 메뉴가 표시됩니다{% if user.is_staff %} (<a href="{% url 'admin_panel:admin_dashboard' %}">관리자 대시보드 열기</a>){% endif %}. 관리자 페이지는 현재 영어로만 제공됩니다. 이 메뉴에서 다음을 할 수 있습니다.</p>
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead><tr><th scope="col">작업</th><th scope="col">위치</th></tr></thead>
+                        <tbody>
+                            <tr><td>계정 만들기와 신분증 첨부</td><td>관리자 → 사용자 관리 → "Create"</td></tr>
+                            <tr><td>사용자 신원 확인</td><td>관리자 → 사용자 관리 → 사용자 → "Verify"</td></tr>
+                            <tr><td>블록체인에 새 토지 등록</td><td>관리자 → 토지 관리 → "Create"</td></tr>
+                            <tr><td>토지 동결 또는 해제</td><td>토지 페이지 → 동결</td></tr>
+                            <tr><td>이전 추적 및 블록체인과 재동기화</td><td>관리자 → 이전 내역</td></tr>
+                            <tr><td>블록체인 거래와 시스템 로그 확인</td><td>관리자 → 거래 내역 / 시스템 로그</td></tr>
+                            <tr><td>사용자, 토지, 이전, 시스템 보고서 다운로드</td><td>관리자 → 보고서 생성</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="mb-0">토지 등록과 동결은 등기소 자체 지갑으로 블록체인에 기록되므로 나중에 수정하거나 지울 수 없습니다. 확인하기 전에 토지 식별번호를 꼼꼼히 확인하세요.</p>
+            </div>
+        </section>
+
+        <section id="developers" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-code me-2 text-primary"></i>개발자용</h2>
+
+                <h3 class="mt-0">HTTP API</h3>
+                <p>Blockland에는 사용자의 토지 목록을 반환하는 JSON 엔드포인트가 하나 있습니다.</p>
+<pre><code>GET /api/parcels/by-owner/&lt;owner_id&gt;/
+
+200 OK
+{
+  "success": true,
+  "parcels": [
+    { "id": 3, "land_id": "LOT05", "size_sqm": "250.00" }
+  ]
+}</code></pre>
+                <p><code>owner_id</code>는 사용자의 숫자 ID입니다. 그 밖의 모든 작업은 웹사이트에서 이루어집니다.</p>
+
+                <h3>스마트 계약</h3>
+                <p><code>LandRegistry</code> 계약이 소유권의 기준이 됩니다. 토지는 <code>keccak256(landId)</code>로 식별되므로, 식별번호는 항상 똑같은 형식으로 써야 합니다.</p>
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead><tr><th scope="col">함수</th><th scope="col">호출할 수 있는 사람</th><th scope="col">기능</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>registerParcel(landId, owner, ipfsHash)</code></td><td>관리자</td><td>새 토지 등록</td></tr>
+                            <tr><td><code>initiateTransfer(landId, nominee, ipfsHash)</code></td><td>현재 소유자</td><td>대기 중인 이전 생성</td></tr>
+                            <tr><td><code>acceptTransfer(landId)</code></td><td>지정된 받는 사람</td><td>소유권을 받는 사람에게 이전</td></tr>
+                            <tr><td><code>cancelTransfer(landId)</code></td><td>이전을 시작한 보내는 사람</td><td>대기 중인 이전 종료</td></tr>
+                            <tr><td><code>adminTransfer(landId, newOwner, ipfsHash)</code></td><td>관리자</td><td>수락 없이 등기소가 직접 이전</td></tr>
+                            <tr><td><code>freezeParcel(landId, frozen)</code></td><td>관리자</td><td>이전 차단 또는 해제</td></tr>
+                            <tr><td><code>addMetadataVersion(landId, ipfsHash)</code></td><td>관리자</td><td>새 문서 버전 추가</td></tr>
+                            <tr><td><code>getParcel</code>, <code>getPendingTransfer</code>, <code>getTransferHistory</code>, <code>getParcelsByOwner</code></td><td>누구나</td><td>읽기 전용 조회</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>이벤트: <code>ParcelRegistered</code>, <code>TransferInitiated</code>, <code>TransferAccepted</code>, <code>ParcelFrozen</code>, <code>MetadataVersioned</code>, <code>AdminTransferred</code>.</p>
+
+                <h3>로컬에서 Blockland 실행하기</h3>
+                <p class="mb-0">Blockland는 로컬 이더리움 노드, CouchDB, Tesseract OCR을 사용하는 Django 앱입니다. 전체 설치 방법은 프로젝트 폴더의 <code>SETUP.md</code>에 있습니다. 테스트 실행: <code>python manage.py test registration.tests</code></p>
+            </div>
+        </section>
+
+        <section id="troubleshooting" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-life-ring me-2 text-primary"></i>문제 해결</h2>
+                <p class="text-body-secondary small">아래 오류 메시지는 현재 영어로 표시됩니다.</p>
+                <dl class="mb-0">
+                    <dt>"You are not the owner of this parcel on the blockchain"</dt>
+                    <dd>웹사이트와 블록체인의 소유자 정보가 서로 다릅니다. 등기소 직원에게 재동기화를 요청하세요.</dd>
+
+                    <dt>"Your wallet could not be loaded"</dt>
+                    <dd>Blockland가 내 지갑으로 서명하지 못해 아무것도 전송되지 않았습니다. 등기소 직원에게 문의하세요.</dd>
+
+                    <dt>"Transfer was not completed on the blockchain"</dt>
+                    <dd>수락이 처리되지 않았고 이전은 그대로입니다. 다시 수락해 보세요. 메시지에 <em>Parcel frozen</em>이 있으면 토지가 동결된 것이므로, 등기소가 해제할 때까지 이전할 수 없습니다.</dd>
+
+                    <dt>"The sender has to approve this transfer before you can accept it"</dt>
+                    <dd>보내는 사람에게 먼저 이전을 열어 승인해 달라고 요청하세요.</dd>
+
+                    <dt>"This parcel already has an active transfer"</dt>
+                    <dd class="mb-0">한 토지에는 진행 중인 이전이 하나만 있을 수 있습니다. 기존 이전을 먼저 완료하거나 취소하세요.</dd>
+                </dl>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

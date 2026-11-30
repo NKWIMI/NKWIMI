@@ -5,7 +5,7 @@
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2>Manage Users</h2>
         <div>
-            <a href="{% url 'admin_panel:register_user' %}" class="btn btn-primary me-2">
+            <a href="{% url 'admin_panel:admin_user_create' %}" class="btn btn-primary me-2">
                 <i class="fas fa-user-plus me-1"></i>Register New User
             </a>
             <a href="{% url 'admin_panel:admin_dashboard' %}" class="btn btn-outline-secondary">
@@ -43,7 +43,7 @@
                                 </span>
                             </td>
                             <td>
-                                <a href="{% url 'admin_user_detail' user.pk %}" class="btn btn-sm btn-info">
+                                <a href="{% url 'admin_panel:admin_user_detail' user.pk %}" class="btn btn-sm btn-info">
                                     <i class="fas fa-eye"></i> View
                                 </a>
                                 <a href="#" class="btn btn-sm btn-warning">

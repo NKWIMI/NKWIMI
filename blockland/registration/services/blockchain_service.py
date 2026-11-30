@@ -15,22 +15,19 @@ class BlockchainServiceError(Exception):
     pass
 
 class BlockchainService:
+    # The ABI is safe to share between instances; the wallet is NOT.
     _abi_cache = None
-    _instance = None
-
-    def __new__(cls, *args, **kwargs):
-        if not cls._instance:
-            cls._instance = super().__new__(cls)
-        return cls._instance
 
     def __init__(self, user=None):
-        if not hasattr(self, 'w3'):
-            self.user = user
-            self.setup_web3_connection()
-            self.setup_account(user)
-            if self.w3:
-                self._ensure_minimum_balance()
-                self.setup_contract()
+        # One instance per caller. This used to be a process-wide singleton, which
+        # meant the first wallet loaded signed for every later user (the `user`
+        # argument was ignored) and wallet switches raced between requests.
+        self.user = user
+        self.setup_web3_connection()
+        self.setup_account(user)
+        if self.w3:
+            self._ensure_minimum_balance()
+            self.setup_contract()
 
     def setup_web3_connection(self):
         blockchain_config = getattr(settings, "BLOCKCHAIN_CONFIG", {})
@@ -155,8 +152,8 @@ class BlockchainService:
                 self.account = self.w3.eth.account.from_key(cleaned_key)
                 logger.info(f"✅ Account loaded from {account_source}: {self.account.address}")
                 
-                # Fund account if needed in development
-                if settings.DEBUG and self.w3.eth.chain_id == 1337:
+                # Top up the wallet if it is too low to pay for gas.
+                if settings.DEBUG or not getattr(settings, 'BLOCKCHAIN_IS_LOCAL', True):
                     self._ensure_minimum_balance()
             else:
                 raise ImproperlyConfigured("Invalid private key format")
@@ -170,12 +167,14 @@ class BlockchainService:
             if not self.account:
                 return
                 
+            if self._is_system_wallet(self.account.address):
+                return
             balance = self.w3.eth.get_balance(self.account.address)
-            min_balance = self.w3.to_wei(0.1, 'ether')
+            min_balance = self.w3.to_wei(getattr(settings, 'WALLET_MIN_BALANCE_ETH', 0.1), 'ether')
             
             if balance < min_balance:
                 logger.warning(f"⚠ Low balance: {self.w3.from_wei(balance, 'ether')} ETH")
-                self.fund_user_account(self.account.address, 1.0)
+                self.fund_user_account(self.account.address)
         except Exception as e:
             logger.error(f"Balance check failed: {str(e)}")
 
@@ -273,6 +272,8 @@ class BlockchainService:
             return False
 
     def _find_private_key_in_ganache(self, address):
+        if not getattr(settings, 'BLOCKCHAIN_IS_LOCAL', True):
+            return None  # these keys are public; only valid on a private local chain
         ganache_private_keys = [
             "ac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80",  # 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
             "59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d",  # 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
@@ -294,7 +295,20 @@ class BlockchainService:
         return None
 
     def _assign_ganache_wallet_to_user(self, user):
-        """FIXED: Assign Ganache wallet without UserProfile dependency"""
+        """Give the user a wallet: a local test account on the local chain, or a
+        fresh random wallet (funded from the registry wallet) on public networks."""
+        if not getattr(settings, 'BLOCKCHAIN_IS_LOCAL', True):
+            try:
+                account = self.w3.eth.account.create()
+                user.blockchain_address = account.address
+                user.encrypted_private_key = account.key.hex()
+                user.save()
+                self.fund_user_account(account.address)
+                logger.info(f"✅ Created a new wallet for {user.username}: {account.address}")
+                return True
+            except Exception as e:
+                logger.error(f"Failed to create wallet for {user.username}: {e}")
+                return False
         try:
             from django.contrib.auth import get_user_model
             User = get_user_model()
@@ -842,11 +856,25 @@ class BlockchainService:
             logger.error(f"Error getting pending transfer: {e}")
             return None
 
-    def fund_user_account(self, address, amount_eth=1.0):
+    def _is_system_wallet(self, address):
+        key = getattr(settings, 'BLOCKCHAIN_CONFIG', {}).get('ETHEREUM_PRIVATE_KEY')
         try:
-            if not self.w3 or not settings.DEBUG:
+            return bool(key) and Account.from_key(key.strip()).address.lower() == address.lower()
+        except Exception:
+            return False
+
+    def fund_user_account(self, address, amount_eth=None):
+        """Send test ETH to a user wallet so it can pay for gas."""
+        if amount_eth is None:
+            amount_eth = getattr(settings, 'WALLET_FUND_AMOUNT_ETH', 1.0)
+        if not self.w3:
+            return False
+        if not getattr(settings, 'BLOCKCHAIN_IS_LOCAL', True):
+            return self._fund_from_system_wallet(address, amount_eth)
+        try:
+            if not settings.DEBUG:
                 return False
-                
+
             test_accounts = self.w3.eth.accounts
             if test_accounts:
                 funder = test_accounts[0]
@@ -864,6 +892,83 @@ class BlockchainService:
         except Exception as e:
             logger.error(f"Failed to fund account: {str(e)}")
             return False
+
+    def _fund_from_system_wallet(self, address, amount_eth):
+        """Signed ETH transfer from the registry wallet (public test networks)."""
+        try:
+            if self.w3.eth.chain_id == 1:
+                logger.error("Refusing to send ETH on Ethereum mainnet.")
+                return False
+            key = getattr(settings, 'BLOCKCHAIN_CONFIG', {}).get('ETHEREUM_PRIVATE_KEY')
+            if not key:
+                logger.error("No registry wallet (ETHEREUM_PRIVATE_KEY) configured for funding.")
+                return False
+            funder = Account.from_key(key.strip())
+            if funder.address.lower() == address.lower():
+                return True
+            to = to_checksum_address(address)
+            value = self.w3.to_wei(amount_eth, 'ether')
+            # Ask the node: a transfer that creates a new account can cost far
+            # more than the classic 21000 gas (it does on Sepolia), and a fixed
+            # limit then makes the transfer fail with "out of gas".
+            try:
+                gas = int(self.w3.eth.estimate_gas({'from': funder.address, 'to': to, 'value': value}) * 1.2)
+            except Exception as e:
+                logger.warning(f"Gas estimate for funding failed ({e}); using 21000")
+                gas = 21000
+            tx = {
+                'to': to,
+                'value': value,
+                'gas': gas,
+                'gasPrice': self.w3.eth.gas_price,
+                'nonce': self.w3.eth.get_transaction_count(funder.address, 'pending'),
+                'chainId': self.w3.eth.chain_id,
+            }
+            signed = funder.sign_transaction(tx)
+            raw = getattr(signed, 'raw_transaction', None) or getattr(signed, 'rawTransaction')
+            tx_hash = self.w3.eth.send_raw_transaction(raw)
+            receipt = self.w3.eth.wait_for_transaction_receipt(tx_hash, timeout=180)
+            if receipt.get('status') != 1:
+                logger.error(f"Funding transfer to {address} failed on-chain (tx {tx_hash.hex()})")
+                return False
+            logger.info(f"⚡ Funded {address} with {amount_eth} ETH from the registry wallet")
+            return True
+        except Exception as e:
+            logger.error(f"Failed to fund {address} from the registry wallet: {e}")
+            return False
+
+    def sync_all(self):
+        """Used by the explorer's Sync page: import new blocks/transactions."""
+        from registration.services.explorer_sync import sync_explorer
+        try:
+            blocks, txs = sync_explorer(w3=self.w3, max_blocks=5000)
+            return True, f"Imported {blocks} block(s) and {txs} transaction(s)."
+        except Exception as e:
+            return False, f"Sync failed: {e}"
+
+    def set_parcel_frozen(self, land_id: str, frozen: bool) -> str:
+        """Call freezeParcel(landId, frozen). The contract only accepts this from
+        its admin (the deployer wallet), so use BlockchainService() with no user.
+        Raises BlockchainServiceError unless the transaction was mined successfully."""
+        if not self.w3 or not self.contract:
+            raise BlockchainServiceError("No blockchain connection available")
+        if not self.account:
+            raise BlockchainServiceError("No account available for transaction")
+        try:
+            function_call = self.contract.functions.freezeParcel(land_id, bool(frozen))
+            transaction = self.build_transaction(function_call)
+            return self.send_transaction(transaction)
+        except BlockchainServiceError as e:
+            cause = f": {e.__cause__}" if e.__cause__ else ""
+            raise BlockchainServiceError(f"{e}{cause}") from e
+        except Exception as e:
+            raise BlockchainServiceError(f"Freeze update failed: {e}") from e
+
+    def freeze_parcel(self, land_id: str) -> str:
+        return self.set_parcel_frozen(land_id, True)
+
+    def unfreeze_parcel(self, land_id: str) -> str:
+        return self.set_parcel_frozen(land_id, False)
 
     # Utility methods
     def build_transaction(self, function_call, value=0):

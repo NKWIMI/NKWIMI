@@ -11,7 +11,7 @@ from django.core.exceptions import PermissionDenied
 from reportlab.pdfgen import canvas
 import io
 from django.shortcuts import render
-from registration.couchdb_client import get_or_create_db
+from registration.couchdb_client import couchdb_enabled, get_or_create_db
 from ..models import Transaction, User, Transfer, Parcel
 from django.utils import timezone
 import logging
@@ -73,6 +73,8 @@ def sync_transfer_with_blockchain(transfer):
         return False, f"Sync failed: {str(e)}"
 
 def couchdb_health(request):
+    if not couchdb_enabled():
+        return JsonResponse({"ok": False, "error": "CouchDB is switched off on this site."}, status=503)
     try:
         db = get_or_create_db("parcels")
         info = {"db_name": db.name, "doc_count": db.info().get("doc_count", 0)}
@@ -81,6 +83,8 @@ def couchdb_health(request):
         return JsonResponse({"ok": False, "error": str(e)}, status=500)
 
 def parcels_by_owner(request, owner_id: int):
+    if not couchdb_enabled():
+        return JsonResponse({"ok": False, "error": "CouchDB is switched off on this site."}, status=503)
     db = get_or_create_db("parcels")
     view = db.view("parcels/by_owner_id", key=int(owner_id), reduce=False, include_docs=True)
     docs = [row.doc for row in view]
@@ -240,22 +244,29 @@ class TransferCreateView(LoginRequiredMixin, CreateView):
             logger.debug(f"Actual parcel owner: {actual_owner}")
             logger.debug(f"Current user address: {sender_address}")
             
-            # WALLET SWITCHING LOGIC - ONLY ONCE!
-            if actual_owner.lower() != sender_address.lower():
-                logger.info(f"🔄 Switching to parcel owner's wallet: {actual_owner}")
-                
-                # Find which user owns this parcel and switch to their wallet
-                parcel_owner = User.objects.filter(blockchain_address__iexact=actual_owner).first()
-                if parcel_owner:
-                    # Switch to the parcel owner's wallet
-                    blockchain = BlockchainService(user=parcel_owner)
-                    sender_address = parcel_owner.blockchain_address
-                    logger.info(f"✅ Switched to parcel owner wallet: {sender_address}")
-                else:
-                    messages.error(self.request, 
-                        f"You are not the owner of this parcel. Parcel is owned by: {actual_owner}")
-                    return self.form_invalid(form)
-            
+            # Only the on-chain owner may initiate, signing with their own wallet.
+            # Never sign with another user's (or the system) wallet on their behalf.
+            if not sender_address or actual_owner.lower() != sender_address.lower():
+                logger.warning(
+                    f"Transfer refused: {self.request.user.username} ({sender_address}) "
+                    f"is not the on-chain owner of {transfer.parcel.land_id} ({actual_owner})"
+                )
+                messages.error(self.request,
+                    "You are not the owner of this parcel on the blockchain. "
+                    "If you believe this is wrong, ask an administrator to resync the parcel.")
+                return self.form_invalid(form)
+
+            signer = getattr(getattr(blockchain, 'account', None), 'address', None)
+            if not signer or signer.lower() != sender_address.lower():
+                logger.error(
+                    f"Transfer refused: wallet for {self.request.user.username} could not be loaded "
+                    f"(signer {signer}, expected {sender_address})"
+                )
+                messages.error(self.request,
+                    "Your wallet could not be loaded, so the transfer was not sent. "
+                    "Please contact an administrator.")
+                return self.form_invalid(form)
+
             # Create document hash
             import hashlib
             import json
@@ -295,16 +306,13 @@ class TransferCreateView(LoginRequiredMixin, CreateView):
 class TransferAcceptView(LoginRequiredMixin, View):
     def post(self, request, *args, **kwargs):
         transfer = get_object_or_404(Transfer, pk=kwargs['pk'])
-        
-        print(f"=== TRANSFER ACCEPT DEBUG ===")
-        print(f"Transfer ID: {transfer.id}")
-        print(f"Current user: {request.user.username}")
-        print(f"Transfer sender: {transfer.sender.username}")
-        print(f"Transfer recipient: {transfer.recipient.username}")
-        print(f"Current status: {transfer.status}")
-        print(f"Sender approved: {transfer.sender_approved}")
-        print(f"Recipient approved: {transfer.recipient_approved}")
-        
+
+        logger.debug(
+            f"Transfer accept: id={transfer.id} user={request.user.username} "
+            f"status={transfer.status} sender_approved={transfer.sender_approved} "
+            f"recipient_approved={transfer.recipient_approved}"
+        )
+
         # Check if user is involved in this transfer
         if request.user != transfer.sender and request.user != transfer.recipient:
             raise PermissionDenied("You are not involved in this transfer")
@@ -320,54 +328,49 @@ class TransferAcceptView(LoginRequiredMixin, View):
                     messages.error(request, "You cannot approve this transfer at this time")
                     
             elif request.user == transfer.recipient:
-                # RECIPIENT approval - this is where blockchain execution happens
-                if transfer.can_be_approved_by(request.user):
-                    
-                    # First, update the database status
-                    transfer.approve_by_recipient()
-                    
-                    # If both parties have approved, execute blockchain transfer
-                    if transfer.status == Transfer.COMPLETED:
-                        try:
-                            # FORCE WALLET SWITCHING - CRITICAL FIX!
-                            blockchain = BlockchainService(user=request.user)
-                            
-                            # Check if we need to switch to the correct wallet
-                            if request.user.blockchain_address and blockchain.account.address.lower() != request.user.blockchain_address.lower():
-                                logger.info(f"🔄 Force switching to user's actual wallet: {request.user.blockchain_address}")
-                                if not blockchain.switch_to_user_wallet(request.user):
-                                    messages.error(request, "Failed to switch to your wallet. Please contact administrator.")
-                                    return redirect('transfer:transfer_detail', pk=transfer.pk)
-                            
-                            # Check if there's a pending transfer on blockchain
-                            pending_data = blockchain.get_pending_transfer(transfer.parcel.land_id)
-                            if not pending_data or not pending_data.get('active', False):
-                                messages.error(request, "No pending transfer found on blockchain. The transfer may have been canceled.")
-                                return redirect('transfer:transfer_detail', pk=transfer.pk)
-                            
-                            # Execute the blockchain acceptance
-                            tx_hash = blockchain.accept_transfer(transfer.parcel.land_id)
-                            
-                            if tx_hash:
-                                transfer.transaction_hash = tx_hash
-                                transfer.parcel.owner = transfer.recipient
-                                transfer.parcel.save()
-                                transfer.save()
-                                
-                                messages.success(request, f"Transfer completed successfully! Transaction: {tx_hash}")
-                            else:
-                                messages.error(request, "Failed to complete transfer on blockchain")
-                                
-                        except BlockchainServiceError as e:
-                            logger.error(f"Blockchain acceptance failed: {e}")
-                            messages.error(request, f"Transfer completion failed: {str(e)}")
-                        except Exception as e:
-                            logger.error(f"Unexpected error during acceptance: {e}")
-                            messages.error(request, f"An unexpected error occurred: {str(e)}")
+                # RECIPIENT acceptance: the on-chain acceptTransfer() runs FIRST.
+                # The database is only marked COMPLETED after it succeeded, so a
+                # failed call leaves the transfer in SENDER_APPROVED and retryable.
+                if not transfer.can_be_approved_by(request.user):
+                    if transfer.status == Transfer.PENDING:
+                        messages.error(request, "The sender has to approve this transfer before you can accept it.")
                     else:
-                        messages.success(request, "Transfer accepted successfully! Waiting for sender approval.")
-                else:
-                    messages.error(request, "You cannot accept this transfer at this time")
+                        messages.error(request, "You cannot accept this transfer at this time")
+                    return redirect('transfer:transfer_detail', pk=transfer.pk)
+
+                try:
+                    blockchain = BlockchainService(user=request.user)
+
+                    signer = getattr(getattr(blockchain, 'account', None), 'address', None)
+                    if (not request.user.blockchain_address or not signer
+                            or signer.lower() != request.user.blockchain_address.lower()):
+                        if not blockchain.switch_to_user_wallet(request.user):
+                            messages.error(request, "Your wallet could not be loaded. Please contact an administrator.")
+                            return redirect('transfer:transfer_detail', pk=transfer.pk)
+
+                    # Raises BlockchainServiceError unless the tx was mined with status 1
+                    # and the signer is the nominated recipient.
+                    tx_hash = blockchain.accept_transfer(transfer.parcel.land_id)
+                except BlockchainServiceError as e:
+                    logger.error(f"Blockchain acceptance failed for transfer {transfer.pk}: {e}")
+                    messages.error(request, f"Transfer was not completed on the blockchain: {e}")
+                    return redirect('transfer:transfer_detail', pk=transfer.pk)
+
+                try:
+                    transfer.approve_by_recipient(tx_hash)
+                except Exception as e:
+                    # The chain already moved the parcel; flag it loudly so an admin
+                    # can resync instead of silently leaving the DB behind.
+                    logger.critical(
+                        f"Transfer {transfer.pk} completed on chain (tx {tx_hash}) "
+                        f"but the database update failed: {e}"
+                    )
+                    messages.error(request,
+                        f"The transfer completed on the blockchain (transaction {tx_hash}) but the "
+                        f"site could not record it. Please contact an administrator to resync.")
+                    return redirect('transfer:transfer_detail', pk=transfer.pk)
+
+                messages.success(request, f"Transfer completed successfully! Transaction: {tx_hash}")
             
         except ValueError as e:
             messages.error(request, str(e))
@@ -385,7 +388,7 @@ class TransferCancelView(LoginRequiredMixin, View):
         
         if transfer.status != Transfer.PENDING:
             messages.error(request, "Transfer is not in pending status")
-            return redirect('transfer_detail', pk=transfer.pk)
+            return redirect('transfer:transfer_detail', pk=transfer.pk)
         
         try:
             blockchain = BlockchainService(user=request.user)
@@ -401,7 +404,7 @@ class TransferCancelView(LoginRequiredMixin, View):
         except Exception as e:
             messages.error(request, f"Failed to cancel transfer: {str(e)}")
         
-        return redirect('transfer_detail', pk=transfer.pk)
+        return redirect('transfer:transfer_detail', pk=transfer.pk)
 
 class TransferRejectView(LoginRequiredMixin, View):
     def post(self, request, *args, **kwargs):
@@ -412,7 +415,7 @@ class TransferRejectView(LoginRequiredMixin, View):
         
         if transfer.status != Transfer.PENDING:
             messages.error(request, "Transfer is not in pending status")
-            return redirect('transfer_detail', pk=transfer.pk)
+            return redirect('transfer:transfer_detail', pk=transfer.pk)
         
         try:
             blockchain = BlockchainService(user=request.user)
@@ -437,7 +440,7 @@ class TransferRejectView(LoginRequiredMixin, View):
             transfer.save()
             messages.success(request, "Transfer rejected in database (blockchain operation failed)")
         
-        return redirect('transfer_detail', pk=transfer.pk)
+        return redirect('transfer:transfer_detail', pk=transfer.pk)
 
 class TransferHistoryView(LoginRequiredMixin, ListView):
     model = Transfer

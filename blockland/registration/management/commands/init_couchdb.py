@@ -6,6 +6,10 @@ class Command(BaseCommand):
     help = "Create CouchDB databases and design documents"
 
     def handle(self, *args, **kwargs):
+        from django.conf import settings
+        if not getattr(settings, 'COUCHDB_ENABLED', True):
+            self.stdout.write(self.style.WARNING("CouchDB is switched off (COUCHDB_ENABLED=False); nothing to do."))
+            return
         self.stdout.write(self.style.NOTICE("Initializing CouchDB..."))
 
         # Ensure DBs exist

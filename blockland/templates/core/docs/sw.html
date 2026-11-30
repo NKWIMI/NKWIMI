@@ -1,0 +1,267 @@
+{% extends "core/docs/_shell.html" %}
+{% block docs_title %}Mwongozo - Blockland{% endblock %}
+
+{% block docs %}
+<div class="row g-4 py-3">
+    <aside class="col-lg-3 d-none d-lg-block">
+        <nav class="docs-nav card shadow-sm" id="docs-nav" aria-label="Sehemu za mwongozo">
+            <div class="card-header fw-semibold">Kwenye ukurasa huu</div>
+            <div class="list-group list-group-flush py-2">
+                <a class="list-group-item list-group-item-action" href="#overview">Muhtasari</a>
+                <a class="list-group-item list-group-item-action" href="#accounts">Akaunti yako</a>
+                <a class="list-group-item list-group-item-action sub" href="#wallet">Pochi yako</a>
+                <a class="list-group-item list-group-item-action sub" href="#verification">Uthibitisho wa utambulisho</a>
+                <a class="list-group-item list-group-item-action" href="#parcels">Viwanja</a>
+                <a class="list-group-item list-group-item-action" href="#transfers">Kuhamisha kiwanja</a>
+                <a class="list-group-item list-group-item-action sub" href="#transfer-steps">Hatua kwa hatua</a>
+                <a class="list-group-item list-group-item-action sub" href="#transfer-statuses">Hali</a>
+                <a class="list-group-item list-group-item-action sub" href="#transfer-stop">Kughairi au kukataa</a>
+                <a class="list-group-item list-group-item-action" href="#verify">Kuhakiki rekodi</a>
+                <a class="list-group-item list-group-item-action" href="#staff">Kwa wafanyakazi wa masjala</a>
+                <a class="list-group-item list-group-item-action" href="#developers">Kwa wasanidi programu</a>
+                <a class="list-group-item list-group-item-action" href="#troubleshooting">Kutatua matatizo</a>
+            </div>
+        </nav>
+    </aside>
+
+    <div class="col-lg-9">
+        <header class="mb-4">
+            <h1 class="mb-2">Mwongozo wa Blockland</h1>
+            <p class="lead text-body-secondary mb-0">Jinsi rekodi za ardhi, umiliki na uhamisho zinavyofanya kazi katika Blockland, kwa wamiliki, wafanyakazi wa masjala na wasanidi programu.</p>
+        </header>
+
+        <details class="card shadow-sm mb-4 d-lg-none">
+            <summary class="card-header fw-semibold">Kwenye ukurasa huu</summary>
+            <div class="list-group list-group-flush">
+                <a class="list-group-item list-group-item-action" href="#overview">Muhtasari</a>
+                <a class="list-group-item list-group-item-action" href="#accounts">Akaunti yako</a>
+                <a class="list-group-item list-group-item-action" href="#parcels">Viwanja</a>
+                <a class="list-group-item list-group-item-action" href="#transfers">Kuhamisha kiwanja</a>
+                <a class="list-group-item list-group-item-action" href="#verify">Kuhakiki rekodi</a>
+                <a class="list-group-item list-group-item-action" href="#staff">Kwa wafanyakazi wa masjala</a>
+                <a class="list-group-item list-group-item-action" href="#developers">Kwa wasanidi programu</a>
+                <a class="list-group-item list-group-item-action" href="#troubleshooting">Kutatua matatizo</a>
+            </div>
+        </details>
+
+        <section id="overview" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-map-marked-alt me-2 text-primary"></i>Muhtasari</h2>
+                <p>Blockland ni masjala ya ardhi. Kila kiwanja kina namba ya utambulisho (kwa mfano <code>LOT05</code>) na mmiliki. Umiliki unarekodiwa sehemu mbili:</p>
+                <ul>
+                    <li><strong>Tovuti ya Blockland</strong> inahifadhi maelezo ya kiwanja: ukubwa, mahali, nyaraka na historia.</li>
+                    <li><strong>Mkataba mahiri kwenye blockchain</strong> unarekodi nani anamiliki kila kiwanja. Rekodi za blockchain haziwezi kubadilishwa wala kufutwa baadaye, hivyo mtu yeyote anaweza kuhakiki kwamba umiliki haukubadilishwa bila masjala kujua.</li>
+                </ul>
+                <p>Nyaraka za ushahidi, kama mikataba, zinaweza kuhifadhiwa kwenye IPFS. Blockchain inahifadhi alama ya kidijitali (hash) ya kila toleo la nyaraka, hivyo mabadiliko yoyote ya baadaye yanaweza kugunduliwa.</p>
+                <div class="alert alert-info mb-0">
+                    <i class="fas fa-info-circle me-1"></i>
+                    <strong>Kanuni muhimu zaidi:</strong> ni mmiliki wa sasa tu wa kiwanja anayeweza kuanzisha uhamisho, na mmiliki mpya lazima aukubali yeye mwenyewe. Blockchain ndiyo inayosimamia kanuni hii, si tovuti peke yake.
+                    Je, blockchain ni mpya kwako? Tazama <a href="{% url 'info:how_it_works' %}">Jinsi inavyofanya kazi</a>.
+                </div>
+            </div>
+        </section>
+
+        <section id="accounts" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-user-circle me-2 text-primary"></i>Akaunti yako</h2>
+                <p>Akaunti hufunguliwa na wafanyakazi wa masjala; hakuna usajili wa wazi kwa umma. Akaunti yako ikiwa tayari utapewa jina la mtumiaji, kisha unaweza:</p>
+                <ul>
+                    <li><a href="{% url 'auth:login' %}">Kuingia</a> kwa jina lako la mtumiaji na nenosiri.</li>
+                    <li>Kubadilisha nenosiri ulilosahau kupitia ukurasa wa <a href="{% url 'auth:password_reset' %}">kuweka upya nenosiri</a>.</li>
+                    {% if user.is_authenticated %}
+                    <li>Kuangalia taarifa zako kwenye <a href="{% url 'profile:profile_detail' %}">wasifu</a> wako na kuona viwanja na uhamisho wako kwenye <a href="{% url 'profile:user_dashboard' %}">dashibodi</a>.</li>
+                    {% else %}
+                    <li>Baada ya kuingia, kuangalia taarifa zako kwenye wasifu wako na kuona viwanja na uhamisho wako kwenye dashibodi.</li>
+                    {% endif %}
+                </ul>
+
+                <h3 id="wallet" class="docs-section">Pochi yako</h3>
+                <p>Kila akaunti hupata <strong>pochi ya blockchain</strong> moja kwa moja. Anwani yake (inaanza na <code>0x</code>) inaonyeshwa kwenye wasifu wako, na ndiyo utambulisho ambao blockchain inakutambua nao. Kwenye blockchain, viwanja ni mali ya anwani za pochi, si ya majina ya watumiaji.</p>
+                <p>Blockland inasaini miamala ya blockchain kwa niaba yako unapoidhinisha au kukubali uhamisho, kwa hiyo huhitaji kushughulikia pochi wewe mwenyewe.</p>
+
+                <h3 id="verification" class="docs-section">Uthibitisho wa utambulisho</h3>
+                <p>Wafanyakazi hufungua akaunti yako pamoja na nakala ya kitambulisho. Mfanyakazi hukikagua na kuweka alama kwamba akaunti yako <strong>imethibitishwa</strong>. Uthibitisho unaonyeshwa kwenye wasifu wako na kwenye rekodi za masjala.</p>
+            </div>
+        </section>
+
+        <section id="parcels" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-layer-group me-2 text-primary"></i>Viwanja</h2>
+                <p>
+                    Ukurasa wa {% if user.is_authenticated %}<a href="{% url 'parcel:parcel_list' %}">Viwanja vyangu</a>{% else %}<strong>Viwanja vyangu</strong>{% endif %}
+                    unaorodhesha viwanja unavyomiliki. Fungua kiwanja kuona:
+                </p>
+                <ul>
+                    <li><strong>Namba ya utambulisho, ukubwa na mahali</strong> pa kiwanja.</li>
+                    <li><strong>Anwani ya mmiliki</strong>: pochi inayokimiliki kwenye blockchain.</li>
+                    <li><strong>Historia ya metadata</strong>: kila toleo la nyaraka za kiwanja, kuanzia jipya zaidi, kila moja na hash yake ya IPFS na tarehe.</li>
+                    <li><strong>Hash ya muamala</strong>: muamala wa blockchain uliosajili kiwanja. Unaweza kuutafuta kwenye <a href="{% url 'blockchain-explorer' %}">kivinjari cha bloku</a>.</li>
+                </ul>
+                <p>Kwenye ukurasa wa kiwanja unaweza pia <strong>kuchapisha</strong> cheti chenye msimbo wa QR unaorudi kwenye rekodi ya mtandaoni.</p>
+
+                <h3>Kusajili kiwanja kipya</h3>
+                <p>Viwanja vipya husajiliwa na wafanyakazi wa masjala. Wanaingiza namba ya utambulisho, ukubwa na mmiliki, wanaambatisha nyaraka za ushahidi, kisha kiwanja kinaandikwa kwenye blockchain chini ya pochi ya mmiliki. Kila namba ya utambulisho inaweza kusajiliwa mara moja tu.</p>
+
+                <h3>Viwanja vilivyozuiliwa</h3>
+                <p>Masjala inaweza <strong>kuzuia</strong> kiwanja, kwa mfano wakati wa mgogoro au kwa amri ya mahakama. Kiwanja kilichozuiliwa hakiwezi kuhamishwa, na uzuiaji huo unasimamiwa na blockchain. Ni wafanyakazi wa masjala tu wanaoweza kuzuia au kuondoa uzuiaji wa kiwanja.</p>
+            </div>
+        </section>
+
+        <section id="transfers" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-exchange-alt me-2 text-primary"></i>Kuhamisha kiwanja</h2>
+                <p>Uhamisho unapeleka kiwanja kutoka kwa mmiliki wake wa sasa (<strong>mtumaji</strong>) kwenda kwa mtu mwingine (<strong>mpokeaji</strong>). Mpokeaji anahitaji akaunti ya Blockland. Uhamisho daima una hatua tatu, kwa mpangilio huu:</p>
+
+                <div class="docs-flow my-3" role="img" aria-label="Mtumaji anaanzisha uhamisho, kisha anaidhinisha, kisha mpokeaji anakubali, na uhamisho unakamilika">
+                    <div class="stage"><strong>1. Anzisha</strong><small>Mtumaji</small></div>
+                    <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+                    <div class="stage"><strong>2. Idhinisha</strong><small>Mtumaji</small></div>
+                    <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+                    <div class="stage"><strong>3. Kubali</strong><small>Mpokeaji</small></div>
+                    <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+                    <div class="stage border-success"><strong class="text-success">Umekamilika</strong><small>Mmiliki mpya amerekodiwa</small></div>
+                </div>
+
+                <h3 id="transfer-steps" class="docs-section">Hatua kwa hatua</h3>
+                <ol class="docs-steps">
+                    <li>
+                        <strong>Mtumaji anaanzisha uhamisho.</strong>
+                        Nenda kwenye {% if user.is_authenticated %}<a href="{% url 'transfer:transfer_create' %}">Uhamisho mpya</a>{% else %}<strong>Uhamisho → Uhamisho mpya</strong>{% endif %}, chagua mojawapo ya viwanja vyako na mpokeaji, ongeza masharti yoyote, na ambatisha mkataba kama unao.
+                        Blockland inahakiki kwenye blockchain kwamba kweli unamiliki kiwanja na inarekodi uhamisho unaosubiri huko.
+                    </li>
+                    <li>
+                        <strong>Mtumaji anaidhinisha.</strong>
+                        Fungua uhamisho na uthibitishe idhini yako. Hii ni nafasi yako ya mwisho kubadili mawazo; baada ya kuidhinisha, uhamisho unamsubiri mpokeaji.
+                    </li>
+                    <li>
+                        <strong>Mpokeaji anakubali.</strong>
+                        Mpokeaji anafungua uhamisho kutoka kwenye orodha yake ya
+                        {% if user.is_authenticated %}<a href="{% url 'transfer:transfer_list' %}">uhamisho</a>{% else %}uhamisho{% endif %}
+                        na kuukubali. Kukubali kwake kunatumwa kwenye blockchain, ambayo inahamishia kiwanja kwenye pochi yake.
+                    </li>
+                </ol>
+                <p>Uhamisho unawekwa alama <strong>Umekamilika</strong>, na kiwanja kinaonyesha mmiliki wake mpya, pale tu blockchain inapothibitisha mabadiliko. Hatua ya blockchain ikishindwa, hakuna kinachobadilika, na mpokeaji anaweza kujaribu kukubali tena.</p>
+
+                <h3 id="transfer-statuses" class="docs-section">Hali</h3>
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle">
+                        <thead><tr><th scope="col">Hali</th><th scope="col">Maana</th><th scope="col">Nani anafuata</th></tr></thead>
+                        <tbody>
+                            <tr><td><span class="badge bg-warning text-dark">Inasubiri</span></td><td>Uhamisho umeanzishwa na kurekodiwa kwenye blockchain.</td><td>Mtumaji anaidhinisha (au anaghairi)</td></tr>
+                            <tr><td><span class="badge bg-info text-dark">Mtumaji ameidhinisha</span></td><td>Mtumaji amethibitisha uhamisho.</td><td>Mpokeaji anakubali (au anakataa)</td></tr>
+                            <tr><td><span class="badge bg-success">Umekamilika</span></td><td>Blockchain imehamishia kiwanja kwa mpokeaji.</td><td>Hakuna; uhamisho ni wa mwisho</td></tr>
+                            <tr><td><span class="badge bg-secondary">Umeghairiwa</span></td><td>Mtumaji aliondoa uhamisho.</td><td>Hakuna</td></tr>
+                            <tr><td><span class="badge bg-danger">Umekataliwa</span></td><td>Mpokeaji alikataa uhamisho.</td><td>Hakuna</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="mb-0">Kiwanja kinaweza kuwa na uhamisho mmoja tu unaoendelea kwa wakati mmoja. Uhamisho ukikamilika, mmiliki mpya anaweza kuhamisha kiwanja tena.</p>
+
+                <h3 id="transfer-stop" class="docs-section">Kughairi au kukataa</h3>
+                <ul class="mb-0">
+                    <li><strong>Kughairi</strong>: mtumaji anaweza kughairi wakati uhamisho bado <em>Unasubiri</em>, kabla ya kuuidhinisha.</li>
+                    <li><strong>Kukataa</strong>: mpokeaji anaweza kukataa wakati uhamisho <em>Unasubiri</em> au <em>Mtumaji ameidhinisha</em>.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="verify" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-search me-2 text-primary"></i>Kuhakiki rekodi</h2>
+                <p>Mtu yeyote anaweza kuangalia shughuli za masjala kwenye <a href="{% url 'blockchain-explorer' %}">kivinjari cha bloku</a>, bila kuingia. Watumiaji walioingia wanaweza pia kutafuta bloku, muamala au anwani ya pochi.</p>
+                <ul class="mb-0">
+                    <li><strong>Hash ya muamala</strong> (inayoonyeshwa kwenye viwanja na uhamisho uliokamilika) inathibitisha kitendo kilifanyika lini na nani alikisaini.</li>
+                    <li>Ukurasa wa <strong>anwani ya pochi</strong> unaonyesha shughuli za pochi hiyo.</li>
+                    <li>Msimbo wa QR kwenye cheti kilichochapishwa unarudi kwenye rekodi ya mtandaoni, hivyo nakala ya karatasi inaweza kulinganishwa na masjala.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="staff" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-user-shield me-2 text-primary"></i>Kwa wafanyakazi wa masjala</h2>
+                <p>Akaunti za wafanyakazi zinaona menyu ya <strong>Utawala</strong>{% if user.is_staff %} (<a href="{% url 'admin_panel:admin_dashboard' %}">fungua dashibodi ya utawala</a>){% endif %}. Kwa sasa kurasa za utawala ziko kwa Kiingereza. Kutoka hapo unaweza:</p>
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead><tr><th scope="col">Kazi</th><th scope="col">Wapi</th></tr></thead>
+                        <tbody>
+                            <tr><td>Kufungua akaunti na kuambatisha vitambulisho</td><td>Utawala → Simamia watumiaji → "Create"</td></tr>
+                            <tr><td>Kuthibitisha utambulisho wa mtumiaji</td><td>Utawala → Simamia watumiaji → mtumiaji → "Verify"</td></tr>
+                            <tr><td>Kusajili kiwanja kipya kwenye blockchain</td><td>Utawala → Simamia viwanja → "Create"</td></tr>
+                            <tr><td>Kuzuia au kuondoa uzuiaji wa kiwanja</td><td>Ukurasa wa kiwanja → Zuia</td></tr>
+                            <tr><td>Kufuatilia uhamisho na kuulinganisha upya na blockchain</td><td>Utawala → Historia ya uhamisho</td></tr>
+                            <tr><td>Kukagua miamala ya blockchain na kumbukumbu za mfumo</td><td>Utawala → Historia ya miamala / Kumbukumbu za mfumo</td></tr>
+                            <tr><td>Kupakua ripoti za watumiaji, viwanja, uhamisho na mfumo</td><td>Utawala → Tengeneza ripoti</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="mb-0">Usajili na uzuiaji wa viwanja vinarekodiwa kwenye blockchain kwa pochi ya masjala yenyewe, hivyo haviwezi kubadilishwa wala kufutwa baadaye. Hakiki namba ya kiwanja kwa makini kabla ya kuthibitisha.</p>
+            </div>
+        </section>
+
+        <section id="developers" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-code me-2 text-primary"></i>Kwa wasanidi programu</h2>
+
+                <h3 class="mt-0">API ya HTTP</h3>
+                <p>Blockland ina kiungo kimoja cha JSON: kinaorodhesha viwanja vya mtumiaji.</p>
+<pre><code>GET /api/parcels/by-owner/&lt;owner_id&gt;/
+
+200 OK
+{
+  "success": true,
+  "parcels": [
+    { "id": 3, "land_id": "LOT05", "size_sqm": "250.00" }
+  ]
+}</code></pre>
+                <p><code>owner_id</code> ni namba ya utambulisho ya mtumiaji. Kila kitu kingine kinafanyika kupitia tovuti.</p>
+
+                <h3>Mkataba mahiri</h3>
+                <p>Mkataba wa <code>LandRegistry</code> ndio chanzo rasmi cha umiliki. Viwanja vinatambuliwa kwa <code>keccak256(landId)</code>, hivyo namba za viwanja lazima ziandikwe kwa namna ileile kila mara.</p>
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead><tr><th scope="col">Kazi (function)</th><th scope="col">Nani anaweza kuiita</th><th scope="col">Inafanya nini</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>registerParcel(landId, owner, ipfsHash)</code></td><td>Msimamizi</td><td>Inasajili kiwanja kipya</td></tr>
+                            <tr><td><code>initiateTransfer(landId, nominee, ipfsHash)</code></td><td>Mmiliki wa sasa</td><td>Inafungua uhamisho unaosubiri</td></tr>
+                            <tr><td><code>acceptTransfer(landId)</code></td><td>Mpokeaji aliyeteuliwa</td><td>Inahamishia umiliki kwa mpokeaji</td></tr>
+                            <tr><td><code>cancelTransfer(landId)</code></td><td>Mtumaji aliyeuanzisha</td><td>Inafunga uhamisho unaosubiri</td></tr>
+                            <tr><td><code>adminTransfer(landId, newOwner, ipfsHash)</code></td><td>Msimamizi</td><td>Uhamisho wa masjala bila kukubaliwa</td></tr>
+                            <tr><td><code>freezeParcel(landId, frozen)</code></td><td>Msimamizi</td><td>Inazuia au kuruhusu uhamisho</td></tr>
+                            <tr><td><code>addMetadataVersion(landId, ipfsHash)</code></td><td>Msimamizi</td><td>Inaongeza toleo jipya la nyaraka</td></tr>
+                            <tr><td><code>getParcel</code>, <code>getPendingTransfer</code>, <code>getTransferHistory</code>, <code>getParcelsByOwner</code></td><td>Mtu yeyote</td><td>Kusoma tu</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Matukio (events): <code>ParcelRegistered</code>, <code>TransferInitiated</code>, <code>TransferAccepted</code>, <code>ParcelFrozen</code>, <code>MetadataVersioned</code>, <code>AdminTransferred</code>.</p>
+
+                <h3>Kuendesha Blockland kwenye kompyuta yako</h3>
+                <p class="mb-0">Blockland ni programu ya Django inayotumia nodi ya Ethereum ya ndani, CouchDB na Tesseract OCR. Maelekezo kamili ya usakinishaji yako kwenye <code>SETUP.md</code> ndani ya folda ya mradi. Kuendesha majaribio: <code>python manage.py test registration.tests</code>.</p>
+            </div>
+        </section>
+
+        <section id="troubleshooting" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-life-ring me-2 text-primary"></i>Kutatua matatizo</h2>
+                <p class="text-body-secondary small">Kwa sasa ujumbe wa makosa ulio hapa chini unaonyeshwa kwa Kiingereza.</p>
+                <dl class="mb-0">
+                    <dt>"You are not the owner of this parcel on the blockchain"</dt>
+                    <dd>Tovuti na blockchain hazikubaliani kuhusu mmiliki wa kiwanja. Waombe wafanyakazi wa masjala wakilinganishe upya.</dd>
+
+                    <dt>"Your wallet could not be loaded"</dt>
+                    <dd>Blockland haikuweza kusaini kwa pochi yako, hivyo hakuna kilichotumwa. Wasiliana na wafanyakazi wa masjala.</dd>
+
+                    <dt>"Transfer was not completed on the blockchain"</dt>
+                    <dd>Kukubali hakukufanikiwa na uhamisho haujabadilika. Jaribu kukubali tena. Ujumbe ukitaja <em>Parcel frozen</em>, kiwanja kimezuiliwa na hakiwezi kuhamishwa hadi masjala iondoe uzuiaji.</dd>
+
+                    <dt>"The sender has to approve this transfer before you can accept it"</dt>
+                    <dd>Mwombe mtumaji afungue uhamisho na auidhinishe kwanza.</dd>
+
+                    <dt>"This parcel already has an active transfer"</dt>
+                    <dd class="mb-0">Kiwanja kinaweza kuwa na uhamisho mmoja tu unaoendelea. Maliza au ghairi uliopo kwanza.</dd>
+                </dl>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

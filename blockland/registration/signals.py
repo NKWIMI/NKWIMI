@@ -24,7 +24,9 @@ except ImportError:
     print("⚠️ AI module not available. Document verification will use basic validation.")
 
 def get_couchdb_db():
-    """Safe way to get CouchDB database instance"""
+    """Safe way to get CouchDB database instance (None when switched off)"""
+    if not getattr(settings, 'COUCHDB_ENABLED', True):
+        return None
     try:
         return settings.COUCHDB_DB
     except AttributeError:
@@ -69,7 +71,7 @@ def sync_to_couchdb(sender, instance, created, **kwargs):
     from registration.models import Block, BlockchainTransaction
     
     couchdb_db = get_couchdb_db()
-    if not couchdb_db:
+    if couchdb_db is None:
         return
     
     model_name = sender.__name__
@@ -156,7 +158,7 @@ def delete_from_couchdb(sender, instance, **kwargs):
     from registration.models import Block, BlockchainTransaction
     
     couchdb_db = get_couchdb_db()
-    if not couchdb_db:
+    if couchdb_db is None:
         return
     
     model_name = sender.__name__
@@ -185,7 +187,7 @@ if IDENTITY_DOCUMENT_AVAILABLE:
     def sync_identity_document_to_couchdb(sender, instance, created, **kwargs):
         """Sync IdentityDocument to CouchDB for audit purposes"""
         couchdb_db = get_couchdb_db()
-        if not couchdb_db or not instance.user:
+        if couchdb_db is None or not instance.user:
             return
         
         try:
@@ -229,7 +231,7 @@ if IDENTITY_DOCUMENT_AVAILABLE:
     def delete_identity_document_from_couchdb(sender, instance, **kwargs):
         """Delete IdentityDocument from CouchDB when Django object is deleted"""
         couchdb_db = get_couchdb_db()
-        if not couchdb_db:
+        if couchdb_db is None:
             return
         
         try:
@@ -259,3 +261,72 @@ def ready(self):
     post_save.connect(sync_to_couchdb, sender=BlockchainTransaction)
     post_delete.connect(delete_from_couchdb, sender=Block)
     post_delete.connect(delete_from_couchdb, sender=BlockchainTransaction)
+
+# ---------------------------------------------------------------------------
+# Parcel -> CouchDB "parcels" database
+# Documents use a fixed id ("parcel_<pk>") and the fields the views created by
+# `init_couchdb` expect (type, land_id, owner_id). CouchDB problems are logged
+# and never block saving a parcel.
+# ---------------------------------------------------------------------------
+import logging as _logging
+
+_parcel_logger = _logging.getLogger('registration.couchdb.parcels')
+
+
+def parcel_couchdb_id(parcel_pk):
+    return f"parcel_{parcel_pk}"
+
+
+def parcel_to_couchdb_doc(parcel):
+    owner = parcel.owner if parcel.owner_id else None
+    return {
+        'type': 'parcel',
+        'django_id': parcel.pk,
+        'land_id': parcel.land_id,
+        'owner_id': parcel.owner_id,
+        'owner_username': owner.username if owner else None,
+        'owner_address': parcel.owner_address,
+        'size_sqm': parcel.size_sqm,
+        'coordinates': parcel.coordinates,
+        'latest_ipfs_hash': parcel.latest_ipfs_hash,
+        'transaction_hash': parcel.transaction_hash,
+        'is_frozen': parcel.is_frozen,
+        'contract_file': parcel.contract_file.name if parcel.contract_file else None,
+        'created_at': parcel.created_at,
+        'updated_at': parcel.updated_at,
+    }
+
+
+def sync_parcel_to_couchdb(parcel):
+    """Create or update the parcel's CouchDB document. Returns True on success."""
+    from registration.couchdb_client import couchdb_enabled, get_or_create_db, upsert
+    if not couchdb_enabled():
+        return False
+    try:
+        db = get_or_create_db('parcels')
+        upsert(db, parcel_couchdb_id(parcel.pk), parcel_to_couchdb_doc(parcel))
+        return True
+    except Exception as e:
+        _parcel_logger.warning("Could not sync parcel %s to CouchDB: %s", parcel.land_id, e)
+        return False
+
+
+@receiver(post_save, sender='registration.Parcel', dispatch_uid='parcel_couchdb_sync')
+def parcel_saved_to_couchdb(sender, instance, **kwargs):
+    if kwargs.get('raw'):  # loaddata/fixtures
+        return
+    sync_parcel_to_couchdb(instance)
+
+
+@receiver(post_delete, sender='registration.Parcel', dispatch_uid='parcel_couchdb_delete')
+def parcel_deleted_from_couchdb(sender, instance, **kwargs):
+    from registration.couchdb_client import couchdb_enabled, get_or_create_db
+    if not couchdb_enabled():
+        return
+    try:
+        db = get_or_create_db('parcels')
+        doc = db.get(parcel_couchdb_id(instance.pk))
+        if doc is not None:
+            db.delete(doc)
+    except Exception as e:
+        _parcel_logger.warning("Could not delete parcel %s from CouchDB: %s", instance.land_id, e)

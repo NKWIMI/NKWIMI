@@ -10,7 +10,7 @@ from django.db import transaction
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect
 from django.template.loader import render_to_string
-from django.urls import reverse_lazy
+from django.urls import reverse, reverse_lazy
 from django.utils import timezone
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, View, DeleteView
 from django.conf import settings
@@ -214,7 +214,7 @@ class ParcelDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
         except Exception as e:
             logger.error(f"Error deleting parcel: {e}", exc_info=True)
             messages.error(request, f"Error deleting parcel: {e}")
-            return redirect('parcel_list')
+            return redirect('parcel:parcel_list')
 
 
 class RegisterParcelView(ParcelCreateView):
@@ -301,9 +301,10 @@ class ParcelPrintView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
             border=4,
         )
         
-        # QR code content - link to parcel detail
-        # FIXED: Use the correct URL pattern for parcel detail
-        qr_data = f"{settings.SITE_URL}/parcels/{parcel.pk}/"
+        # QR code content: full link to this parcel's page, built from the
+        # current request (SITE_URL can override it, e.g. for a public domain).
+        site_url = getattr(settings, 'SITE_URL', '') or request.build_absolute_uri('/').rstrip('/')
+        qr_data = site_url + reverse('parcel:parcel_detail', kwargs={'pk': parcel.pk})
         qr.add_data(qr_data)
         qr.make(fit=True)
         
@@ -313,66 +314,68 @@ class ParcelPrintView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
         img.save(buffer, format="PNG")
         qr_code = base64.b64encode(buffer.getvalue()).decode()
         
+        generated = timezone.now()
         context = {
             'parcel': parcel,
+            'owner': parcel.owner,  # the certificate is about the owner, not the viewer
             'qr_code': qr_code,
-            'site_url': settings.SITE_URL,
-            'generated_date': timezone.now()
+            'qr_url': qr_data,
+            'site_url': site_url,
+            'generated_date': generated,
+            # Stable per parcel, so reprints carry the same number.
+            'doc_number': f"BL-{parcel.created_at:%Y}-{parcel.pk:06d}",
+            'doc_reference': f"{parcel.land_id}/{generated:%Y%m%d-%H%M}",
+            'metadata_count': parcel.metadata_versions.count(),
         }
-        
+
         # Return HTML that can be printed (you can later add PDF generation)
-        html_content = render_to_string(self.template_name, context)
+        html_content = render_to_string(self.template_name, context, request=request)
         return HttpResponse(html_content)
 
 
 class FreezeParcelView(LoginRequiredMixin, UserPassesTestMixin, View):
     def test_func(self):
-        parcel = get_object_or_404(Parcel, pk=self.kwargs['pk'])
-        return (
-            parcel.owner == self.request.user  # Updated to use owner comparison
-            or self.request.user.is_staff
-            or self.request.user.is_superuser
-        )
+        # freezeParcel() is admin-only in the contract, so only staff may use this.
+        return self.request.user.is_staff or self.request.user.is_superuser
 
     def post(self, request, *args, **kwargs):
         parcel = get_object_or_404(Parcel, pk=self.kwargs['pk'])
+        new_status = not parcel.is_frozen
+        action = 'frozen' if new_status else 'unfrozen'
+
+        # Blockchain first, signed by the contract admin (system wallet). The local
+        # record only changes once the chain has accepted the change.
+        try:
+            blockchain = BlockchainService()
+            tx_hash = blockchain.set_parcel_frozen(parcel.land_id, new_status)
+        except Exception as blockchain_error:
+            logger.warning("Freeze update failed on blockchain for %s: %s",
+                           parcel.land_id, blockchain_error, exc_info=True)
+            messages.error(request, f"Parcel {parcel.land_id} was not {action}: the blockchain "
+                                    f"rejected the change ({blockchain_error}).")
+            return redirect('parcel:parcel_detail', pk=parcel.pk)
+
         try:
             with transaction.atomic():
-                new_status = not parcel.is_frozen
                 parcel.is_frozen = new_status
                 parcel.save(update_fields=['is_frozen'])
-
-                # Blockchain operation with error handling
-                try:
-                    blockchain = BlockchainService(user=request.user)
-                    if new_status:
-                        tx_hash = blockchain.freeze_parcel(parcel.land_id)
-                        msg = f"Parcel {parcel.land_id} frozen successfully."
-                    else:
-                        tx_hash = blockchain.unfreeze_parcel(parcel.land_id)
-                        msg = f"Parcel {parcel.land_id} unfrozen successfully."
-
-                    parcel.transaction_hash = tx_hash
-                    parcel.save(update_fields=['transaction_hash'])
-                    
-                    messages.success(request, msg)
-                    
-                except Exception as blockchain_error:
-                    logger.warning("Blockchain operation failed: %s", blockchain_error, exc_info=True)
-                    messages.warning(request, f"Parcel status changed locally but blockchain operation failed: {blockchain_error}")
-
+                # Keep parcel.transaction_hash as the registration tx; log this one here.
                 ParcelMetadata.objects.create(
                     parcel=parcel,
+                    ipfs_hash=parcel.latest_ipfs_hash or '',
                     uploader=request.user,
-                    notes=f"Parcel {'frozen' if new_status else 'unfrozen'}",
+                    notes=f"Parcel {action}",
                     is_status_change=True,
+                    transaction_hash=tx_hash,
                 )
-
+            messages.success(request, f"Parcel {parcel.land_id} {action}. Transaction: {tx_hash}")
         except Exception as e:
-            logger.error("Error updating parcel freeze status: %s", e, exc_info=True)
-            messages.error(request, f"Error updating parcel: {e}")
+            logger.critical("Parcel %s %s on chain (tx %s) but the database update failed: %s",
+                            parcel.land_id, action, tx_hash, e, exc_info=True)
+            messages.error(request, f"Parcel {parcel.land_id} was {action} on the blockchain "
+                                    f"(transaction {tx_hash}) but the site could not record it. "
+                                    f"Please resync this parcel.")
 
-        # FIXED: Use the correct URL name for parcel detail
         return redirect('parcel:parcel_detail', pk=parcel.pk)
 
 

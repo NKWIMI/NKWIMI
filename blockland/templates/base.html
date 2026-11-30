@@ -1,10 +1,12 @@
 {% load static %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="light">
+<html lang="{{ LANGUAGE_CODE }}" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Blockland - Secure Land Registry on Blockchain{% endblock %}</title>
+    <title>{% block title %}{% translate "Blockland - Secure Land Registry on Blockchain" %}{% endblock %}</title>
 
     <!-- Favicon -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏠</text></svg>">
@@ -36,7 +38,7 @@
             </a>
             
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" 
-                    aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                    aria-controls="navbarContent" aria-expanded="false" aria-label="{% translate "Toggle navigation" %}">
                 <span class="navbar-toggler-icon"></span>
             </button>
             
@@ -44,24 +46,24 @@
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'blockchain-explorer' %}">
-                            <i class="fas fa-search me-1"></i> Explorer
+                            <i class="fas fa-search me-1"></i> {% translate "Explorer" %}
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'docs' %}">
-                            <i class="fas fa-book me-1"></i> Documentation
+                            <i class="fas fa-book me-1"></i> {% translate "Documentation" %}
                         </a>
                     </li>
                     
                     <!-- Information pages -->
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'info:blockchain_info' %}">
-                            <i class="fas fa-info-circle me-1"></i> Blockchain Info
+                            <i class="fas fa-info-circle me-1"></i> {% translate "Blockchain Info" %}
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'info:how_it_works' %}">
-                            <i class="fas fa-cogs me-1"></i> How It Works
+                            <i class="fas fa-cogs me-1"></i> {% translate "How It Works" %}
                         </a>
                     </li>
                     
@@ -77,30 +79,30 @@
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" 
                         data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="fas fa-cog me-1"></i> Admin
+                            <i class="fas fa-cog me-1"></i> {% translate "Admin" %}
                         </a>
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item" href="{% url 'admin_panel:admin_dashboard' %}">
-                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                                <i class="fas fa-tachometer-alt me-2"></i>{% translate "Dashboard" %}
                             </a></li>
                             <li><a class="dropdown-item" href="{% url 'admin_panel:admin_manage_users' %}">
-                                <i class="fas fa-users me-2"></i>Manage Users
+                                <i class="fas fa-users me-2"></i>{% translate "Manage Users" %}
                             </a></li>
                             <li><a class="dropdown-item" href="{% url 'admin_panel:admin_manage_parcels' %}">
-                                <i class="fas fa-map-marker-alt me-2"></i>Manage Parcels
+                                <i class="fas fa-map-marker-alt me-2"></i>{% translate "Manage Parcels" %}
                             </a></li>
                             <li><a class="dropdown-item" href="{% url 'admin_panel:admin_logs' %}">  <!-- FIXED: admin_logs -->
-                                <i class="fas fa-clipboard-list me-2"></i>System Logs
+                                <i class="fas fa-clipboard-list me-2"></i>{% translate "System Logs" %}
                             </a></li>
                             <li><a class="dropdown-item" href="{% url 'admin_panel:admin_reports' %}">  <!-- FIXED: admin_reports -->
-                                <i class="fas fa-chart-bar me-2"></i>Generate Reports
+                                <i class="fas fa-chart-bar me-2"></i>{% translate "Generate Reports" %}
                             </a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="{% url 'admin_panel:admin_transfer_history' %}">  <!-- FIXED: admin_transfer_history -->
-                                <i class="fas fa-exchange-alt me-2"></i>Transfer History
+                                <i class="fas fa-exchange-alt me-2"></i>{% translate "Transfer History" %}
                             </a></li>
                             <li><a class="dropdown-item" href="{% url 'admin_panel:admin_transactions' %}">  <!-- FIXED: admin_transactions -->
-                                <i class="fas fa-receipt me-2"></i>Transaction History
+                                <i class="fas fa-receipt me-2"></i>{% translate "Transaction History" %}
                             </a></li>
                         </ul>
                     </li>
@@ -116,24 +118,24 @@
                             <i class="fas fa-user-circle me-2"></i>
                             {{ user.username }}
                             {% if user.is_staff or user.is_superuser %}
-                            <span class="badge bg-warning ms-1">Admin</span>
+                            <span class="badge bg-warning ms-1">{% translate "Admin" %}</span>
                             {% endif %}
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end shadow">
                             <li><a class="dropdown-item" href="{% url 'profile:profile_detail' %}">
-                                <i class="fas fa-user-circle me-2"></i>Profile
+                                <i class="fas fa-user-circle me-2"></i>{% translate "Profile" %}
                             </a></li>
                             <li><a class="dropdown-item" href="{% url 'profile:user_dashboard' %}">
-                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                                <i class="fas fa-tachometer-alt me-2"></i>{% translate "Dashboard" %}
                             </a></li>
                             
                             {% if user.is_staff or user.is_superuser %}
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="{% url 'admin_panel:admin_dashboard' %}">
-                                <i class="fas fa-cog me-2"></i>Admin Panel
+                                <i class="fas fa-cog me-2"></i>{% translate "Admin Panel" %}
                             </a></li>
                             <li><a class="dropdown-item" href="{% url 'admin_panel:admin_parcel_create' %}">
-                                <i class="fas fa-plus-circle me-2"></i>Create Parcel
+                                <i class="fas fa-plus-circle me-2"></i>{% translate "Create Parcel" %}
                             </a></li>
                             {% endif %}
                             
@@ -142,7 +144,7 @@
                                 <form action="{% url 'auth:logout' %}" method="post" class="d-inline">
                                     {% csrf_token %}
                                     <button type="submit" class="dropdown-item border-0 bg-transparent w-100 text-start">
-                                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                                        <i class="fas fa-sign-out-alt me-2"></i>{% translate "Logout" %}
                                     </button>
                                 </form>
                             </li>
@@ -154,21 +156,47 @@
                         <form action="{% url 'auth:logout' %}" method="post" class="d-inline">
                             {% csrf_token %}
                             <button type="submit" class="btn btn-outline-light btn-sm">
-                                <i class="fas fa-sign-out-alt me-1"></i>Logout
+                                <i class="fas fa-sign-out-alt me-1"></i>{% translate "Logout" %}
                             </button>
                         </form>
                     </li>
                     {% else %}
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'auth:login' %}">
-                            <i class="fas fa-sign-in-alt me-1"></i> Login
+                            <i class="fas fa-sign-in-alt me-1"></i> {% translate "Login" %}
                         </a>
                     </li>
                     {% endif %}
                     
+                    <!-- Language switcher -->
+                    {% get_available_languages as LANGUAGES %}
+                    {% get_language_info_list for LANGUAGES as languages %}
+                    <li class="nav-item dropdown ms-lg-2">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                           aria-expanded="false" aria-label="{% translate "Language" %}">
+                            <i class="fas fa-globe me-1"></i>{{ LANGUAGE_CODE|language_name_local }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow">
+                            {% for lang in languages %}
+                            <li>
+                                <form action="{% url 'set_language' %}" method="post" class="m-0">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                    <input type="hidden" name="language" value="{{ lang.code }}">
+                                    <button type="submit" lang="{{ lang.code }}"
+                                            class="dropdown-item{% if lang.code == LANGUAGE_CODE %} active{% endif %}"
+                                            {% if lang.code == LANGUAGE_CODE %}aria-current="true"{% endif %}>
+                                        {{ lang.name_local }}
+                                    </button>
+                                </form>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+
                     <!-- Dark/Light Mode Toggle -->
                     <li class="nav-item ms-2">
-                        <button class="btn btn-link nav-link py-2 px-2" id="themeToggle" title="Toggle theme">
+                        <button class="btn btn-link nav-link py-2 px-2" id="themeToggle" title="{% translate "Toggle theme" %}">
                             <i class="fas fa-moon"></i>
                         </button>
                     </li>
@@ -184,7 +212,7 @@
             {% for message in messages %}
             <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
                 {{ message }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{% translate "Close" %}"></button>
             </div>
             {% endfor %}
         </div>
@@ -200,29 +228,28 @@
                 <div class="col-md-4 mb-4 mb-md-0">
                     <h5 class="fw-bold mb-3">Blockland</h5>
                     <p class="text-muted">
-                        Secure land registry on the Ethereum blockchain.
-                        Fraud-proof, transparent, and tamper-resistant.
+                        {% translate "Secure land registry on the Ethereum blockchain. Fraud-proof, transparent, and tamper-resistant." %}
                     </p>
                 </div>
                 <div class="col-md-2 mb-4 mb-md-0">
-                    <h5 class="fw-bold mb-3">Explore</h5>
+                    <h5 class="fw-bold mb-3">{% translate "Explore" %}</h5>
                     <ul class="list-unstyled">
-                        <li class="mb-2"><a href="{% url 'blockchain-explorer' %}" class="text-decoration-none text-muted">Block Explorer</a></li>
-                        <li class="mb-2"><a href="{% url 'docs' %}" class="text-decoration-none text-muted">Documentation</a></li>
-                        <li class="mb-2"><a href="{% url 'info:blockchain_info' %}" class="text-decoration-none text-muted">Learn about blockchain</a></li>
-                        <li class="mb-2"><a href="{% url 'info:how_it_works' %}" class="text-decoration-none text-muted">How It Works</a></li>
+                        <li class="mb-2"><a href="{% url 'blockchain-explorer' %}" class="text-decoration-none text-muted">{% translate "Block Explorer" %}</a></li>
+                        <li class="mb-2"><a href="{% url 'docs' %}" class="text-decoration-none text-muted">{% translate "Documentation" %}</a></li>
+                        <li class="mb-2"><a href="{% url 'info:blockchain_info' %}" class="text-decoration-none text-muted">{% translate "Learn about blockchain" %}</a></li>
+                        <li class="mb-2"><a href="{% url 'info:how_it_works' %}" class="text-decoration-none text-muted">{% translate "How It Works" %}</a></li>
                     </ul>
                 </div>
                 <div class="col-md-2 mb-4 mb-md-0">
-                    <h5 class="fw-bold mb-3">Legal</h5>
+                    <h5 class="fw-bold mb-3">{% translate "Legal" %}</h5>
                     <ul class="list-unstyled">
-                        <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Terms</a></li>
-                        <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Privacy</a></li>
-                        <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Cookies</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-muted">{% translate "Terms" %}</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-muted">{% translate "Privacy" %}</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-muted">{% translate "Cookies" %}</a></li>
                     </ul>
                 </div>
                 <div class="col-md-4">
-                    <h5 class="fw-bold mb-3">Connect</h5>
+                    <h5 class="fw-bold mb-3">{% translate "Connect" %}</h5>
                     <div class="d-flex gap-3 mb-3">
                         <a href="#" class="text-white"><i class="fab fa-twitter fa-lg"></i></a>
                         <a href="#" class="text-white"><i class="fab fa-github fa-lg"></i></a>
@@ -230,7 +257,7 @@
                         <a href="#" class="text-white"><i class="fab fa-telegram fa-lg"></i></a>
                     </div>
                     <p class="text-muted small mb-0">
-                        &copy; {% now "Y" %} Blockland. All rights reserved.
+                        &copy; {% now "Y" %} {% translate "Blockland. All rights reserved." %}
                     </p>
                 </div>
             </div>

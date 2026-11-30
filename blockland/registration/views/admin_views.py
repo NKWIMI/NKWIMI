@@ -163,8 +163,8 @@ class AdminVerifyUserView(LoginRequiredMixin, UserPassesTestMixin, View):
             messages.success(request, f'User {user.username} has been verified successfully.')
         except Exception as e:
             messages.error(request, f'Error verifying user: {str(e)}')
-        
-        return redirect('admin_users')
+
+        return redirect('admin_panel:admin_user_detail', pk=user.pk)
 
 class AdminUserCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
     model = User
@@ -187,13 +187,11 @@ class AdminUserCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
             user.encrypted_private_key = private_key  # For development
             user.save()
             
-            # Fund the wallet in development
-            if settings.DEBUG:
-                try:
-                    blockchain = BlockchainService()
-                    blockchain.fund_user_account(account.address, 2.0)  # Fund with 2 ETH
-                except Exception as e:
-                    logger.warning(f"Could not auto-fund user wallet: {e}")
+            # Give the new wallet test ETH (amount from WALLET_FUND_AMOUNT_ETH)
+            try:
+                BlockchainService().fund_user_account(account.address)
+            except Exception as e:
+                logger.warning(f"Could not auto-fund user wallet: {e}")
             
             # Log the action
             AuditLog.objects.create(
@@ -425,45 +423,86 @@ class AdminParcelCreateView(AdminBaseView, CreateView):
     """Create a new parcel"""
     model = Parcel
     form_class = ParcelRegistrationForm
-    template_name = 'admin/parcel_form.html'
+    # admin/parcel_form.html never existed; reuse the parcel registration page.
+    template_name = 'registration/register_parcel.html'
     success_url = reverse_lazy('admin_panel:admin_manage_parcels')
 
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs['user'] = self.request.user  # the form needs it (owner choices, save())
+        return kwargs
+
+    def get_form(self, form_class=None):
+        form = super().get_form(form_class)
+        # The owner's wallet is taken from the chosen owner in form_valid().
+        form.fields['owner_address'].required = False
+        form.fields['owner_address'].help_text = "Leave empty to use the owner's wallet address."
+        return form
+
     def form_valid(self, form):
+        from django.db import transaction as db_transaction
         try:
             parcel = form.save(commit=False)
-            parcel.owner = self.request.user.profile
-            parcel.owner_address = self.request.user.blockchain_address
+            # Use the owner chosen in the form; the on-chain owner is their wallet.
+            if not parcel.owner_id:
+                form.add_error('owner', 'Choose the parcel owner.')
+                return self.form_invalid(form)
+            if not parcel.owner.blockchain_address:
+                form.add_error('owner', f'{parcel.owner.username} has no blockchain wallet yet.')
+                return self.form_invalid(form)
+            parcel.owner_address = parcel.owner.blockchain_address
 
             # File upload to IPFS
             if 'contract_file' in self.request.FILES:
                 file_service = FileHashService()
                 parcel.latest_ipfs_hash = file_service.add_file(self.request.FILES['contract_file'])
 
-            parcel.save()
+            if not parcel.latest_ipfs_hash:
+                # The contract requires a document hash. Without an uploaded file,
+                # record a fingerprint of the registration details instead.
+                import hashlib
+                import json as _json
+                record = {
+                    'land_id': parcel.land_id,
+                    'owner': parcel.owner_address,
+                    'size_sqm': str(parcel.size_sqm),
+                    'coordinates': parcel.coordinates,
+                    'registered_at': timezone.now().isoformat(),
+                }
+                parcel.latest_ipfs_hash = 'sha256:' + hashlib.sha256(
+                    _json.dumps(record, sort_keys=True).encode()).hexdigest()
 
-            # Register on blockchain
-            blockchain = BlockchainService(self.request.user)
-            tx_hash = blockchain.register_parcel(
-                parcel.land_id, 
-                parcel.owner_address, 
-                parcel.latest_ipfs_hash or ''
-            )
-            parcel.transaction_hash = tx_hash
-            parcel.save(update_fields=['transaction_hash'])
+            # Save and register together: if the blockchain registration fails,
+            # the parcel is not left behind in the database only.
+            with db_transaction.atomic():
+                parcel.save()
 
-            ParcelMetadata.objects.create(
-                parcel=parcel,
-                ipfs_hash=parcel.latest_ipfs_hash or '',
-                uploader=self.request.user,
-                notes="Initial registration (admin)",
-            )
+                # registerParcel() is admin-only in the contract, so sign with the
+                # system (contract admin) wallet, not the staff user's own.
+                blockchain = BlockchainService()
+                tx_hash = blockchain.register_parcel(
+                    parcel.land_id,
+                    parcel.owner_address,
+                    parcel.latest_ipfs_hash or ''
+                )
+                parcel.transaction_hash = tx_hash
+                parcel.save(update_fields=['transaction_hash'])
 
-            AuditLog.objects.create(
-                user=self.request.user, 
-                action='PARCEL_CREATED', 
-                content_object=parcel,
-                details={'created_by': self.request.user.username}
-            )
+                ParcelMetadata.objects.create(
+                    parcel=parcel,
+                    ipfs_hash=parcel.latest_ipfs_hash or '',
+                    uploader=self.request.user,
+                    notes="Initial registration (admin)",
+                    transaction_hash=tx_hash,
+                )
+
+                AuditLog.objects.create(
+                    user=self.request.user,
+                    action='PARCEL_CREATED',
+                    content_object=parcel,
+                    details={'created_by': self.request.user.username, 'tx_hash': tx_hash}
+                )
+            messages.success(self.request, f'Parcel {parcel.land_id} registered for {parcel.owner.username}. Transaction: {tx_hash}')
             return redirect(self.success_url)
         except Exception as e:
             logger.error(f"Error creating parcel: {e}", exc_info=True)

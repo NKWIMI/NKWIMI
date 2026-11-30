@@ -53,7 +53,7 @@ class AuditLog(models.Model):
         """Sync audit log to CouchDB"""
         from .utils import get_couchdb_connection
         db = get_couchdb_connection()
-        if db:
+        if db is not None:
             audit_doc = {
                 'type': 'audit_log',
                 'postgres_id': self.id,
@@ -88,7 +88,7 @@ class AuditLog(models.Model):
         """Override delete to also remove from CouchDB"""
         from .utils import get_couchdb_connection
         db = get_couchdb_connection()
-        if db and self.couchdb_id:
+        if db is not None and self.couchdb_id:
             try:
                 doc = db[self.couchdb_id]
                 db.delete(doc)
@@ -206,7 +206,7 @@ class MetadataVersion(models.Model):
         """Sync metadata version to CouchDB"""
         from .utils import get_couchdb_connection
         db = get_couchdb_connection()
-        if db:
+        if db is not None:
             metadata_doc = {
                 'type': 'metadata_version',
                 'postgres_id': self.id,
@@ -243,7 +243,7 @@ class MetadataVersion(models.Model):
         """Override delete to also remove from CouchDB"""
         from .utils import get_couchdb_connection
         db = get_couchdb_connection()
-        if db and self.couchdb_id:
+        if db is not None and self.couchdb_id:
             try:
                 doc = db[self.couchdb_id]
                 db.delete(doc)

@@ -43,7 +43,7 @@ echo.
 echo ============================================================
 echo  Setup finished. Next steps are in SETUP.md:
 echo   - fill in .env and blockchain\.env
-echo   - start Ganache and CouchDB
+echo   - install CouchDB, start the blockchain: cd blockchain ^& npx hardhat node --port 7545
 echo   - deploy the contract, then: run.bat
 echo ============================================================
 pause

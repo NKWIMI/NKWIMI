@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load crispy_forms_tags %}
 
-{% block title %}Initiate Transfer - Blockland{% endblock %}
+{% block title %}{% translate "Initiate Transfer - Blockland" %}{% endblock %}
 
 {% block content %}
 <div class="container py-5">
@@ -11,9 +12,9 @@
                 <div class="card-header bg-primary text-white">
                     <h2 class="mb-0">
                         {% if user.is_staff or user.is_superuser %}
-                            Admin: Initiate Property Transfer
+                            {% translate "Admin: Initiate Property Transfer" %}
                         {% else %}
-                            Initiate Property Transfer
+                            {% translate "Initiate Property Transfer" %}
                         {% endif %}
                     </h2>
                 </div>
@@ -24,9 +25,9 @@
                         <!-- Display for Admin ONLY - Shows ALL users dropdown -->
                         {% if user.is_staff or user.is_superuser %}
                         <div class="form-group mb-3">
-                            <label class="form-label"><strong>Select Parcel Owner</strong></label>
+                            <label class="form-label"><strong>{% translate "Select Parcel Owner" %}</strong></label>
                             <select class="form-select" id="parcelOwnerSelect">
-                                <option value="">-- Select a user --</option>
+                                <option value="">{% translate "-- Select a user --" %}</option>
                                 {% for user_obj in form.fields.recipient.queryset %}
                                 <option value="{{ user_obj.id }}" data-address="{{ user_obj.blockchain_address }}">
                                     {{ user_obj.username }} ({{ user_obj.blockchain_address }})
@@ -34,26 +35,26 @@
                                 {% endfor %}
                             </select>
                             <small class="form-text text-muted">
-                                Choose the user who owns the parcel you want to transfer
+                                {% translate "Choose the user who owns the parcel you want to transfer" %}
                             </small>
                         </div>
                         {% else %}
                         <!-- Display for Regular User ONLY - Shows their own address -->
                         <div class="form-group mb-3">
-                            <label class="form-label"><strong>Your Blockchain Address</strong></label>
+                            <label class="form-label"><strong>{% translate "Your Blockchain Address" %}</strong></label>
                             <input type="text" class="form-control" value="{{ user.blockchain_address }}" readonly>
                             <small class="form-text text-muted">
-                                Current owner: {{ user.username }}
+                                {% translate "Current owner:" %} {{ user.username }}
                             </small>
                         </div>
                         {% endif %}
 
                         <!-- Display Recipient's Address -->
                         <div class="form-group mb-3">
-                            <label class="form-label"><strong>Recipient's Blockchain Address</strong></label>
+                            <label class="form-label"><strong>{% translate "Recipient's Blockchain Address" %}</strong></label>
                             <input type="text" class="form-control" id="recipientAddressDisplay" readonly>
                             <small class="form-text text-muted" id="recipientInfoDisplay">
-                                Select a recipient from the dropdown below
+                                {% translate "Select a recipient from the dropdown below" %}
                             </small>
                         </div>
 
@@ -62,10 +63,10 @@
                         
                         <div class="form-group mt-4">
                             <button type="submit" class="btn btn-primary btn-lg">
-                                <i class="fas fa-paper-plane"></i> Initiate Transfer
+                                <i class="fas fa-paper-plane"></i> {% translate "Initiate Transfer" %}
                             </button>
                             <a href="{% url 'transfer:transfer_list' %}" class="btn btn-secondary btn-lg">
-                                <i class="fas fa-times"></i> Cancel
+                                <i class="fas fa-times"></i> {% translate "Cancel" %}
                             </a>
                         </div>
                     </form>

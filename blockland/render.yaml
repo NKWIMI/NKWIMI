@@ -1,0 +1,42 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Free web service. Secrets are entered in the Render dashboard (sync: false),
+# never committed here. See HOSTING.md for where each value comes from.
+services:
+  - type: web
+    name: blockland
+    runtime: python
+    plan: free
+    region: ohio  # same region as the Neon database (AWS US East 2)
+    buildCommand: ./build.sh
+    startCommand: gunicorn blockland.wsgi:application --workers 2 --timeout 120
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: REQUIRE_IPFS
+        value: "False"
+      # Database (Neon Postgres connection string)
+      - key: DATABASE_URL
+        sync: false
+      # CouchDB is off on the hosted site (no Cloudant account). To use Cloudant,
+      # set this to "True" in the Render dashboard and add COUCHDB_URL,
+      # COUCHDB_USERNAME and COUCHDB_PASSWORD there (see HOSTING.md, step 6).
+      - key: COUCHDB_ENABLED
+        value: "False"
+      # Blockchain (Sepolia via Alchemy)
+      - key: BLOCKCHAIN_NETWORK
+        value: sepolia
+      - key: BLOCKCHAIN_RPC_URL
+        sync: false
+      - key: CONTRACT_ADDRESS
+        sync: false
+      - key: EXPLORER_START_BLOCK
+        sync: false
+      - key: ETHEREUM_PRIVATE_KEY
+        sync: false
+      - key: CONTRACT_ABI_PATH
+        value: abi.json

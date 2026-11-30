@@ -12,16 +12,17 @@ logger = logging.getLogger(__name__)
 
 # registration/models/utils.py
 def get_couchdb_connection():
+    if not getattr(settings, 'COUCHDB_ENABLED', True):
+        return None
     try:
         from couchdb import Server
-        import os
-        from django.conf import settings
-        
+
         # Check if CouchDB settings are configured
         if not hasattr(settings, 'COUCHDB_USER') or not hasattr(settings, 'COUCHDB_PASSWORD'):
             return None
             
-        server = Server(f"http://{settings.COUCHDB_USER}:{settings.COUCHDB_PASSWORD}@localhost:5984/")
+        server = Server(getattr(settings, 'COUCHDB_URL', 'http://localhost:5984/'))
+        server.resource.credentials = (settings.COUCHDB_USER, settings.COUCHDB_PASSWORD)
         db = server['land_registration']
         return db
     except Exception as e:

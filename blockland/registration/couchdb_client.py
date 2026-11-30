@@ -18,7 +18,17 @@ def _deep_coerce(obj):
         return [_deep_coerce(v) for v in obj]
     return _coerce(obj)
 
+class CouchDBDisabled(RuntimeError):
+    """Raised when CouchDB is switched off with COUCHDB_ENABLED=False."""
+
+
+def couchdb_enabled():
+    return getattr(settings, 'COUCHDB_ENABLED', True)
+
+
 def get_server():
+    if not couchdb_enabled():
+        raise CouchDBDisabled('CouchDB is switched off (COUCHDB_ENABLED=False)')
     server = Server(settings.COUCHDB["URL"])
     # set basic auth without embedding creds in URL
     server.resource.credentials = (

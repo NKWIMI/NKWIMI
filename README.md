@@ -54,12 +54,14 @@ A web app that grades tomatoes as **fresh or rotten** from a photo and **shows w
 
 A web application that keeps land records **transparent and tamper-resistant**, to help reduce land ownership conflicts in the DR Congo.
 
-- Designed and built end to end, from requirements analysis to a working prototype
-- **Django (Python)** backend and web interface: parcel registration, ownership transfers, admin dashboard, block explorer
-- **Solidity** smart contract (`LandRegistry.sol`) compiled and deployed with **Hardhat**, connected through **Web3.py** to a local Ethereum blockchain (**Ganache**)
-- Documents stored on **IPFS** (Pinata) with file hashes recorded on-chain; metadata in **CouchDB**
-- AI-assisted document checks (**TensorFlow**, **OpenCV**, Tesseract OCR)
-- 📘 [Setup guide](https://github.com/NKWIMI/NKWIMI/blob/main/blockland/SETUP.md)
+- Designed and built end to end, from requirements analysis to a working, publicly hosted prototype
+- **Django (Python)** backend and web interface: parcel registration, ownership transfers approved by both parties, parcel freezing, printable land certificates with QR codes, admin dashboard, block explorer
+- **Solidity** smart contract (`LandRegistry.sol`) built and deployed with **Hardhat**, connected through **Web3.py**: a local Ethereum chain for development and the **Sepolia** test network for the live demo
+- Hosted for free on **Render**, with **PostgreSQL** on **Neon**; each user gets their own wallet, funded automatically with test ETH
+- Available in 5 languages: English, French, Korean, Chinese and Swahili
+- Documents on **IPFS** (Pinata) with file hashes recorded on-chain; metadata copy in **CouchDB**; AI-assisted document checks (**OpenCV**, Tesseract OCR)
+- 53 automated tests
+- 🌐 [Live demo](https://blockland-y7xe.onrender.com) (Sepolia test network; the first visit can take up to a minute to start) · 📘 [Setup guide](https://github.com/NKWIMI/NKWIMI/blob/main/blockland/SETUP.md) · ☁️ [Hosting guide](https://github.com/NKWIMI/NKWIMI/blob/main/blockland/HOSTING.md)
 
 ---
 

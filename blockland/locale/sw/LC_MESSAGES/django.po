@@ -1,0 +1,1148 @@
+# Blockland translations (sw).
+# Machine-assisted; please have a native speaker review.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Blockland\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:16+0900\n"
+"PO-Revision-Date: 2026-11-30 12:00+0000\n"
+"Last-Translator: Blockland team\n"
+"Language-Team: Blockland\n"
+"Language: sw\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+#: .\blockland\settings.py:189
+msgid "English"
+msgstr "Kiingereza"
+
+#: .\blockland\settings.py:190
+msgid "French"
+msgstr "Kifaransa"
+
+#: .\blockland\settings.py:191
+msgid "Korean"
+msgstr "Kikorea"
+
+#: .\blockland\settings.py:192
+msgid "Simplified Chinese"
+msgstr "Kichina (Rahisi)"
+
+#: .\blockland\settings.py:193
+msgid "Swahili"
+msgstr "Kiswahili"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:4
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:9
+#: .\templates\base.html:237
+msgid "Block Explorer"
+msgstr "Kivinjari cha bloku"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:13
+msgid "Search by block height, block hash, or transaction hash..."
+msgstr "Tafuta kwa urefu wa bloku, hash ya bloku au hash ya muamala…"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:14
+msgid "Search"
+msgstr "Tafuta"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:21
+msgid "Block Details"
+msgstr "Maelezo ya bloku"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:27
+msgid "Block Height"
+msgstr "Urefu wa bloku"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:31
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:68
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:218
+msgid "Transactions"
+msgstr "Miamala"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:35
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:78
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:138
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:220
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:271
+msgid "Timestamp"
+msgstr "Muda"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:42
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:74
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:110
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:217
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:266
+msgid "Hash"
+msgstr "Hash"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:46
+msgid "Parent Hash"
+msgstr "Hash ya bloku iliyotangulia"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:50
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:219
+msgid "Miner"
+msgstr "Mchimbaji"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:54
+msgid "Difficulty"
+msgstr "Ugumu"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:58
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:130
+msgid "Gas Used"
+msgstr "Gesi iliyotumika"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:62
+msgid "Gas Limit"
+msgstr "Kikomo cha gesi"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:75
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:118
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:163
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:268
+msgid "From"
+msgstr "Kutoka"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:76
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:122
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:167
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:269
+msgid "To"
+msgstr "Kwenda"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:77
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:126
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:270
+msgid "Value"
+msgstr "Thamani"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:95
+msgid "No transactions in this block."
+msgstr "Hakuna miamala katika bloku hii."
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:104
+msgid "Transaction Details"
+msgstr "Maelezo ya muamala"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:114
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:267
+msgid "Block"
+msgstr "Bloku"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:134
+msgid "Gas Price"
+msgstr "Bei ya gesi"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:135
+msgid "Gwei"
+msgstr "Gwei"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:142
+#: .\registration\templates\registration\user_dashboard.html:81
+#: .\registration\templates\registration\user_dashboard.html:144
+#: .\registration\templates\transfers\list.html:22
+msgid "Status"
+msgstr "Hali"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:145
+msgid "Success"
+msgstr "Umefanikiwa"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:147
+msgid "Failed"
+msgstr "Umeshindwa"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:155
+msgid "Related Transfer"
+msgstr "Uhamisho unaohusiana"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:159
+msgid "Token ID"
+msgstr "Namba ya tokeni"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:178
+msgid "Latest Blocks"
+msgstr "Bloku za hivi karibuni"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:181
+msgid "Height:"
+msgstr "Urefu:"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:182
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:193
+msgid "Hash:"
+msgstr "Hash:"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:183
+msgid "Timestamp:"
+msgstr "Muda:"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:184
+msgid "Transactions:"
+msgstr "Miamala:"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:189
+msgid "Latest Transactions"
+msgstr "Miamala ya hivi karibuni"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:194
+#: .\registration\templates\registration\user_dashboard.html:100
+#: .\registration\templates\transfers\detail.html:28
+msgid "From:"
+msgstr "Kutoka:"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:195
+#: .\registration\templates\registration\user_dashboard.html:98
+#: .\registration\templates\transfers\detail.html:31
+msgid "To:"
+msgstr "Kwenda:"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:196
+msgid "Amount:"
+msgstr "Kiasi:"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:197
+msgid "Block:"
+msgstr "Bloku:"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:201
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:307
+msgid "No transactions found."
+msgstr "Hakuna miamala iliyopatikana."
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:205
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:210
+msgid "All Blocks"
+msgstr "Bloku zote"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:206
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:260
+msgid "All Transactions"
+msgstr "Miamala yote"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:216
+msgid "Height"
+msgstr "Urefu"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:255
+msgid "No blocks found."
+msgstr "Hakuna bloku zilizopatikana."
+
+#: .\registration\templates\registration\home.html:10
+msgid "Secure Land Registry on the Blockchain"
+msgstr "Masjala salama ya ardhi kwenye blockchain"
+
+#: .\registration\templates\registration\home.html:12
+msgid ""
+"Fraud-proof, transparent, and tamper-resistant ownership management powered "
+"by Ethereum."
+msgstr "Usimamizi wa umiliki usioweza kughushiwa, ulio wazi na usiobadilishika, unaoendeshwa na Ethereum."
+
+#: .\registration\templates\registration\home.html:17
+msgid "Go to Admin Dashboard"
+msgstr "Nenda kwenye dashibodi ya utawala"
+
+#: .\registration\templates\registration\home.html:18
+msgid "Admin Dashboard"
+msgstr "Dashibodi ya utawala"
+
+#: .\registration\templates\registration\home.html:22
+msgid "Go to User Dashboard"
+msgstr "Nenda kwenye dashibodi yangu"
+
+#: .\registration\templates\registration\home.html:23
+msgid "User Dashboard"
+msgstr "Dashibodi yangu"
+
+#: .\registration\templates\registration\home.html:25
+msgid "View Profile"
+msgstr "Tazama wasifu"
+
+#: .\registration\templates\registration\home.html:26 .\templates\base.html:126
+msgid "Profile"
+msgstr "Wasifu"
+
+#: .\registration\templates\registration\home.html:28
+msgid "View Parcels"
+msgstr "Tazama viwanja"
+
+#: .\registration\templates\registration\home.html:29
+msgid "My Parcels"
+msgstr "Viwanja vyangu"
+
+#: .\registration\templates\registration\home.html:33
+msgid "Login to your account"
+msgstr "Ingia kwenye akaunti yako"
+
+#: .\registration\templates\registration\home.html:34
+#: .\registration\templates\registration\login.html:77
+#: .\templates\base.html:166
+msgid "Login"
+msgstr "Ingia"
+
+#: .\registration\templates\registration\home.html:36 .\templates\base.html:239
+msgid "Learn about blockchain"
+msgstr "Jifunze kuhusu blockchain"
+
+#: .\registration\templates\registration\home.html:37
+msgid "Learn More"
+msgstr "Jifunze zaidi"
+
+#: .\registration\templates\registration\home.html:43
+msgid "Contact system administrator for account access."
+msgstr "Wasiliana na msimamizi wa mfumo ili upate akaunti."
+
+#: .\registration\templates\registration\home.html:54
+msgid "Why Choose Blockland?"
+msgstr "Kwa nini uchague Blockland?"
+
+#: .\registration\templates\registration\home.html:55
+msgid "Revolutionizing land registration with blockchain technology"
+msgstr "Kubadilisha usajili wa ardhi kwa teknolojia ya blockchain"
+
+#: .\registration\templates\registration\home.html:65
+msgid "Immutable Records"
+msgstr "Rekodi zisizobadilika"
+
+#: .\registration\templates\registration\home.html:67
+msgid ""
+"Once recorded on the blockchain, land ownership data cannot be altered or "
+"tampered with, ensuring permanent integrity."
+msgstr "Taarifa za umiliki wa ardhi zikishaandikwa kwenye blockchain haziwezi kubadilishwa wala kughushiwa, hivyo uadilifu wake unadumu milele."
+
+#: .\registration\templates\registration\home.html:79
+msgid "Transparent History"
+msgstr "Historia iliyo wazi"
+
+#: .\registration\templates\registration\home.html:81
+msgid ""
+"Complete transaction history and ownership records are visible to authorized "
+"parties, reducing fraud and disputes."
+msgstr "Historia kamili ya miamala na rekodi za umiliki zinaonekana kwa wahusika walioidhinishwa, hivyo kupunguza udanganyifu na migogoro."
+
+#: .\registration\templates\registration\home.html:93
+msgid "Instant Verification"
+msgstr "Uhakiki wa papo hapo"
+
+#: .\registration\templates\registration\home.html:95
+msgid ""
+"Verify property ownership and transaction history instantly without "
+"intermediaries or lengthy bureaucratic processes."
+msgstr "Hakiki umiliki wa mali na historia ya miamala papo hapo bila madalali wala taratibu ndefu za kiofisi."
+
+#: .\registration\templates\registration\home.html:108 .\templates\base.html:66
+#: .\templates\base.html:240
+msgid "How It Works"
+msgstr "Jinsi inavyofanya kazi"
+
+#: .\registration\templates\registration\home.html:109
+msgid "Simple steps to secure your land ownership"
+msgstr "Hatua rahisi za kulinda umiliki wa ardhi yako"
+
+#: .\registration\templates\registration\home.html:116
+msgid "Register Your Property"
+msgstr "Sajili mali yako"
+
+#: .\registration\templates\registration\home.html:117
+msgid ""
+"Upload your property documents and create a digital land parcel on the "
+"blockchain."
+msgstr "Pakia nyaraka za mali yako na uunde kiwanja cha kidijitali kwenye blockchain."
+
+#: .\registration\templates\registration\home.html:122
+msgid "Smart Contract Verification"
+msgstr "Uhakiki kwa mkataba mahiri"
+
+#: .\registration\templates\registration\home.html:123
+msgid ""
+"Our system verifies ownership through smart contracts and creates an "
+"immutable record."
+msgstr "Mfumo wetu unahakiki umiliki kwa mikataba mahiri na kuunda rekodi isiyobadilika."
+
+#: .\registration\templates\registration\home.html:128
+msgid "Secure Transactions"
+msgstr "Miamala salama"
+
+#: .\registration\templates\registration\home.html:129
+msgid "Transfer ownership through secure, transparent blockchain transactions."
+msgstr "Hamisha umiliki kupitia miamala ya blockchain iliyo salama na wazi."
+
+#: .\registration\templates\registration\home.html:134
+msgid "24/7 Access"
+msgstr "Upatikanaji saa 24 kila siku"
+
+#: .\registration\templates\registration\home.html:135
+msgid "Access your property records anytime, anywhere with complete security."
+msgstr "Fikia rekodi za mali yako wakati wowote, mahali popote, kwa usalama kamili."
+
+#: .\registration\templates\registration\home.html:141
+msgid "Blockchain Process"
+msgstr "Mchakato wa blockchain"
+
+#: .\registration\templates\registration\home.html:142
+msgid "Visual representation of the blockchain land registration process"
+msgstr "Mchoro unaoonyesha mchakato wa usajili wa ardhi kwenye blockchain"
+
+#: .\registration\templates\registration\home.html:155
+msgid "Properties Registered"
+msgstr "Mali zilizosajiliwa"
+
+#: .\registration\templates\registration\home.html:159
+msgid "Uptime Guarantee"
+msgstr "Uhakika wa upatikanaji"
+
+#: .\registration\templates\registration\home.html:163
+msgid "Support Available"
+msgstr "Msaada unapatikana"
+
+#: .\registration\templates\registration\home.html:167
+msgid "Security Breaches"
+msgstr "Uvunjaji wa usalama"
+
+#: .\registration\templates\registration\home.html:176
+msgid "Ready to Secure Your Property?"
+msgstr "Uko tayari kulinda mali yako?"
+
+#: .\registration\templates\registration\home.html:177
+msgid ""
+"Join thousands of property owners who have already secured their land titles "
+"on the blockchain."
+msgstr "Jiunge na maelfu ya wamiliki ambao tayari wamelinda hati zao za ardhi kwenye blockchain."
+
+#: .\registration\templates\registration\home.html:181
+msgid "See Demo"
+msgstr "Tazama onyesho"
+
+#: .\registration\templates\registration\login.html:15
+msgid "Login to Blockland"
+msgstr "Ingia Blockland"
+
+#: .\registration\templates\registration\login.html:16
+msgid "Secure access to your blockchain properties"
+msgstr "Ufikiaji salama wa mali zako kwenye blockchain"
+
+#: .\registration\templates\registration\login.html:25
+#: .\registration\templates\registration\login.html:36
+#: .\registration\templates\registration\user_dashboard.html:22
+#: .\templates\base.html:215
+msgid "Close"
+msgstr "Funga"
+
+#: .\registration\templates\registration\login.html:45
+msgid "Username or Email"
+msgstr "Jina la mtumiaji au barua pepe"
+
+#: .\registration\templates\registration\login.html:57
+msgid "Password"
+msgstr "Nenosiri"
+
+#: .\registration\templates\registration\login.html:70
+msgid "Remember me"
+msgstr "Nikumbuke"
+
+#: .\registration\templates\registration\login.html:72
+msgid "Forgot password?"
+msgstr "Umesahau nenosiri?"
+
+#: .\registration\templates\registration\login.html:82
+msgid "Don't have an account?"
+msgstr "Huna akaunti?"
+
+#: .\registration\templates\registration\login.html:82
+msgid "Register"
+msgstr "Jisajili"
+
+#: .\registration\templates\registration\login.html:87
+msgid "Or login with"
+msgstr "Au ingia kwa"
+
+#: .\registration\templates\registration\parcel_detail.html:6
+msgid "Parcel Details:"
+msgstr "Maelezo ya kiwanja:"
+
+#: .\registration\templates\registration\parcel_detail.html:10
+msgid "Blockchain Owner Address:"
+msgstr "Anwani ya mmiliki kwenye blockchain:"
+
+#: .\registration\templates\registration\parcel_detail.html:13
+#: .\registration\templates\registration\parcel_detail.html:16
+msgid "Registered Owner:"
+msgstr "Mmiliki aliyesajiliwa:"
+
+#: .\registration\templates\registration\parcel_detail.html:14
+msgid "Email:"
+msgstr "Barua pepe:"
+
+#: .\registration\templates\registration\parcel_detail.html:16
+msgid "Not assigned"
+msgstr "Hajapangiwa"
+
+#: .\registration\templates\registration\parcel_detail.html:19
+msgid "Location:"
+msgstr "Mahali:"
+
+#: .\registration\templates\registration\parcel_detail.html:20
+msgid "Size:"
+msgstr "Ukubwa:"
+
+#: .\registration\templates\registration\parcel_detail.html:20
+msgid "sq.m"
+msgstr "m²"
+
+#: .\registration\templates\registration\parcel_detail.html:21
+#: .\registration\templates\transfers\detail.html:46
+msgid "Created:"
+msgstr "Kimeundwa:"
+
+#: .\registration\templates\registration\parcel_detail.html:22
+msgid "Last Updated:"
+msgstr "Kilisasishwa mwisho:"
+
+#: .\registration\templates\registration\parcel_detail.html:24
+#: .\registration\templates\transfers\detail.html:34
+msgid "Status:"
+msgstr "Hali:"
+
+#: .\registration\templates\registration\parcel_detail.html:26
+#: .\registration\templates\registration\parcel_list.html:28
+msgid "Frozen"
+msgstr "Kimezuiliwa"
+
+#: .\registration\templates\registration\parcel_detail.html:26
+#: .\registration\templates\registration\parcel_list.html:28
+msgid "Active"
+msgstr "Hai"
+
+#: .\registration\templates\registration\parcel_detail.html:31
+#: .\registration\templates\transfers\detail.html:65
+msgid "Blockchain TX:"
+msgstr "Muamala wa blockchain:"
+
+#: .\registration\templates\registration\parcel_detail.html:37
+msgid "Latest IPFS Hash:"
+msgstr "Hash ya IPFS ya hivi karibuni:"
+
+#: .\registration\templates\registration\parcel_detail.html:46
+msgid "You have permission to edit this parcel."
+msgstr "Una ruhusa ya kuhariri kiwanja hiki."
+
+#: .\registration\templates\registration\parcel_detail.html:48
+#: .\registration\templates\registration\parcel_detail.html:93
+msgid "Edit Parcel"
+msgstr "Hariri kiwanja"
+
+#: .\registration\templates\registration\parcel_detail.html:53
+msgid "Metadata History"
+msgstr "Historia ya metadata"
+
+#: .\registration\templates\registration\parcel_detail.html:59
+msgid "Version"
+msgstr "Toleo"
+
+#: .\registration\templates\registration\parcel_detail.html:60
+msgid "IPFS Hash"
+msgstr "Hash ya IPFS"
+
+#: .\registration\templates\registration\parcel_detail.html:61
+msgid "Uploaded By"
+msgstr "Kimepakiwa na"
+
+#: .\registration\templates\registration\parcel_detail.html:62
+#: .\registration\templates\registration\user_dashboard.html:82
+#: .\registration\templates\registration\user_dashboard.html:143
+#: .\registration\templates\transfers\list.html:23
+msgid "Date"
+msgstr "Tarehe"
+
+#: .\registration\templates\registration\parcel_detail.html:63
+msgid "Notes"
+msgstr "Maelezo"
+
+#: .\registration\templates\registration\parcel_detail.html:80
+msgid "No metadata history available."
+msgstr "Hakuna historia ya metadata."
+
+#: .\registration\templates\registration\parcel_detail.html:85
+msgid "Back to Parcel List"
+msgstr "Rudi kwenye orodha ya viwanja"
+
+#: .\registration\templates\registration\parcel_detail.html:88
+msgid "Back to Dashboard"
+msgstr "Rudi kwenye dashibodi"
+
+#: .\registration\templates\registration\parcel_detail.html:98
+msgid "Print Certificate"
+msgstr "Chapisha cheti"
+
+#: .\registration\templates\registration\parcel_detail.html:106
+msgid "Unfreeze Parcel"
+msgstr "Ondoa uzuiaji wa kiwanja"
+
+#: .\registration\templates\registration\parcel_detail.html:108
+msgid "Freeze Parcel"
+msgstr "Zuia kiwanja"
+
+#: .\registration\templates\registration\parcel_list.html:10
+msgid "Land Parcels"
+msgstr "Viwanja vya ardhi"
+
+#: .\registration\templates\registration\parcel_list.html:14
+msgid "Register New Parcel"
+msgstr "Sajili kiwanja kipya"
+
+#: .\registration\templates\registration\parcel_list.html:45
+msgid "Owner Address"
+msgstr "Anwani ya mmiliki"
+
+#: .\registration\templates\registration\parcel_list.html:53
+msgid "Size"
+msgstr "Ukubwa"
+
+#: .\registration\templates\registration\parcel_list.html:54
+msgid "sqm"
+msgstr "m²"
+
+#: .\registration\templates\registration\parcel_list.html:57
+msgid "Owner"
+msgstr "Mmiliki"
+
+#: .\registration\templates\registration\parcel_list.html:64
+msgid "Coordinates"
+msgstr "Kuratibu"
+
+#: .\registration\templates\registration\parcel_list.html:77
+#: .\registration\templates\registration\user_dashboard.html:111
+msgid "View Details"
+msgstr "Tazama maelezo"
+
+#: .\registration\templates\registration\parcel_list.html:82
+msgid "Edit"
+msgstr "Hariri"
+
+#: .\registration\templates\registration\parcel_list.html:93
+msgid "Parcel with no valid ID"
+msgstr "Kiwanja kisicho na namba halali"
+
+#: .\registration\templates\registration\parcel_list.html:104
+msgid "No parcels found"
+msgstr "Hakuna viwanja vilivyopatikana"
+
+#: .\registration\templates\registration\parcel_list.html:105
+msgid "Get started by registering your first land parcel"
+msgstr "Anza kwa kusajili kiwanja chako cha kwanza"
+
+#: .\registration\templates\registration\parcel_list.html:108
+msgid "Register First Parcel"
+msgstr "Sajili kiwanja cha kwanza"
+
+#: .\registration\templates\registration\user_dashboard.html:7
+msgid "🏠 Home"
+msgstr "🏠 Mwanzo"
+
+#: .\registration\templates\registration\user_dashboard.html:12
+msgid "Welcome to Your Dashboard,"
+msgstr "Karibu kwenye dashibodi yako,"
+
+#: .\registration\templates\registration\user_dashboard.html:13
+msgid "Manage your land parcels, transfers, and view your activity."
+msgstr "Simamia viwanja na uhamisho wako, na uone shughuli zako."
+
+#: .\registration\templates\registration\user_dashboard.html:34
+msgid "ETH Balance"
+msgstr "Salio la ETH"
+
+#: .\registration\templates\registration\user_dashboard.html:42
+msgid "My Transactions"
+msgstr "Miamala yangu"
+
+#: .\registration\templates\registration\user_dashboard.html:50
+#: .\registration\templates\transfers\list.html:9
+msgid "My Transfers"
+msgstr "Uhamisho wangu"
+
+#: .\registration\templates\registration\user_dashboard.html:58
+msgid "Last Login"
+msgstr "Kuingia mara ya mwisho"
+
+#: .\registration\templates\registration\user_dashboard.html:68
+msgid "My Recent Transfers"
+msgstr "Uhamisho wangu wa hivi karibuni"
+
+#: .\registration\templates\registration\user_dashboard.html:70
+msgid "View All Transfers"
+msgstr "Tazama uhamisho wote"
+
+#: .\registration\templates\registration\user_dashboard.html:78
+#: .\registration\templates\registration\user_dashboard.html:140
+msgid "Type"
+msgstr "Aina"
+
+#: .\registration\templates\registration\user_dashboard.html:79
+msgid "Counterparty"
+msgstr "Upande mwingine"
+
+#: .\registration\templates\registration\user_dashboard.html:80
+#: .\registration\templates\registration\user_dashboard.html:141
+msgid "Amount"
+msgstr "Kiasi"
+
+#: .\registration\templates\registration\user_dashboard.html:83
+#: .\registration\templates\transfers\detail.html:90
+#: .\registration\templates\transfers\list.html:24
+msgid "Actions"
+msgstr "Vitendo"
+
+#: .\registration\templates\registration\user_dashboard.html:91
+msgid "Sent"
+msgstr "Umetumwa"
+
+#: .\registration\templates\registration\user_dashboard.html:93
+msgid "Received"
+msgstr "Umepokelewa"
+
+#: .\registration\templates\registration\user_dashboard.html:114
+msgid "Print Transfer"
+msgstr "Chapisha uhamisho"
+
+#: .\registration\templates\registration\user_dashboard.html:121
+msgid "No recent transfers"
+msgstr "Hakuna uhamisho wa hivi karibuni"
+
+#: .\registration\templates\registration\user_dashboard.html:133
+msgid "My Recent Transactions"
+msgstr "Miamala yangu ya hivi karibuni"
+
+#: .\registration\templates\registration\user_dashboard.html:142
+#: .\registration\templates\transfers\list.html:20
+msgid "Property"
+msgstr "Mali"
+
+#: .\registration\templates\registration\user_dashboard.html:158
+msgid "N/A"
+msgstr "Haipo"
+
+#: .\registration\templates\registration\user_dashboard.html:170
+msgid "No recent transactions"
+msgstr "Hakuna miamala ya hivi karibuni"
+
+#: .\registration\templates\registration\user_dashboard.html:183
+msgid "🏢 View My Parcels"
+msgstr "🏢 Tazama viwanja vyangu"
+
+#: .\registration\templates\registration\user_dashboard.html:188
+msgid "📜 All Transfers"
+msgstr "📜 Uhamisho wote"
+
+#: .\registration\templates\registration\user_dashboard.html:193
+msgid "👤 My Profile"
+msgstr "👤 Wasifu wangu"
+
+#: .\registration\templates\registration\user_dashboard.html:199
+msgid "🚪 Logout"
+msgstr "🚪 Toka"
+
+#: .\registration\templates\registration\user_dashboard.html:208
+msgid "Blockchain Information"
+msgstr "Taarifa za blockchain"
+
+#: .\registration\templates\registration\user_dashboard.html:211
+msgid "Your Blockchain Address:"
+msgstr "Anwani yako ya blockchain:"
+
+#: .\registration\templates\registration\user_dashboard.html:212
+msgid "This address is used for all your blockchain transactions."
+msgstr "Anwani hii inatumika kwa miamala yako yote ya blockchain."
+
+#: .\registration\templates\registration\user_dashboard.html:219
+msgid "💡 Print Options:"
+msgstr "💡 Njia za kuchapisha:"
+
+#: .\registration\templates\registration\user_dashboard.html:221
+msgid "Click the 🖨️ icon next to any transfer to print transfer details"
+msgstr "Bofya alama ya 🖨️ karibu na uhamisho wowote ili kuchapisha maelezo yake"
+
+#: .\registration\templates\registration\user_dashboard.html:222
+msgid "Visit your parcels page to print parcel titles"
+msgstr "Tembelea ukurasa wa viwanja vyako ili kuchapisha vyeti vyake"
+
+#: .\registration\templates\registration\user_dashboard.html:223
+msgid "Use your browser's print function (Ctrl+P) for any page"
+msgstr "Tumia kipengele cha kuchapisha cha kivinjari (Ctrl+P) kwa ukurasa wowote"
+
+#: .\registration\templates\transfers\create.html:5
+msgid "Initiate Transfer - Blockland"
+msgstr "Anzisha uhamisho - Blockland"
+
+#: .\registration\templates\transfers\create.html:15
+msgid "Admin: Initiate Property Transfer"
+msgstr "Utawala: anzisha uhamisho wa mali"
+
+#: .\registration\templates\transfers\create.html:17
+msgid "Initiate Property Transfer"
+msgstr "Anzisha uhamisho wa mali"
+
+#: .\registration\templates\transfers\create.html:28
+msgid "Select Parcel Owner"
+msgstr "Chagua mmiliki wa kiwanja"
+
+#: .\registration\templates\transfers\create.html:30
+msgid "-- Select a user --"
+msgstr "-- Chagua mtumiaji --"
+
+#: .\registration\templates\transfers\create.html:38
+msgid "Choose the user who owns the parcel you want to transfer"
+msgstr "Chagua mtumiaji anayemiliki kiwanja unachotaka kuhamisha"
+
+#: .\registration\templates\transfers\create.html:44
+msgid "Your Blockchain Address"
+msgstr "Anwani yako ya blockchain"
+
+#: .\registration\templates\transfers\create.html:47
+msgid "Current owner:"
+msgstr "Mmiliki wa sasa:"
+
+#: .\registration\templates\transfers\create.html:54
+msgid "Recipient's Blockchain Address"
+msgstr "Anwani ya blockchain ya mpokeaji"
+
+#: .\registration\templates\transfers\create.html:57
+msgid "Select a recipient from the dropdown below"
+msgstr "Chagua mpokeaji kutoka kwenye orodha hapa chini"
+
+#: .\registration\templates\transfers\create.html:66
+msgid "Initiate Transfer"
+msgstr "Anzisha uhamisho"
+
+#: .\registration\templates\transfers\create.html:69
+msgid "Cancel"
+msgstr "Ghairi"
+
+#: .\registration\templates\transfers\detail.html:5
+msgid "Transfer Details - BlockLand"
+msgstr "Maelezo ya uhamisho - Blockland"
+
+#: .\registration\templates\transfers\detail.html:13
+msgid "Transfer Details"
+msgstr "Maelezo ya uhamisho"
+
+#: .\registration\templates\transfers\detail.html:14
+msgid "Transfer #"
+msgstr "Uhamisho namba "
+
+#: .\registration\templates\transfers\detail.html:19
+msgid "Transfer Information"
+msgstr "Taarifa za uhamisho"
+
+#: .\registration\templates\transfers\detail.html:22
+msgid "Transfer ID:"
+msgstr "Namba ya uhamisho:"
+
+#: .\registration\templates\transfers\detail.html:25
+msgid "Parcel:"
+msgstr "Kiwanja:"
+
+#: .\registration\templates\transfers\detail.html:50
+msgid "Sender Approved:"
+msgstr "Mtumaji ameidhinisha:"
+
+#: .\registration\templates\transfers\detail.html:55
+msgid "Recipient Accepted:"
+msgstr "Mpokeaji amekubali:"
+
+#: .\registration\templates\transfers\detail.html:60
+msgid "Completed:"
+msgstr "Umekamilika:"
+
+#: .\registration\templates\transfers\detail.html:73
+msgid "Approval Status:"
+msgstr "Hali ya idhini:"
+
+#: .\registration\templates\transfers\detail.html:75
+msgid "Sender ("
+msgstr "Mtumaji ("
+
+#: .\registration\templates\transfers\detail.html:77
+msgid "Approved"
+msgstr "Ameidhinisha"
+
+#: .\registration\templates\transfers\detail.html:77
+#: .\registration\templates\transfers\detail.html:83
+#: .\registration\templates\transfers\detail.html:212
+msgid "Pending"
+msgstr "Inasubiri"
+
+#: .\registration\templates\transfers\detail.html:81
+msgid "Recipient ("
+msgstr "Mpokeaji ("
+
+#: .\registration\templates\transfers\detail.html:83
+msgid "Accepted"
+msgstr "Amekubali"
+
+#: .\registration\templates\transfers\detail.html:97
+#: .\registration\templates\transfers\detail.html:115
+msgid "Approve Transfer"
+msgstr "Idhinisha uhamisho"
+
+#: .\registration\templates\transfers\detail.html:100
+msgid "You need to approve this transfer before"
+msgstr "Unahitaji kuidhinisha uhamisho huu kabla"
+
+#: .\registration\templates\transfers\detail.html:100
+msgid "can accept it."
+msgstr "hajaukubali."
+
+#: .\registration\templates\transfers\detail.html:107
+msgid "I confirm I approve this land transfer as the sender"
+msgstr "Ninathibitisha kwamba ninaidhinisha uhamisho huu wa ardhi kama mtumaji"
+
+#: .\registration\templates\transfers\detail.html:112
+msgid "Approval Notes (Optional)"
+msgstr "Maelezo ya idhini (si lazima)"
+
+#: .\registration\templates\transfers\detail.html:113
+msgid "Optional approval notes..."
+msgstr "Maelezo ya idhini (si lazima)…"
+
+#: .\registration\templates\transfers\detail.html:122
+msgid "Cancel Transfer"
+msgstr "Ghairi uhamisho"
+
+#: .\registration\templates\transfers\detail.html:127
+msgid "Waiting for your final approval:"
+msgstr "Inasubiri idhini yako ya mwisho:"
+
+#: .\registration\templates\transfers\detail.html:127
+msgid "has accepted the transfer. The transfer will complete once you approve."
+msgstr "amekubali uhamisho. Uhamisho utakamilika utakapoidhinisha."
+
+#: .\registration\templates\transfers\detail.html:131
+msgid "Complete Transfer"
+msgstr "Kamilisha uhamisho"
+
+#: .\registration\templates\transfers\detail.html:136
+#: .\registration\templates\transfers\detail.html:179
+msgid "Transfer Completed:"
+msgstr "Uhamisho umekamilika:"
+
+#: .\registration\templates\transfers\detail.html:136
+msgid "The parcel has been transferred to"
+msgstr "Kiwanja kimehamishiwa kwa"
+
+#: .\registration\templates\transfers\detail.html:144
+msgid "Waiting for sender approval:"
+msgstr "Inasubiri idhini ya mtumaji:"
+
+#: .\registration\templates\transfers\detail.html:144
+msgid "needs to approve this transfer before you can accept it."
+msgstr "anahitaji kuidhinisha uhamisho huu kabla hujaukubali."
+
+#: .\registration\templates\transfers\detail.html:150
+#: .\registration\templates\transfers\detail.html:172
+msgid "Accept Transfer"
+msgstr "Kubali uhamisho"
+
+#: .\registration\templates\transfers\detail.html:154
+msgid ""
+"has approved this transfer. You can now accept it to complete the process."
+msgstr "ameidhinisha uhamisho huu. Sasa unaweza kuukubali ili kukamilisha mchakato."
+
+#: .\registration\templates\transfers\detail.html:156
+msgid ""
+"You can accept this transfer. The sender will need to approve it to complete "
+"the process."
+msgstr "Unaweza kukubali uhamisho huu. Mtumaji atahitaji kuuidhinisha ili kukamilisha mchakato."
+
+#: .\registration\templates\transfers\detail.html:164
+msgid "I confirm I accept this land transfer as the recipient"
+msgstr "Ninathibitisha kwamba ninakubali uhamisho huu wa ardhi kama mpokeaji"
+
+#: .\registration\templates\transfers\detail.html:169
+msgid "Acceptance Notes (Optional)"
+msgstr "Maelezo ya kukubali (si lazima)"
+
+#: .\registration\templates\transfers\detail.html:170
+msgid "Optional acceptance notes..."
+msgstr "Maelezo ya kukubali (si lazima)…"
+
+#: .\registration\templates\transfers\detail.html:179
+msgid "You are now the owner of this parcel."
+msgstr "Sasa wewe ndiye mmiliki wa kiwanja hiki."
+
+#: .\registration\templates\transfers\detail.html:187
+msgid "Reject Transfer"
+msgstr "Kataa uhamisho"
+
+#: .\registration\templates\transfers\detail.html:194
+msgid "You are not involved in this transfer."
+msgstr "Huhusiki na uhamisho huu."
+
+#: .\registration\templates\transfers\detail.html:200
+msgid "Back to History"
+msgstr "Rudi kwenye historia"
+
+#: .\registration\templates\transfers\detail.html:203
+msgid "Print Transfer Document"
+msgstr "Chapisha hati ya uhamisho"
+
+#: .\registration\templates\transfers\detail.html:211
+msgid "Status Guide:"
+msgstr "Mwongozo wa hali:"
+
+#: .\registration\templates\transfers\detail.html:212
+msgid "- Waiting for approvals"
+msgstr "– Inasubiri idhini"
+
+#: .\registration\templates\transfers\detail.html:213
+msgid "Sender Approved"
+msgstr "Mtumaji ameidhinisha"
+
+#: .\registration\templates\transfers\detail.html:213
+msgid "- Waiting for recipient acceptance"
+msgstr "– Inasubiri mpokeaji akubali"
+
+#: .\registration\templates\transfers\detail.html:214
+msgid "Recipient Approved"
+msgstr "Mpokeaji ameidhinisha"
+
+#: .\registration\templates\transfers\detail.html:214
+msgid "- Waiting for sender approval"
+msgstr "– Inasubiri idhini ya mtumaji"
+
+#: .\registration\templates\transfers\detail.html:215
+msgid "Completed"
+msgstr "Umekamilika"
+
+#: .\registration\templates\transfers\detail.html:215
+msgid "- Transfer finalized"
+msgstr "– Uhamisho umekamilishwa"
+
+#: .\registration\templates\transfers\list.html:4
+msgid "My Transfers - Blockland"
+msgstr "Uhamisho wangu - Blockland"
+
+#: .\registration\templates\transfers\list.html:11
+msgid "Initiate New Transfer"
+msgstr "Anzisha uhamisho mpya"
+
+#: .\registration\templates\transfers\list.html:21
+msgid "Recipient"
+msgstr "Mpokeaji"
+
+#: .\registration\templates\transfers\list.html:40
+msgid "View"
+msgstr "Tazama"
+
+#: .\registration\templates\transfers\list.html:50
+msgid "You haven't initiated any transfers yet."
+msgstr "Bado hujaanzisha uhamisho wowote."
+
+#: .\templates\base.html:9
+msgid "Blockland - Secure Land Registry on Blockchain"
+msgstr "Blockland - Masjala salama ya ardhi kwenye blockchain"
+
+#: .\templates\base.html:41
+msgid "Toggle navigation"
+msgstr "Fungua/funga menyu"
+
+#: .\templates\base.html:49
+msgid "Explorer"
+msgstr "Kivinjari"
+
+#: .\templates\base.html:54 .\templates\base.html:238
+msgid "Documentation"
+msgstr "Mwongozo"
+
+#: .\templates\base.html:61
+msgid "Blockchain Info"
+msgstr "Taarifa za blockchain"
+
+#: .\templates\base.html:82 .\templates\base.html:121
+msgid "Admin"
+msgstr "Utawala"
+
+#: .\templates\base.html:86 .\templates\base.html:129
+msgid "Dashboard"
+msgstr "Dashibodi"
+
+#: .\templates\base.html:89
+msgid "Manage Users"
+msgstr "Simamia watumiaji"
+
+#: .\templates\base.html:92
+msgid "Manage Parcels"
+msgstr "Simamia viwanja"
+
+#: .\templates\base.html:95
+msgid "System Logs"
+msgstr "Kumbukumbu za mfumo"
+
+#: .\templates\base.html:98
+msgid "Generate Reports"
+msgstr "Tengeneza ripoti"
+
+#: .\templates\base.html:102
+msgid "Transfer History"
+msgstr "Historia ya uhamisho"
+
+#: .\templates\base.html:105
+msgid "Transaction History"
+msgstr "Historia ya miamala"
+
+#: .\templates\base.html:135
+msgid "Admin Panel"
+msgstr "Paneli ya utawala"
+
+#: .\templates\base.html:138
+msgid "Create Parcel"
+msgstr "Unda kiwanja"
+
+#: .\templates\base.html:147 .\templates\base.html:159
+msgid "Logout"
+msgstr "Toka"
+
+#: .\templates\base.html:176
+msgid "Language"
+msgstr "Lugha"
+
+#: .\templates\base.html:199
+msgid "Toggle theme"
+msgstr "Badilisha mandhari"
+
+#: .\templates\base.html:231
+msgid ""
+"Secure land registry on the Ethereum blockchain. Fraud-proof, transparent, "
+"and tamper-resistant."
+msgstr "Masjala salama ya ardhi kwenye blockchain ya Ethereum. Isiyoghushika, iliyo wazi na isiyobadilika."
+
+#: .\templates\base.html:235
+msgid "Explore"
+msgstr "Gundua"
+
+#: .\templates\base.html:244
+msgid "Legal"
+msgstr "Kisheria"
+
+#: .\templates\base.html:246
+msgid "Terms"
+msgstr "Masharti"
+
+#: .\templates\base.html:247
+msgid "Privacy"
+msgstr "Faragha"
+
+#: .\templates\base.html:248
+msgid "Cookies"
+msgstr "Vidakuzi"
+
+#: .\templates\base.html:252
+msgid "Connect"
+msgstr "Wasiliana nasi"
+
+#: .\templates\base.html:260
+msgid "Blockland. All rights reserved."
+msgstr "Blockland. Haki zote zimehifadhiwa."

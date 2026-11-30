@@ -37,7 +37,7 @@
                 </tr>
                 <tr>
                     <th>Block</th>
-                    <td><a href="{% url 'block_detail' height=transaction.block.height %}">#{{ transaction.block.height }}</a></td>
+                    <td><a href="{% url 'blockchain:block_detail' height=transaction.block.height %}">#{{ transaction.block.height }}</a></td>
                 </tr>
                 <tr>
                     <th>Block Hash</th>

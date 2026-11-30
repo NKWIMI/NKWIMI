@@ -1,0 +1,267 @@
+{% extends "core/docs/_shell.html" %}
+{% block docs_title %}文档 - Blockland{% endblock %}
+
+{% block docs %}
+<div class="row g-4 py-3">
+    <aside class="col-lg-3 d-none d-lg-block">
+        <nav class="docs-nav card shadow-sm" id="docs-nav" aria-label="文档目录">
+            <div class="card-header fw-semibold">本页内容</div>
+            <div class="list-group list-group-flush py-2">
+                <a class="list-group-item list-group-item-action" href="#overview">概述</a>
+                <a class="list-group-item list-group-item-action" href="#accounts">您的账户</a>
+                <a class="list-group-item list-group-item-action sub" href="#wallet">您的钱包</a>
+                <a class="list-group-item list-group-item-action sub" href="#verification">身份验证</a>
+                <a class="list-group-item list-group-item-action" href="#parcels">地块</a>
+                <a class="list-group-item list-group-item-action" href="#transfers">转让地块</a>
+                <a class="list-group-item list-group-item-action sub" href="#transfer-steps">操作步骤</a>
+                <a class="list-group-item list-group-item-action sub" href="#transfer-statuses">状态</a>
+                <a class="list-group-item list-group-item-action sub" href="#transfer-stop">取消或拒绝</a>
+                <a class="list-group-item list-group-item-action" href="#verify">核查记录</a>
+                <a class="list-group-item list-group-item-action" href="#staff">登记处工作人员</a>
+                <a class="list-group-item list-group-item-action" href="#developers">开发者</a>
+                <a class="list-group-item list-group-item-action" href="#troubleshooting">常见问题</a>
+            </div>
+        </nav>
+    </aside>
+
+    <div class="col-lg-9">
+        <header class="mb-4">
+            <h1 class="mb-2">Blockland 文档</h1>
+            <p class="lead text-body-secondary mb-0">面向土地所有者、登记处工作人员和开发者，介绍 Blockland 中土地记录、所有权和转让的运作方式。</p>
+        </header>
+
+        <details class="card shadow-sm mb-4 d-lg-none">
+            <summary class="card-header fw-semibold">本页内容</summary>
+            <div class="list-group list-group-flush">
+                <a class="list-group-item list-group-item-action" href="#overview">概述</a>
+                <a class="list-group-item list-group-item-action" href="#accounts">您的账户</a>
+                <a class="list-group-item list-group-item-action" href="#parcels">地块</a>
+                <a class="list-group-item list-group-item-action" href="#transfers">转让地块</a>
+                <a class="list-group-item list-group-item-action" href="#verify">核查记录</a>
+                <a class="list-group-item list-group-item-action" href="#staff">登记处工作人员</a>
+                <a class="list-group-item list-group-item-action" href="#developers">开发者</a>
+                <a class="list-group-item list-group-item-action" href="#troubleshooting">常见问题</a>
+            </div>
+        </details>
+
+        <section id="overview" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-map-marked-alt me-2 text-primary"></i>概述</h2>
+                <p>Blockland 是一个土地登记系统。每块土地都有一个编号（例如 <code>LOT05</code>）和一位所有者。所有权记录在两个地方：</p>
+                <ul>
+                    <li><strong>Blockland 网站</strong>保存地块的详细信息：面积、位置、文件和历史记录。</li>
+                    <li><strong>区块链智能合约</strong>记录每个地块的所有者。区块链上的记录事后无法修改或删除，因此任何人都可以核实所有权没有在登记处不知情的情况下被更改。</li>
+                </ul>
+                <p>合同等证明文件可以存储在 IPFS 上。区块链会保存每个文件版本的指纹（哈希），因此文件之后的任何改动都能被发现。</p>
+                <div class="alert alert-info mb-0">
+                    <i class="fas fa-info-circle me-1"></i>
+                    <strong>最重要的规则：</strong>只有地块的当前所有者才能发起转让，并且新所有者必须亲自接受。这一规则由区块链强制执行，而不仅仅是网站。
+                    第一次接触区块链？请参阅<a href="{% url 'info:how_it_works' %}">运作方式</a>。
+                </div>
+            </div>
+        </section>
+
+        <section id="accounts" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-user-circle me-2 text-primary"></i>您的账户</h2>
+                <p>账户由登记处工作人员创建，不开放公开注册。账户开通后您会收到用户名，然后可以：</p>
+                <ul>
+                    <li>使用用户名和密码<a href="{% url 'auth:login' %}">登录</a>。</li>
+                    <li>忘记密码时，在<a href="{% url 'auth:password_reset' %}">重置密码</a>页面重置。</li>
+                    {% if user.is_authenticated %}
+                    <li>在<a href="{% url 'profile:profile_detail' %}">个人资料</a>中查看您的信息，在<a href="{% url 'profile:user_dashboard' %}">控制台</a>中查看您的地块和转让。</li>
+                    {% else %}
+                    <li>登录后，在个人资料中查看您的信息，在控制台中查看您的地块和转让。</li>
+                    {% endif %}
+                </ul>
+
+                <h3 id="wallet" class="docs-section">您的钱包</h3>
+                <p>每个账户都会自动获得一个<strong>区块链钱包</strong>。钱包地址（以 <code>0x</code> 开头）显示在您的个人资料中，是区块链识别您的身份。在区块链上，地块属于钱包地址，而不是用户名。</p>
+                <p>当您批准或接受转让时，Blockland 会替您签署区块链交易，因此您无需直接操作钱包。</p>
+
+                <h3 id="verification" class="docs-section">身份验证</h3>
+                <p>工作人员会附上身份证件副本来创建您的账户。工作人员审核后，会将您的账户标记为<strong>已验证</strong>。验证状态显示在您的个人资料和登记记录中。</p>
+            </div>
+        </section>
+
+        <section id="parcels" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-layer-group me-2 text-primary"></i>地块</h2>
+                <p>
+                    {% if user.is_authenticated %}<a href="{% url 'parcel:parcel_list' %}">我的地块</a>{% else %}<strong>我的地块</strong>{% endif %}
+                    页面列出您拥有的地块。打开一个地块可以看到：
+                </p>
+                <ul>
+                    <li>地块的<strong>编号、面积和位置</strong>。</li>
+                    <li><strong>所有者地址</strong>：在区块链上拥有该地块的钱包。</li>
+                    <li><strong>元数据历史</strong>：地块文件的每个版本（最新的在前），以及每个版本的 IPFS 哈希和日期。</li>
+                    <li><strong>交易哈希</strong>：登记该地块的区块链交易，可在<a href="{% url 'blockchain-explorer' %}">区块浏览器</a>中查询。</li>
+                </ul>
+                <p>在地块页面上，您还可以<strong>打印</strong>一份证书，证书上的二维码链接到在线记录。</p>
+
+                <h3>登记新地块</h3>
+                <p>新地块由登记处工作人员登记。工作人员填写编号、面积和所有者，附上证明文件，地块随即以所有者钱包的名义写入区块链。每个编号只能登记一次。</p>
+
+                <h3>冻结的地块</h3>
+                <p>登记处可以<strong>冻结</strong>地块，例如在发生纠纷或法院下令时。被冻结的地块无法转让，冻结由区块链强制执行。只有登记处工作人员才能冻结或解冻地块。</p>
+            </div>
+        </section>
+
+        <section id="transfers" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-exchange-alt me-2 text-primary"></i>转让地块</h2>
+                <p>转让是把地块从当前所有者（<strong>转让方</strong>）转给另一个人（<strong>受让方</strong>）。受让方需要有 Blockland 账户。转让总是按以下顺序分三步进行：</p>
+
+                <div class="docs-flow my-3" role="img" aria-label="转让方发起转让并批准，受让方接受后，转让完成">
+                    <div class="stage"><strong>1. 发起</strong><small>转让方</small></div>
+                    <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+                    <div class="stage"><strong>2. 批准</strong><small>转让方</small></div>
+                    <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+                    <div class="stage"><strong>3. 接受</strong><small>受让方</small></div>
+                    <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+                    <div class="stage border-success"><strong class="text-success">已完成</strong><small>新所有者已登记</small></div>
+                </div>
+
+                <h3 id="transfer-steps" class="docs-section">操作步骤</h3>
+                <ol class="docs-steps">
+                    <li>
+                        <strong>转让方发起转让。</strong>
+                        进入{% if user.is_authenticated %}<a href="{% url 'transfer:transfer_create' %}">新建转让</a>{% else %}<strong>转让 → 新建转让</strong>{% endif %}，选择您的一个地块和受让方，填写条款，如有合同请一并附上。
+                        Blockland 会在区块链上核实您确实拥有该地块，并在链上记录这笔待处理的转让。
+                    </li>
+                    <li>
+                        <strong>转让方批准。</strong>
+                        打开转让并确认批准。这是您改变主意的最后机会；批准后，转让将等待受让方处理。
+                    </li>
+                    <li>
+                        <strong>受让方接受。</strong>
+                        受让方在
+                        {% if user.is_authenticated %}<a href="{% url 'transfer:transfer_list' %}">转让列表</a>{% else %}转让列表{% endif %}中
+                        打开转让并接受。接受操作会发送到区块链，由区块链把地块转入受让方的钱包。
+                    </li>
+                </ol>
+                <p>只有在区块链确认变更后，转让才会标记为<strong>已完成</strong>，地块也才会显示新所有者。如果区块链步骤失败，一切保持不变，受让方只需再次接受即可。</p>
+
+                <h3 id="transfer-statuses" class="docs-section">状态</h3>
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle">
+                        <thead><tr><th scope="col">状态</th><th scope="col">含义</th><th scope="col">下一步由谁处理</th></tr></thead>
+                        <tbody>
+                            <tr><td><span class="badge bg-warning text-dark">待处理</span></td><td>转让已发起并记录在区块链上。</td><td>转让方批准（或取消）</td></tr>
+                            <tr><td><span class="badge bg-info text-dark">转让方已批准</span></td><td>转让方已确认转让。</td><td>受让方接受（或拒绝）</td></tr>
+                            <tr><td><span class="badge bg-success">已完成</span></td><td>区块链已将地块转给受让方。</td><td>无；转让已最终完成</td></tr>
+                            <tr><td><span class="badge bg-secondary">已取消</span></td><td>转让方撤回了转让。</td><td>无</td></tr>
+                            <tr><td><span class="badge bg-danger">已拒绝</span></td><td>受让方拒绝了转让。</td><td>无</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="mb-0">一个地块同一时间只能有一笔进行中的转让。转让完成后，新所有者可以再次转让该地块。</p>
+
+                <h3 id="transfer-stop" class="docs-section">取消或拒绝</h3>
+                <ul class="mb-0">
+                    <li><strong>取消</strong>：在转让仍处于<em>待处理</em>状态、尚未批准时，转让方可以取消。</li>
+                    <li><strong>拒绝</strong>：在转让处于<em>待处理</em>或<em>转让方已批准</em>状态时，受让方可以拒绝。</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="verify" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-search me-2 text-primary"></i>核查记录</h2>
+                <p>任何人无需登录即可在<a href="{% url 'blockchain-explorer' %}">区块浏览器</a>中查看登记活动。登录用户还可以搜索区块、交易或钱包地址。</p>
+                <ul class="mb-0">
+                    <li><strong>交易哈希</strong>（显示在地块和已完成的转让上）可以证明某项操作发生的时间以及由谁签署。</li>
+                    <li><strong>钱包地址</strong>页面显示该钱包的活动。</li>
+                    <li>打印证书上的二维码链接到在线记录，因此可以将纸质副本与登记记录进行核对。</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="staff" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-user-shield me-2 text-primary"></i>登记处工作人员</h2>
+                <p>工作人员账户会看到<strong>管理</strong>菜单{% if user.is_staff %}（<a href="{% url 'admin_panel:admin_dashboard' %}">打开管理控制台</a>）{% endif %}。管理页面目前仅提供英文。在该菜单中您可以：</p>
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead><tr><th scope="col">任务</th><th scope="col">位置</th></tr></thead>
+                        <tbody>
+                            <tr><td>创建账户并附上身份证件</td><td>管理 → 管理用户 → "Create"</td></tr>
+                            <tr><td>验证用户身份</td><td>管理 → 管理用户 → 用户 → "Verify"</td></tr>
+                            <tr><td>在区块链上登记新地块</td><td>管理 → 管理地块 → "Create"</td></tr>
+                            <tr><td>冻结或解冻地块</td><td>地块页面 → 冻结</td></tr>
+                            <tr><td>跟踪转让并与区块链重新同步</td><td>管理 → 转让历史</td></tr>
+                            <tr><td>查看区块链交易和系统日志</td><td>管理 → 交易历史 / 系统日志</td></tr>
+                            <tr><td>下载用户、地块、转让和系统报告</td><td>管理 → 生成报告</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="mb-0">地块的登记和冻结以登记处自己的钱包记录在区块链上，之后无法修改或删除。确认前请仔细核对地块编号。</p>
+            </div>
+        </section>
+
+        <section id="developers" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-code me-2 text-primary"></i>开发者</h2>
+
+                <h3 class="mt-0">HTTP API</h3>
+                <p>Blockland 只有一个 JSON 接口，用于列出某个用户的地块。</p>
+<pre><code>GET /api/parcels/by-owner/&lt;owner_id&gt;/
+
+200 OK
+{
+  "success": true,
+  "parcels": [
+    { "id": 3, "land_id": "LOT05", "size_sqm": "250.00" }
+  ]
+}</code></pre>
+                <p><code>owner_id</code> 是用户的数字 ID。其余所有操作都通过网站完成。</p>
+
+                <h3>智能合约</h3>
+                <p><code>LandRegistry</code> 合约是所有权的权威来源。地块以 <code>keccak256(landId)</code> 作为键，因此编号每次都必须以完全相同的方式书写。</p>
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead><tr><th scope="col">函数</th><th scope="col">调用者</th><th scope="col">作用</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>registerParcel(landId, owner, ipfsHash)</code></td><td>管理员</td><td>登记新地块</td></tr>
+                            <tr><td><code>initiateTransfer(landId, nominee, ipfsHash)</code></td><td>当前所有者</td><td>发起待处理的转让</td></tr>
+                            <tr><td><code>acceptTransfer(landId)</code></td><td>指定的受让方</td><td>将所有权转给受让方</td></tr>
+                            <tr><td><code>cancelTransfer(landId)</code></td><td>发起转让的转让方</td><td>关闭待处理的转让</td></tr>
+                            <tr><td><code>adminTransfer(landId, newOwner, ipfsHash)</code></td><td>管理员</td><td>由登记处直接转让，无需接受</td></tr>
+                            <tr><td><code>freezeParcel(landId, frozen)</code></td><td>管理员</td><td>禁止或恢复转让</td></tr>
+                            <tr><td><code>addMetadataVersion(landId, ipfsHash)</code></td><td>管理员</td><td>添加新的文件版本</td></tr>
+                            <tr><td><code>getParcel</code>, <code>getPendingTransfer</code>, <code>getTransferHistory</code>, <code>getParcelsByOwner</code></td><td>任何人</td><td>只读查询</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>事件：<code>ParcelRegistered</code>、<code>TransferInitiated</code>、<code>TransferAccepted</code>、<code>ParcelFrozen</code>、<code>MetadataVersioned</code>、<code>AdminTransferred</code>。</p>
+
+                <h3>在本地运行 Blockland</h3>
+                <p class="mb-0">Blockland 是一个 Django 应用，使用本地以太坊节点、CouchDB 和 Tesseract OCR。完整的安装步骤见项目文件夹中的 <code>SETUP.md</code>。运行测试：<code>python manage.py test registration.tests</code>。</p>
+            </div>
+        </section>
+
+        <section id="troubleshooting" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-life-ring me-2 text-primary"></i>常见问题</h2>
+                <p class="text-body-secondary small">以下错误信息目前以英文显示。</p>
+                <dl class="mb-0">
+                    <dt>"You are not the owner of this parcel on the blockchain"</dt>
+                    <dd>网站和区块链上的所有者信息不一致。请联系登记处工作人员重新同步。</dd>
+
+                    <dt>"Your wallet could not be loaded"</dt>
+                    <dd>Blockland 无法使用您的钱包签名，因此没有发送任何内容。请联系登记处工作人员。</dd>
+
+                    <dt>"Transfer was not completed on the blockchain"</dt>
+                    <dd>接受操作没有成功，转让保持不变。请再试一次。如果信息中提到 <em>Parcel frozen</em>，说明地块已被冻结，在登记处解冻之前无法转让。</dd>
+
+                    <dt>"The sender has to approve this transfer before you can accept it"</dt>
+                    <dd>请转让方先打开转让并批准。</dd>
+
+                    <dt>"This parcel already has an active transfer"</dt>
+                    <dd class="mb-0">一个地块只能有一笔进行中的转让。请先完成或取消现有的转让。</dd>
+                </dl>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

@@ -16,9 +16,19 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv('DEBUG', 'True').lower() == 'true'
 
-ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
-# Tesseract OCR path for Windows (adjust if needed)
-TESSERACT_CMD = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
+ALLOWED_HOSTS = [h.strip() for h in os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',') if h.strip()]
+CSRF_TRUSTED_ORIGINS = [o.strip() for o in os.getenv('CSRF_TRUSTED_ORIGINS', '').split(',') if o.strip()]
+# Render sets this to the app's public host name (e.g. blockland.onrender.com).
+RENDER_EXTERNAL_HOSTNAME = os.getenv('RENDER_EXTERNAL_HOSTNAME')
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+    CSRF_TRUSTED_ORIGINS.append(f'https://{RENDER_EXTERNAL_HOSTNAME}')
+SITE_URL = os.getenv('SITE_URL', f'https://{RENDER_EXTERNAL_HOSTNAME}' if RENDER_EXTERNAL_HOSTNAME else '')
+
+# Tesseract OCR: Windows install path, or whatever is on PATH elsewhere.
+import shutil as _shutil
+TESSERACT_CMD = os.getenv('TESSERACT_CMD') or (
+    r'C:\Program Files\Tesseract-OCR\tesseract.exe' if os.name == 'nt' else (_shutil.which('tesseract') or ''))
 
 # Application definition
 INSTALLED_APPS = [
@@ -40,7 +50,9 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',  # serves static files in production
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',  # picks each visitor's language
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -68,60 +80,112 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'registration.wsgi.application'
 
-# Database - Keep SQLite for Django's internal operations
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+# Database: DATABASE_URL (e.g. Neon Postgres) when set, otherwise local SQLite.
+if os.getenv('DATABASE_URL'):
+    import dj_database_url
+    DATABASES = {'default': dj_database_url.parse(os.environ['DATABASE_URL'], conn_max_age=600, ssl_require=True)}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
     }
-}
 
 # CouchDB Configuration with authentication
-COUCHDB_USER = 'admin'
+# Set COUCHDB_ENABLED=False to run without CouchDB (e.g. the hosted site when no
+# Cloudant account is available). Records are then kept only in the main
+# database and on the blockchain; every CouchDB copy step is skipped.
+COUCHDB_ENABLED = os.getenv('COUCHDB_ENABLED', 'True').strip().lower() in ('1', 'true', 'yes', 'on')
+COUCHDB_URL = os.getenv('COUCHDB_URL', 'http://localhost:5984/').rstrip('/') + '/'  # local CouchDB or Cloudant
+COUCHDB_USER = os.getenv('COUCHDB_USERNAME', 'admin')
+COUCHDB_USERNAME = COUCHDB_USER
 COUCHDB_PASSWORD = os.getenv('COUCHDB_PASSWORD', '')
+COUCHDB_DB_NAME = 'land_registration'
 COUCHDB_CONFIG = {
-    'SERVER': 'http://localhost:5984/',
+    'SERVER': COUCHDB_URL,
     'USERNAME': os.getenv('COUCHDB_USERNAME', 'admin'),
     'PASSWORD': os.getenv('COUCHDB_PASSWORD'),
     'DATABASE': 'land_registration',
 }
 
+# Same credentials in the shape registration/couchdb_client.py expects
+# (used by init_couchdb and the CouchDB health/by-owner views).
+COUCHDB = {
+    'URL': COUCHDB_CONFIG['SERVER'],
+    'USERNAME': COUCHDB_CONFIG['USERNAME'],
+    'PASSWORD': COUCHDB_CONFIG['PASSWORD'],
+    'DBS': {
+        'parcels': 'parcels',
+        'properties': 'properties',
+        'transfers': 'transfers',
+        'audit': 'audit',
+        'blockchain': 'blockchain',
+        'contacts': 'contacts',
+    },
+}
+
 # Initialize CouchDB connection with proper authentication
-try:
-    # Create authenticated server connection
-    couch_server_url = f"http://{COUCHDB_CONFIG['USERNAME']}:{COUCHDB_CONFIG['PASSWORD']}@localhost:5984/"
-    couch_server = couchdb.Server(couch_server_url)
-    
-    # Test connection
-    couch_server.version()
-    
-    # Try to access the database, create if it doesn't exist
+COUCHDB_DB = None
+if not COUCHDB_ENABLED:
+    print("CouchDB is switched off (COUCHDB_ENABLED=False); records are not copied to CouchDB.")
+else:
     try:
-        COUCHDB_DB = couch_server[COUCHDB_CONFIG['DATABASE']]
-        print(f"✅ Connected to existing CouchDB database: {COUCHDB_CONFIG['DATABASE']}")
-    except couchdb.ResourceNotFound:
-        COUCHDB_DB = couch_server.create(COUCHDB_CONFIG['DATABASE'])
-        print(f"✅ Created new CouchDB database: {COUCHDB_CONFIG['DATABASE']}")
-        
-    print(f"✅ Successfully connected to CouchDB with authentication")
-    
-except couchdb.Unauthorized:
-    print(f"❌ CouchDB authentication failed. Please check username and password.")
-    COUCHDB_DB = None
-except couchdb.ServerError as e:
-    print(f"❌ CouchDB server error: {e}")
-    COUCHDB_DB = None
-except Exception as e:
-    print(f"⚠️ Warning: Could not connect to CouchDB: {e}")
-    COUCHDB_DB = None
+        # Create authenticated server connection
+        couch_server = couchdb.Server(COUCHDB_CONFIG['SERVER'])
+        couch_server.resource.credentials = (COUCHDB_CONFIG['USERNAME'], COUCHDB_CONFIG['PASSWORD'])
+
+        # Test connection
+        couch_server.version()
+
+        # Try to access the database, create if it doesn't exist
+        try:
+            COUCHDB_DB = couch_server[COUCHDB_CONFIG['DATABASE']]
+            print(f"✅ Connected to existing CouchDB database: {COUCHDB_CONFIG['DATABASE']}")
+        except couchdb.ResourceNotFound:
+            COUCHDB_DB = couch_server.create(COUCHDB_CONFIG['DATABASE'])
+            print(f"✅ Created new CouchDB database: {COUCHDB_CONFIG['DATABASE']}")
+
+        print(f"✅ Successfully connected to CouchDB with authentication")
+
+    except couchdb.Unauthorized:
+        print(f"❌ CouchDB authentication failed. Please check username and password.")
+        COUCHDB_DB = None
+    except couchdb.ServerError as e:
+        print(f"❌ CouchDB server error: {e}")
+        COUCHDB_DB = None
+    except Exception as e:
+        print(f"⚠️ Warning: Could not connect to CouchDB: {e}")
+        COUCHDB_DB = None
 
 # COUCHDB_DB is now available globally
 # settings.py
+# Blockchain network: 'local' (Hardhat/Ganache on this computer) or a public
+# test network such as 'sepolia'. On public networks every user gets a fresh
+# random wallet; the well-known local test keys are never used there.
+BLOCKCHAIN_NETWORK = os.getenv('BLOCKCHAIN_NETWORK', 'local').lower()
+BLOCKCHAIN_IS_LOCAL = BLOCKCHAIN_NETWORK == 'local'
+BLOCKCHAIN_RPC_URL = (os.getenv('BLOCKCHAIN_RPC_URL') or os.getenv('GANACHE_URL') or 'http://127.0.0.1:7545').strip()
+# ETH given to a new user wallet, and the balance below which it is topped up.
+WALLET_FUND_AMOUNT_ETH = float(os.getenv('WALLET_FUND_AMOUNT_ETH', '1.0' if BLOCKCHAIN_IS_LOCAL else '0.005'))
+WALLET_MIN_BALANCE_ETH = float(os.getenv('WALLET_MIN_BALANCE_ETH', '0.1' if BLOCKCHAIN_IS_LOCAL else '0.002'))
+# Public networks: the block the contract was deployed in (the explorer scans from
+# there for the contract's events), and how many blocks one scan covers.
+EXPLORER_START_BLOCK = int(os.getenv('EXPLORER_START_BLOCK', '0'))
+EXPLORER_MAX_BLOCK_RANGE = int(os.getenv('EXPLORER_MAX_BLOCK_RANGE', '2000'))
+
 BLOCKCHAIN_CONFIG = {
-    'GANACHE_URL': os.getenv('GANACHE_URL', 'http://127.0.0.1:7545'),
-    'CONTRACT_ADDRESS':'0xC3059366a629cFFdAC75C1185186704190ff5608',
+    'GANACHE_URL': BLOCKCHAIN_RPC_URL,
+    'CONTRACT_ADDRESS': os.getenv('CONTRACT_ADDRESS', ''),
     'ETHEREUM_PRIVATE_KEY': os.getenv('ETHEREUM_PRIVATE_KEY'),
-    'CONTRACT_ABI_PATH': os.getenv('CONTRACT_ABI_PATH', 'D:/THEO/blockland/blockchain/artifacts/contracts/LandRegistry.sol/LandRegistry.json'),
+    # Relative paths are resolved against the project folder, so the project
+    # works wherever it is cloned.
+    # Compiled artifact locally; the committed abi.json where artifacts don't exist (hosting).
+    'CONTRACT_ABI_PATH': str(BASE_DIR / os.getenv(
+        'CONTRACT_ABI_PATH',
+        'blockchain/artifacts/contracts/LandRegistry.sol/LandRegistry.json'
+        if (BASE_DIR / 'blockchain/artifacts/contracts/LandRegistry.sol/LandRegistry.json').exists()
+        else 'abi.json')),
 }
 
 # AI Configuration
@@ -159,9 +223,20 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 # Internationalization
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'en'
 TIME_ZONE = 'UTC'
 USE_I18N = True
+
+from django.utils.translation import gettext_lazy as _
+LANGUAGES = [
+    ('en', _('English')),
+    ('fr', _('French')),
+    ('ko', _('Korean')),
+    ('zh-hans', _('Simplified Chinese')),
+    ('sw', _('Swahili')),
+]
+# Translation files: locale/<lang>/LC_MESSAGES/django.po (compiled to .mo)
+LOCALE_PATHS = [BASE_DIR / 'locale']
 USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
@@ -170,6 +245,12 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
+STORAGES = {
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    # Compressed (gzip/brotli) copies served by WhiteNoise; no manifest, so a
+    # missing file referenced from a third-party CSS file can't break the deploy.
+    'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage'},
+}
 
 # Media files
 MEDIA_URL = '/media/'
@@ -229,14 +310,22 @@ CRISPY_TEMPLATE_PACK = "bootstrap5"
 # Configure ASGI application
 ASGI_APPLICATION = 'blockland.asgi.application'
 
-# Channel layers configuration (using Redis)
-CHANNEL_LAYERS = {
-    'default': {
-        'BACKEND': 'channels_redis.core.RedisChannelLayer',
-        'CONFIG': {
-            "hosts": [('127.0.0.1', 6379)],
-        },
-    },
-}
+# Channel layers: Redis when REDIS_URL is set, otherwise in-memory (no Redis needed).
+if os.getenv('REDIS_URL'):
+    CHANNEL_LAYERS = {'default': {'BACKEND': 'channels_redis.core.RedisChannelLayer',
+                                  'CONFIG': {'hosts': [os.environ['REDIS_URL']]}}}
+else:
+    CHANNEL_LAYERS = {'default': {'BACKEND': 'channels.layers.InMemoryChannelLayer'}}
+
+# Production hardening (anything not running with DEBUG=True)
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = int(os.getenv('SECURE_HSTS_SECONDS', '3600'))
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    if not SECRET_KEY:
+        from django.core.exceptions import ImproperlyConfigured
+        raise ImproperlyConfigured('SECRET_KEY must be set when DEBUG is False.')
 
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"

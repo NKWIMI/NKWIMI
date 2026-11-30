@@ -1,0 +1,1148 @@
+# Blockland translations (ko).
+# Machine-assisted; please have a native speaker review.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Blockland\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:16+0900\n"
+"PO-Revision-Date: 2026-11-30 12:00+0000\n"
+"Last-Translator: Blockland team\n"
+"Language-Team: Blockland\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+#: .\blockland\settings.py:189
+msgid "English"
+msgstr "영어"
+
+#: .\blockland\settings.py:190
+msgid "French"
+msgstr "프랑스어"
+
+#: .\blockland\settings.py:191
+msgid "Korean"
+msgstr "한국어"
+
+#: .\blockland\settings.py:192
+msgid "Simplified Chinese"
+msgstr "중국어(간체)"
+
+#: .\blockland\settings.py:193
+msgid "Swahili"
+msgstr "스와힐리어"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:4
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:9
+#: .\templates\base.html:237
+msgid "Block Explorer"
+msgstr "블록 탐색기"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:13
+msgid "Search by block height, block hash, or transaction hash..."
+msgstr "블록 높이, 블록 해시 또는 거래 해시로 검색…"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:14
+msgid "Search"
+msgstr "검색"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:21
+msgid "Block Details"
+msgstr "블록 상세 정보"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:27
+msgid "Block Height"
+msgstr "블록 높이"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:31
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:68
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:218
+msgid "Transactions"
+msgstr "거래"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:35
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:78
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:138
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:220
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:271
+msgid "Timestamp"
+msgstr "타임스탬프"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:42
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:74
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:110
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:217
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:266
+msgid "Hash"
+msgstr "해시"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:46
+msgid "Parent Hash"
+msgstr "부모 해시"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:50
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:219
+msgid "Miner"
+msgstr "채굴자"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:54
+msgid "Difficulty"
+msgstr "난이도"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:58
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:130
+msgid "Gas Used"
+msgstr "사용된 가스"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:62
+msgid "Gas Limit"
+msgstr "가스 한도"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:75
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:118
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:163
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:268
+msgid "From"
+msgstr "보낸 주소"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:76
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:122
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:167
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:269
+msgid "To"
+msgstr "받는 주소"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:77
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:126
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:270
+msgid "Value"
+msgstr "금액"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:95
+msgid "No transactions in this block."
+msgstr "이 블록에는 거래가 없습니다."
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:104
+msgid "Transaction Details"
+msgstr "거래 상세 정보"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:114
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:267
+msgid "Block"
+msgstr "블록"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:134
+msgid "Gas Price"
+msgstr "가스 가격"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:135
+msgid "Gwei"
+msgstr "Gwei"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:142
+#: .\registration\templates\registration\user_dashboard.html:81
+#: .\registration\templates\registration\user_dashboard.html:144
+#: .\registration\templates\transfers\list.html:22
+msgid "Status"
+msgstr "상태"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:145
+msgid "Success"
+msgstr "성공"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:147
+msgid "Failed"
+msgstr "실패"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:155
+msgid "Related Transfer"
+msgstr "관련 이전"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:159
+msgid "Token ID"
+msgstr "토큰 ID"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:178
+msgid "Latest Blocks"
+msgstr "최근 블록"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:181
+msgid "Height:"
+msgstr "높이:"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:182
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:193
+msgid "Hash:"
+msgstr "해시:"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:183
+msgid "Timestamp:"
+msgstr "타임스탬프:"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:184
+msgid "Transactions:"
+msgstr "거래:"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:189
+msgid "Latest Transactions"
+msgstr "최근 거래"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:194
+#: .\registration\templates\registration\user_dashboard.html:100
+#: .\registration\templates\transfers\detail.html:28
+msgid "From:"
+msgstr "보낸 주소:"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:195
+#: .\registration\templates\registration\user_dashboard.html:98
+#: .\registration\templates\transfers\detail.html:31
+msgid "To:"
+msgstr "받는 주소:"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:196
+msgid "Amount:"
+msgstr "금액:"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:197
+msgid "Block:"
+msgstr "블록:"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:201
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:307
+msgid "No transactions found."
+msgstr "거래가 없습니다."
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:205
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:210
+msgid "All Blocks"
+msgstr "전체 블록"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:206
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:260
+msgid "All Transactions"
+msgstr "전체 거래"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:216
+msgid "Height"
+msgstr "높이"
+
+#: .\registration\templates\registration\blockchain_templates\block_explorer.html:255
+msgid "No blocks found."
+msgstr "블록이 없습니다."
+
+#: .\registration\templates\registration\home.html:10
+msgid "Secure Land Registry on the Blockchain"
+msgstr "블록체인 기반의 안전한 토지 등기"
+
+#: .\registration\templates\registration\home.html:12
+msgid ""
+"Fraud-proof, transparent, and tamper-resistant ownership management powered "
+"by Ethereum."
+msgstr "이더리움 기반으로 위조와 변조가 불가능하고 투명한 소유권 관리를 제공합니다."
+
+#: .\registration\templates\registration\home.html:17
+msgid "Go to Admin Dashboard"
+msgstr "관리자 대시보드로 이동"
+
+#: .\registration\templates\registration\home.html:18
+msgid "Admin Dashboard"
+msgstr "관리자 대시보드"
+
+#: .\registration\templates\registration\home.html:22
+msgid "Go to User Dashboard"
+msgstr "내 대시보드로 이동"
+
+#: .\registration\templates\registration\home.html:23
+msgid "User Dashboard"
+msgstr "내 대시보드"
+
+#: .\registration\templates\registration\home.html:25
+msgid "View Profile"
+msgstr "프로필 보기"
+
+#: .\registration\templates\registration\home.html:26 .\templates\base.html:126
+msgid "Profile"
+msgstr "프로필"
+
+#: .\registration\templates\registration\home.html:28
+msgid "View Parcels"
+msgstr "토지 보기"
+
+#: .\registration\templates\registration\home.html:29
+msgid "My Parcels"
+msgstr "내 토지"
+
+#: .\registration\templates\registration\home.html:33
+msgid "Login to your account"
+msgstr "계정에 로그인하세요"
+
+#: .\registration\templates\registration\home.html:34
+#: .\registration\templates\registration\login.html:77
+#: .\templates\base.html:166
+msgid "Login"
+msgstr "로그인"
+
+#: .\registration\templates\registration\home.html:36 .\templates\base.html:239
+msgid "Learn about blockchain"
+msgstr "블록체인 알아보기"
+
+#: .\registration\templates\registration\home.html:37
+msgid "Learn More"
+msgstr "자세히 알아보기"
+
+#: .\registration\templates\registration\home.html:43
+msgid "Contact system administrator for account access."
+msgstr "계정이 필요하면 시스템 관리자에게 문의하세요."
+
+#: .\registration\templates\registration\home.html:54
+msgid "Why Choose Blockland?"
+msgstr "왜 Blockland인가요?"
+
+#: .\registration\templates\registration\home.html:55
+msgid "Revolutionizing land registration with blockchain technology"
+msgstr "블록체인 기술로 토지 등기를 혁신합니다"
+
+#: .\registration\templates\registration\home.html:65
+msgid "Immutable Records"
+msgstr "변경할 수 없는 기록"
+
+#: .\registration\templates\registration\home.html:67
+msgid ""
+"Once recorded on the blockchain, land ownership data cannot be altered or "
+"tampered with, ensuring permanent integrity."
+msgstr "블록체인에 기록된 토지 소유권 정보는 수정하거나 위조할 수 없어 영구적으로 무결성이 보장됩니다."
+
+#: .\registration\templates\registration\home.html:79
+msgid "Transparent History"
+msgstr "투명한 이력"
+
+#: .\registration\templates\registration\home.html:81
+msgid ""
+"Complete transaction history and ownership records are visible to authorized "
+"parties, reducing fraud and disputes."
+msgstr "권한 있는 당사자는 전체 거래 이력과 소유권 기록을 볼 수 있어 사기와 분쟁이 줄어듭니다."
+
+#: .\registration\templates\registration\home.html:93
+msgid "Instant Verification"
+msgstr "즉시 확인"
+
+#: .\registration\templates\registration\home.html:95
+msgid ""
+"Verify property ownership and transaction history instantly without "
+"intermediaries or lengthy bureaucratic processes."
+msgstr "중개인이나 긴 행정 절차 없이 소유권과 거래 이력을 즉시 확인할 수 있습니다."
+
+#: .\registration\templates\registration\home.html:108 .\templates\base.html:66
+#: .\templates\base.html:240
+msgid "How It Works"
+msgstr "작동 방식"
+
+#: .\registration\templates\registration\home.html:109
+msgid "Simple steps to secure your land ownership"
+msgstr "간단한 단계로 토지 소유권을 안전하게 지키세요"
+
+#: .\registration\templates\registration\home.html:116
+msgid "Register Your Property"
+msgstr "부동산 등록"
+
+#: .\registration\templates\registration\home.html:117
+msgid ""
+"Upload your property documents and create a digital land parcel on the "
+"blockchain."
+msgstr "부동산 문서를 업로드하고 블록체인에 디지털 토지를 만드세요."
+
+#: .\registration\templates\registration\home.html:122
+msgid "Smart Contract Verification"
+msgstr "스마트 계약 검증"
+
+#: .\registration\templates\registration\home.html:123
+msgid ""
+"Our system verifies ownership through smart contracts and creates an "
+"immutable record."
+msgstr "시스템이 스마트 계약으로 소유권을 검증하고 변경할 수 없는 기록을 만듭니다."
+
+#: .\registration\templates\registration\home.html:128
+msgid "Secure Transactions"
+msgstr "안전한 거래"
+
+#: .\registration\templates\registration\home.html:129
+msgid "Transfer ownership through secure, transparent blockchain transactions."
+msgstr "안전하고 투명한 블록체인 거래로 소유권을 이전하세요."
+
+#: .\registration\templates\registration\home.html:134
+msgid "24/7 Access"
+msgstr "연중무휴 이용"
+
+#: .\registration\templates\registration\home.html:135
+msgid "Access your property records anytime, anywhere with complete security."
+msgstr "언제 어디서나 안전하게 부동산 기록을 확인하세요."
+
+#: .\registration\templates\registration\home.html:141
+msgid "Blockchain Process"
+msgstr "블록체인 처리 과정"
+
+#: .\registration\templates\registration\home.html:142
+msgid "Visual representation of the blockchain land registration process"
+msgstr "블록체인 토지 등기 과정을 그림으로 보여 줍니다"
+
+#: .\registration\templates\registration\home.html:155
+msgid "Properties Registered"
+msgstr "등록된 부동산"
+
+#: .\registration\templates\registration\home.html:159
+msgid "Uptime Guarantee"
+msgstr "가동 시간 보장"
+
+#: .\registration\templates\registration\home.html:163
+msgid "Support Available"
+msgstr "지원 제공"
+
+#: .\registration\templates\registration\home.html:167
+msgid "Security Breaches"
+msgstr "보안 사고"
+
+#: .\registration\templates\registration\home.html:176
+msgid "Ready to Secure Your Property?"
+msgstr "부동산을 안전하게 지킬 준비가 되셨나요?"
+
+#: .\registration\templates\registration\home.html:177
+msgid ""
+"Join thousands of property owners who have already secured their land titles "
+"on the blockchain."
+msgstr "이미 블록체인에 토지 권리를 안전하게 기록한 수많은 소유자와 함께하세요."
+
+#: .\registration\templates\registration\home.html:181
+msgid "See Demo"
+msgstr "데모 보기"
+
+#: .\registration\templates\registration\login.html:15
+msgid "Login to Blockland"
+msgstr "Blockland 로그인"
+
+#: .\registration\templates\registration\login.html:16
+msgid "Secure access to your blockchain properties"
+msgstr "블록체인 부동산에 안전하게 접속하세요"
+
+#: .\registration\templates\registration\login.html:25
+#: .\registration\templates\registration\login.html:36
+#: .\registration\templates\registration\user_dashboard.html:22
+#: .\templates\base.html:215
+msgid "Close"
+msgstr "닫기"
+
+#: .\registration\templates\registration\login.html:45
+msgid "Username or Email"
+msgstr "사용자 이름 또는 이메일"
+
+#: .\registration\templates\registration\login.html:57
+msgid "Password"
+msgstr "비밀번호"
+
+#: .\registration\templates\registration\login.html:70
+msgid "Remember me"
+msgstr "로그인 상태 유지"
+
+#: .\registration\templates\registration\login.html:72
+msgid "Forgot password?"
+msgstr "비밀번호를 잊으셨나요?"
+
+#: .\registration\templates\registration\login.html:82
+msgid "Don't have an account?"
+msgstr "계정이 없으신가요?"
+
+#: .\registration\templates\registration\login.html:82
+msgid "Register"
+msgstr "가입하기"
+
+#: .\registration\templates\registration\login.html:87
+msgid "Or login with"
+msgstr "다른 방법으로 로그인"
+
+#: .\registration\templates\registration\parcel_detail.html:6
+msgid "Parcel Details:"
+msgstr "토지 상세 정보:"
+
+#: .\registration\templates\registration\parcel_detail.html:10
+msgid "Blockchain Owner Address:"
+msgstr "블록체인 소유자 주소:"
+
+#: .\registration\templates\registration\parcel_detail.html:13
+#: .\registration\templates\registration\parcel_detail.html:16
+msgid "Registered Owner:"
+msgstr "등록된 소유자:"
+
+#: .\registration\templates\registration\parcel_detail.html:14
+msgid "Email:"
+msgstr "이메일:"
+
+#: .\registration\templates\registration\parcel_detail.html:16
+msgid "Not assigned"
+msgstr "지정되지 않음"
+
+#: .\registration\templates\registration\parcel_detail.html:19
+msgid "Location:"
+msgstr "위치:"
+
+#: .\registration\templates\registration\parcel_detail.html:20
+msgid "Size:"
+msgstr "면적:"
+
+#: .\registration\templates\registration\parcel_detail.html:20
+msgid "sq.m"
+msgstr "㎡"
+
+#: .\registration\templates\registration\parcel_detail.html:21
+#: .\registration\templates\transfers\detail.html:46
+msgid "Created:"
+msgstr "생성일:"
+
+#: .\registration\templates\registration\parcel_detail.html:22
+msgid "Last Updated:"
+msgstr "최종 수정일:"
+
+#: .\registration\templates\registration\parcel_detail.html:24
+#: .\registration\templates\transfers\detail.html:34
+msgid "Status:"
+msgstr "상태:"
+
+#: .\registration\templates\registration\parcel_detail.html:26
+#: .\registration\templates\registration\parcel_list.html:28
+msgid "Frozen"
+msgstr "동결됨"
+
+#: .\registration\templates\registration\parcel_detail.html:26
+#: .\registration\templates\registration\parcel_list.html:28
+msgid "Active"
+msgstr "활성"
+
+#: .\registration\templates\registration\parcel_detail.html:31
+#: .\registration\templates\transfers\detail.html:65
+msgid "Blockchain TX:"
+msgstr "블록체인 거래:"
+
+#: .\registration\templates\registration\parcel_detail.html:37
+msgid "Latest IPFS Hash:"
+msgstr "최신 IPFS 해시:"
+
+#: .\registration\templates\registration\parcel_detail.html:46
+msgid "You have permission to edit this parcel."
+msgstr "이 토지를 수정할 권한이 있습니다."
+
+#: .\registration\templates\registration\parcel_detail.html:48
+#: .\registration\templates\registration\parcel_detail.html:93
+msgid "Edit Parcel"
+msgstr "토지 수정"
+
+#: .\registration\templates\registration\parcel_detail.html:53
+msgid "Metadata History"
+msgstr "메타데이터 이력"
+
+#: .\registration\templates\registration\parcel_detail.html:59
+msgid "Version"
+msgstr "버전"
+
+#: .\registration\templates\registration\parcel_detail.html:60
+msgid "IPFS Hash"
+msgstr "IPFS 해시"
+
+#: .\registration\templates\registration\parcel_detail.html:61
+msgid "Uploaded By"
+msgstr "업로드한 사람"
+
+#: .\registration\templates\registration\parcel_detail.html:62
+#: .\registration\templates\registration\user_dashboard.html:82
+#: .\registration\templates\registration\user_dashboard.html:143
+#: .\registration\templates\transfers\list.html:23
+msgid "Date"
+msgstr "날짜"
+
+#: .\registration\templates\registration\parcel_detail.html:63
+msgid "Notes"
+msgstr "메모"
+
+#: .\registration\templates\registration\parcel_detail.html:80
+msgid "No metadata history available."
+msgstr "메타데이터 이력이 없습니다."
+
+#: .\registration\templates\registration\parcel_detail.html:85
+msgid "Back to Parcel List"
+msgstr "토지 목록으로 돌아가기"
+
+#: .\registration\templates\registration\parcel_detail.html:88
+msgid "Back to Dashboard"
+msgstr "대시보드로 돌아가기"
+
+#: .\registration\templates\registration\parcel_detail.html:98
+msgid "Print Certificate"
+msgstr "증명서 인쇄"
+
+#: .\registration\templates\registration\parcel_detail.html:106
+msgid "Unfreeze Parcel"
+msgstr "토지 동결 해제"
+
+#: .\registration\templates\registration\parcel_detail.html:108
+msgid "Freeze Parcel"
+msgstr "토지 동결"
+
+#: .\registration\templates\registration\parcel_list.html:10
+msgid "Land Parcels"
+msgstr "토지 목록"
+
+#: .\registration\templates\registration\parcel_list.html:14
+msgid "Register New Parcel"
+msgstr "새 토지 등록"
+
+#: .\registration\templates\registration\parcel_list.html:45
+msgid "Owner Address"
+msgstr "소유자 주소"
+
+#: .\registration\templates\registration\parcel_list.html:53
+msgid "Size"
+msgstr "면적"
+
+#: .\registration\templates\registration\parcel_list.html:54
+msgid "sqm"
+msgstr "㎡"
+
+#: .\registration\templates\registration\parcel_list.html:57
+msgid "Owner"
+msgstr "소유자"
+
+#: .\registration\templates\registration\parcel_list.html:64
+msgid "Coordinates"
+msgstr "좌표"
+
+#: .\registration\templates\registration\parcel_list.html:77
+#: .\registration\templates\registration\user_dashboard.html:111
+msgid "View Details"
+msgstr "상세 보기"
+
+#: .\registration\templates\registration\parcel_list.html:82
+msgid "Edit"
+msgstr "수정"
+
+#: .\registration\templates\registration\parcel_list.html:93
+msgid "Parcel with no valid ID"
+msgstr "유효한 식별번호가 없는 토지"
+
+#: .\registration\templates\registration\parcel_list.html:104
+msgid "No parcels found"
+msgstr "토지가 없습니다"
+
+#: .\registration\templates\registration\parcel_list.html:105
+msgid "Get started by registering your first land parcel"
+msgstr "첫 번째 토지를 등록해 시작하세요"
+
+#: .\registration\templates\registration\parcel_list.html:108
+msgid "Register First Parcel"
+msgstr "첫 토지 등록"
+
+#: .\registration\templates\registration\user_dashboard.html:7
+msgid "🏠 Home"
+msgstr "🏠 홈"
+
+#: .\registration\templates\registration\user_dashboard.html:12
+msgid "Welcome to Your Dashboard,"
+msgstr "대시보드에 오신 것을 환영합니다,"
+
+#: .\registration\templates\registration\user_dashboard.html:13
+msgid "Manage your land parcels, transfers, and view your activity."
+msgstr "토지와 이전을 관리하고 활동 내역을 확인하세요."
+
+#: .\registration\templates\registration\user_dashboard.html:34
+msgid "ETH Balance"
+msgstr "ETH 잔액"
+
+#: .\registration\templates\registration\user_dashboard.html:42
+msgid "My Transactions"
+msgstr "내 거래"
+
+#: .\registration\templates\registration\user_dashboard.html:50
+#: .\registration\templates\transfers\list.html:9
+msgid "My Transfers"
+msgstr "내 이전"
+
+#: .\registration\templates\registration\user_dashboard.html:58
+msgid "Last Login"
+msgstr "마지막 로그인"
+
+#: .\registration\templates\registration\user_dashboard.html:68
+msgid "My Recent Transfers"
+msgstr "최근 이전"
+
+#: .\registration\templates\registration\user_dashboard.html:70
+msgid "View All Transfers"
+msgstr "전체 이전 보기"
+
+#: .\registration\templates\registration\user_dashboard.html:78
+#: .\registration\templates\registration\user_dashboard.html:140
+msgid "Type"
+msgstr "유형"
+
+#: .\registration\templates\registration\user_dashboard.html:79
+msgid "Counterparty"
+msgstr "상대방"
+
+#: .\registration\templates\registration\user_dashboard.html:80
+#: .\registration\templates\registration\user_dashboard.html:141
+msgid "Amount"
+msgstr "금액"
+
+#: .\registration\templates\registration\user_dashboard.html:83
+#: .\registration\templates\transfers\detail.html:90
+#: .\registration\templates\transfers\list.html:24
+msgid "Actions"
+msgstr "작업"
+
+#: .\registration\templates\registration\user_dashboard.html:91
+msgid "Sent"
+msgstr "보냄"
+
+#: .\registration\templates\registration\user_dashboard.html:93
+msgid "Received"
+msgstr "받음"
+
+#: .\registration\templates\registration\user_dashboard.html:114
+msgid "Print Transfer"
+msgstr "이전 인쇄"
+
+#: .\registration\templates\registration\user_dashboard.html:121
+msgid "No recent transfers"
+msgstr "최근 이전이 없습니다"
+
+#: .\registration\templates\registration\user_dashboard.html:133
+msgid "My Recent Transactions"
+msgstr "최근 거래"
+
+#: .\registration\templates\registration\user_dashboard.html:142
+#: .\registration\templates\transfers\list.html:20
+msgid "Property"
+msgstr "부동산"
+
+#: .\registration\templates\registration\user_dashboard.html:158
+msgid "N/A"
+msgstr "해당 없음"
+
+#: .\registration\templates\registration\user_dashboard.html:170
+msgid "No recent transactions"
+msgstr "최근 거래가 없습니다"
+
+#: .\registration\templates\registration\user_dashboard.html:183
+msgid "🏢 View My Parcels"
+msgstr "🏢 내 토지 보기"
+
+#: .\registration\templates\registration\user_dashboard.html:188
+msgid "📜 All Transfers"
+msgstr "📜 전체 이전"
+
+#: .\registration\templates\registration\user_dashboard.html:193
+msgid "👤 My Profile"
+msgstr "👤 내 프로필"
+
+#: .\registration\templates\registration\user_dashboard.html:199
+msgid "🚪 Logout"
+msgstr "🚪 로그아웃"
+
+#: .\registration\templates\registration\user_dashboard.html:208
+msgid "Blockchain Information"
+msgstr "블록체인 정보"
+
+#: .\registration\templates\registration\user_dashboard.html:211
+msgid "Your Blockchain Address:"
+msgstr "내 블록체인 주소:"
+
+#: .\registration\templates\registration\user_dashboard.html:212
+msgid "This address is used for all your blockchain transactions."
+msgstr "이 주소는 모든 블록체인 거래에 사용됩니다."
+
+#: .\registration\templates\registration\user_dashboard.html:219
+msgid "💡 Print Options:"
+msgstr "💡 인쇄 옵션:"
+
+#: .\registration\templates\registration\user_dashboard.html:221
+msgid "Click the 🖨️ icon next to any transfer to print transfer details"
+msgstr "이전 옆의 🖨️ 아이콘을 누르면 이전 상세 정보를 인쇄할 수 있습니다"
+
+#: .\registration\templates\registration\user_dashboard.html:222
+msgid "Visit your parcels page to print parcel titles"
+msgstr "토지 증명서는 내 토지 페이지에서 인쇄하세요"
+
+#: .\registration\templates\registration\user_dashboard.html:223
+msgid "Use your browser's print function (Ctrl+P) for any page"
+msgstr "어느 페이지든 브라우저의 인쇄 기능(Ctrl+P)을 사용할 수 있습니다"
+
+#: .\registration\templates\transfers\create.html:5
+msgid "Initiate Transfer - Blockland"
+msgstr "이전 시작 - Blockland"
+
+#: .\registration\templates\transfers\create.html:15
+msgid "Admin: Initiate Property Transfer"
+msgstr "관리자: 부동산 이전 시작"
+
+#: .\registration\templates\transfers\create.html:17
+msgid "Initiate Property Transfer"
+msgstr "부동산 이전 시작"
+
+#: .\registration\templates\transfers\create.html:28
+msgid "Select Parcel Owner"
+msgstr "토지 소유자 선택"
+
+#: .\registration\templates\transfers\create.html:30
+msgid "-- Select a user --"
+msgstr "-- 사용자 선택 --"
+
+#: .\registration\templates\transfers\create.html:38
+msgid "Choose the user who owns the parcel you want to transfer"
+msgstr "이전할 토지를 소유한 사용자를 선택하세요"
+
+#: .\registration\templates\transfers\create.html:44
+msgid "Your Blockchain Address"
+msgstr "내 블록체인 주소"
+
+#: .\registration\templates\transfers\create.html:47
+msgid "Current owner:"
+msgstr "현재 소유자:"
+
+#: .\registration\templates\transfers\create.html:54
+msgid "Recipient's Blockchain Address"
+msgstr "받는 사람의 블록체인 주소"
+
+#: .\registration\templates\transfers\create.html:57
+msgid "Select a recipient from the dropdown below"
+msgstr "아래 목록에서 받는 사람을 선택하세요"
+
+#: .\registration\templates\transfers\create.html:66
+msgid "Initiate Transfer"
+msgstr "이전 시작"
+
+#: .\registration\templates\transfers\create.html:69
+msgid "Cancel"
+msgstr "취소"
+
+#: .\registration\templates\transfers\detail.html:5
+msgid "Transfer Details - BlockLand"
+msgstr "이전 상세 정보 - Blockland"
+
+#: .\registration\templates\transfers\detail.html:13
+msgid "Transfer Details"
+msgstr "이전 상세 정보"
+
+#: .\registration\templates\transfers\detail.html:14
+msgid "Transfer #"
+msgstr "이전 번호 "
+
+#: .\registration\templates\transfers\detail.html:19
+msgid "Transfer Information"
+msgstr "이전 정보"
+
+#: .\registration\templates\transfers\detail.html:22
+msgid "Transfer ID:"
+msgstr "이전 ID:"
+
+#: .\registration\templates\transfers\detail.html:25
+msgid "Parcel:"
+msgstr "토지:"
+
+#: .\registration\templates\transfers\detail.html:50
+msgid "Sender Approved:"
+msgstr "보내는 사람 승인:"
+
+#: .\registration\templates\transfers\detail.html:55
+msgid "Recipient Accepted:"
+msgstr "받는 사람 수락:"
+
+#: .\registration\templates\transfers\detail.html:60
+msgid "Completed:"
+msgstr "완료:"
+
+#: .\registration\templates\transfers\detail.html:73
+msgid "Approval Status:"
+msgstr "승인 상태:"
+
+#: .\registration\templates\transfers\detail.html:75
+msgid "Sender ("
+msgstr "보내는 사람 ("
+
+#: .\registration\templates\transfers\detail.html:77
+msgid "Approved"
+msgstr "승인됨"
+
+#: .\registration\templates\transfers\detail.html:77
+#: .\registration\templates\transfers\detail.html:83
+#: .\registration\templates\transfers\detail.html:212
+msgid "Pending"
+msgstr "대기 중"
+
+#: .\registration\templates\transfers\detail.html:81
+msgid "Recipient ("
+msgstr "받는 사람 ("
+
+#: .\registration\templates\transfers\detail.html:83
+msgid "Accepted"
+msgstr "수락됨"
+
+#: .\registration\templates\transfers\detail.html:97
+#: .\registration\templates\transfers\detail.html:115
+msgid "Approve Transfer"
+msgstr "이전 승인"
+
+#: .\registration\templates\transfers\detail.html:100
+msgid "You need to approve this transfer before"
+msgstr "먼저 이 이전을 승인해야 받는 사람"
+
+#: .\registration\templates\transfers\detail.html:100
+msgid "can accept it."
+msgstr "님이 수락할 수 있습니다."
+
+#: .\registration\templates\transfers\detail.html:107
+msgid "I confirm I approve this land transfer as the sender"
+msgstr "보내는 사람으로서 이 토지 이전을 승인합니다"
+
+#: .\registration\templates\transfers\detail.html:112
+msgid "Approval Notes (Optional)"
+msgstr "승인 메모(선택)"
+
+#: .\registration\templates\transfers\detail.html:113
+msgid "Optional approval notes..."
+msgstr "승인 메모(선택)…"
+
+#: .\registration\templates\transfers\detail.html:122
+msgid "Cancel Transfer"
+msgstr "이전 취소"
+
+#: .\registration\templates\transfers\detail.html:127
+msgid "Waiting for your final approval:"
+msgstr "최종 승인을 기다리는 중:"
+
+#: .\registration\templates\transfers\detail.html:127
+msgid "has accepted the transfer. The transfer will complete once you approve."
+msgstr "님이 이전을 수락했습니다. 승인하면 이전이 완료됩니다."
+
+#: .\registration\templates\transfers\detail.html:131
+msgid "Complete Transfer"
+msgstr "이전 완료"
+
+#: .\registration\templates\transfers\detail.html:136
+#: .\registration\templates\transfers\detail.html:179
+msgid "Transfer Completed:"
+msgstr "이전 완료:"
+
+#: .\registration\templates\transfers\detail.html:136
+msgid "The parcel has been transferred to"
+msgstr "토지가 다음 사람에게 이전되었습니다:"
+
+#: .\registration\templates\transfers\detail.html:144
+msgid "Waiting for sender approval:"
+msgstr "보내는 사람의 승인을 기다리는 중:"
+
+#: .\registration\templates\transfers\detail.html:144
+msgid "needs to approve this transfer before you can accept it."
+msgstr "님이 먼저 이 이전을 승인해야 수락할 수 있습니다."
+
+#: .\registration\templates\transfers\detail.html:150
+#: .\registration\templates\transfers\detail.html:172
+msgid "Accept Transfer"
+msgstr "이전 수락"
+
+#: .\registration\templates\transfers\detail.html:154
+msgid ""
+"has approved this transfer. You can now accept it to complete the process."
+msgstr "님이 이 이전을 승인했습니다. 이제 수락하면 절차가 완료됩니다."
+
+#: .\registration\templates\transfers\detail.html:156
+msgid ""
+"You can accept this transfer. The sender will need to approve it to complete "
+"the process."
+msgstr "이 이전을 수락할 수 있습니다. 절차를 완료하려면 보내는 사람의 승인이 필요합니다."
+
+#: .\registration\templates\transfers\detail.html:164
+msgid "I confirm I accept this land transfer as the recipient"
+msgstr "받는 사람으로서 이 토지 이전을 수락합니다"
+
+#: .\registration\templates\transfers\detail.html:169
+msgid "Acceptance Notes (Optional)"
+msgstr "수락 메모(선택)"
+
+#: .\registration\templates\transfers\detail.html:170
+msgid "Optional acceptance notes..."
+msgstr "수락 메모(선택)…"
+
+#: .\registration\templates\transfers\detail.html:179
+msgid "You are now the owner of this parcel."
+msgstr "이제 이 토지의 소유자입니다."
+
+#: .\registration\templates\transfers\detail.html:187
+msgid "Reject Transfer"
+msgstr "이전 거절"
+
+#: .\registration\templates\transfers\detail.html:194
+msgid "You are not involved in this transfer."
+msgstr "이 이전과 관련이 없습니다."
+
+#: .\registration\templates\transfers\detail.html:200
+msgid "Back to History"
+msgstr "이력으로 돌아가기"
+
+#: .\registration\templates\transfers\detail.html:203
+msgid "Print Transfer Document"
+msgstr "이전 문서 인쇄"
+
+#: .\registration\templates\transfers\detail.html:211
+msgid "Status Guide:"
+msgstr "상태 안내:"
+
+#: .\registration\templates\transfers\detail.html:212
+msgid "- Waiting for approvals"
+msgstr "– 승인 대기 중"
+
+#: .\registration\templates\transfers\detail.html:213
+msgid "Sender Approved"
+msgstr "보내는 사람 승인"
+
+#: .\registration\templates\transfers\detail.html:213
+msgid "- Waiting for recipient acceptance"
+msgstr "– 받는 사람의 수락 대기 중"
+
+#: .\registration\templates\transfers\detail.html:214
+msgid "Recipient Approved"
+msgstr "받는 사람 승인"
+
+#: .\registration\templates\transfers\detail.html:214
+msgid "- Waiting for sender approval"
+msgstr "– 보내는 사람의 승인 대기 중"
+
+#: .\registration\templates\transfers\detail.html:215
+msgid "Completed"
+msgstr "완료"
+
+#: .\registration\templates\transfers\detail.html:215
+msgid "- Transfer finalized"
+msgstr "– 이전 확정"
+
+#: .\registration\templates\transfers\list.html:4
+msgid "My Transfers - Blockland"
+msgstr "내 이전 - Blockland"
+
+#: .\registration\templates\transfers\list.html:11
+msgid "Initiate New Transfer"
+msgstr "새 이전 시작"
+
+#: .\registration\templates\transfers\list.html:21
+msgid "Recipient"
+msgstr "받는 사람"
+
+#: .\registration\templates\transfers\list.html:40
+msgid "View"
+msgstr "보기"
+
+#: .\registration\templates\transfers\list.html:50
+msgid "You haven't initiated any transfers yet."
+msgstr "아직 시작한 이전이 없습니다."
+
+#: .\templates\base.html:9
+msgid "Blockland - Secure Land Registry on Blockchain"
+msgstr "Blockland - 블록체인 기반의 안전한 토지 등기"
+
+#: .\templates\base.html:41
+msgid "Toggle navigation"
+msgstr "메뉴 열기/닫기"
+
+#: .\templates\base.html:49
+msgid "Explorer"
+msgstr "탐색기"
+
+#: .\templates\base.html:54 .\templates\base.html:238
+msgid "Documentation"
+msgstr "문서"
+
+#: .\templates\base.html:61
+msgid "Blockchain Info"
+msgstr "블록체인 정보"
+
+#: .\templates\base.html:82 .\templates\base.html:121
+msgid "Admin"
+msgstr "관리자"
+
+#: .\templates\base.html:86 .\templates\base.html:129
+msgid "Dashboard"
+msgstr "대시보드"
+
+#: .\templates\base.html:89
+msgid "Manage Users"
+msgstr "사용자 관리"
+
+#: .\templates\base.html:92
+msgid "Manage Parcels"
+msgstr "토지 관리"
+
+#: .\templates\base.html:95
+msgid "System Logs"
+msgstr "시스템 로그"
+
+#: .\templates\base.html:98
+msgid "Generate Reports"
+msgstr "보고서 생성"
+
+#: .\templates\base.html:102
+msgid "Transfer History"
+msgstr "이전 내역"
+
+#: .\templates\base.html:105
+msgid "Transaction History"
+msgstr "거래 내역"
+
+#: .\templates\base.html:135
+msgid "Admin Panel"
+msgstr "관리자 패널"
+
+#: .\templates\base.html:138
+msgid "Create Parcel"
+msgstr "토지 생성"
+
+#: .\templates\base.html:147 .\templates\base.html:159
+msgid "Logout"
+msgstr "로그아웃"
+
+#: .\templates\base.html:176
+msgid "Language"
+msgstr "언어"
+
+#: .\templates\base.html:199
+msgid "Toggle theme"
+msgstr "테마 전환"
+
+#: .\templates\base.html:231
+msgid ""
+"Secure land registry on the Ethereum blockchain. Fraud-proof, transparent, "
+"and tamper-resistant."
+msgstr "이더리움 블록체인 기반의 안전한 토지 등기. 위조와 변조가 불가능하고 투명합니다."
+
+#: .\templates\base.html:235
+msgid "Explore"
+msgstr "둘러보기"
+
+#: .\templates\base.html:244
+msgid "Legal"
+msgstr "법적 고지"
+
+#: .\templates\base.html:246
+msgid "Terms"
+msgstr "이용약관"
+
+#: .\templates\base.html:247
+msgid "Privacy"
+msgstr "개인정보처리방침"
+
+#: .\templates\base.html:248
+msgid "Cookies"
+msgstr "쿠키"
+
+#: .\templates\base.html:252
+msgid "Connect"
+msgstr "소통하기"
+
+#: .\templates\base.html:260
+msgid "Blockland. All rights reserved."
+msgstr "Blockland. 모든 권리 보유."

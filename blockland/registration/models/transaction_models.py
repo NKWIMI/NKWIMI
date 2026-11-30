@@ -50,7 +50,7 @@ class Transaction(models.Model):
         """Sync transaction data to CouchDB"""
         from .utils import get_couchdb_connection
         db = get_couchdb_connection()
-        if db:
+        if db is not None:
             transaction_doc = {
                 'type': 'transaction',
                 'postgres_id': self.id,
@@ -90,7 +90,7 @@ class Transaction(models.Model):
         """Override delete to also remove from CouchDB"""
         from .utils import get_couchdb_connection
         db = get_couchdb_connection()
-        if db and self.couchdb_id:
+        if db is not None and self.couchdb_id:
             try:
                 doc = db[self.couchdb_id]
                 db.delete(doc)

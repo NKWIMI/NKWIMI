@@ -4,7 +4,7 @@
 from .user_models import User
 
 # Blockchain models
-from .blockchain import Block, BlockchainTransaction
+from .blockchain import Block, BlockchainTransaction, ExplorerSyncState
 
 # Parcel models
 from .parcel_models import Parcel, ParcelMetadata

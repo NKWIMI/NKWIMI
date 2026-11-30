@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load humanize %}
 
 {% block content %}
@@ -6,11 +7,11 @@
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="mb-0">
             <i class="fas fa-map-marked-alt text-primary me-2"></i>
-            Land Parcels
+            {% translate "Land Parcels" %}
         </h1>
         <a href="{% url 'parcel:parcel_register' %}" class="btn btn-primary">
             <i class="fas fa-plus-circle me-2"></i>
-            Register New Parcel
+            {% translate "Register New Parcel" %}
         </a>
     </div>
 
@@ -24,7 +25,7 @@
                     <div class="d-flex justify-content-between align-items-center">
                         <span class="badge bg-{% if parcel.is_frozen %}danger{% else %}success{% endif %}">
                             <i class="fas fa-{% if parcel.is_frozen %}snowflake{% else %}check-circle{% endif %} me-1"></i>
-                            {% if parcel.is_frozen %}Frozen{% else %}Active{% endif %}
+                            {% if parcel.is_frozen %}{% translate "Frozen" %}{% else %}{% translate "Active" %}{% endif %}
                         </span>
                         <small class="text-muted">
                             <i class="fas fa-clock me-1"></i>
@@ -41,7 +42,7 @@
                     
                     <div class="parcel-details">
                         <div class="mb-2">
-                            <small class="text-muted d-block">Owner Address</small>
+                            <small class="text-muted d-block">{% translate "Owner Address" %}</small>
                             <span class="text-truncate d-block" style="font-family: monospace; font-size: 0.9rem;">
                                 {{ parcel.owner_address }}
                             </span>
@@ -49,18 +50,18 @@
                         
                         <div class="row mb-2">
                             <div class="col-6">
-                                <small class="text-muted d-block">Size</small>
-                                <strong>{{ parcel.size_sqm|floatformat:2 }} sqm</strong>
+                                <small class="text-muted d-block">{% translate "Size" %}</small>
+                                <strong>{{ parcel.size_sqm|floatformat:2 }} {% translate "sqm" %}</strong>
                             </div>
                             <div class="col-6">
-                                <small class="text-muted d-block">Owner</small>
+                                <small class="text-muted d-block">{% translate "Owner" %}</small>
                                 <strong>{{ parcel.owner.username }}</strong>
                             </div>
                         </div>
                         
                         {% if parcel.coordinates %}
                         <div class="mb-2">
-                            <small class="text-muted d-block">Coordinates</small>
+                            <small class="text-muted d-block">{% translate "Coordinates" %}</small>
                             <span class="text-muted">
                                 {{ parcel.coordinates.lat|floatformat:6 }}, {{ parcel.coordinates.lng|floatformat:6 }}
                             </span>
@@ -73,12 +74,12 @@
                     <div class="d-flex justify-content-between">
                         <a href="{% url 'parcel:parcel_detail' parcel.pk %}" class="btn btn-outline-primary btn-sm">
                             <i class="fas fa-eye me-1"></i>
-                            View Details
+                            {% translate "View Details" %}
                         </a>
                         {% if user.is_staff or user.is_superuser or user == parcel.owner %}
                         <a href="{% url 'parcel:parcel_update' parcel.pk %}" class="btn btn-outline-secondary btn-sm">
                             <i class="fas fa-edit me-1"></i>
-                            Edit
+                            {% translate "Edit" %}
                         </a>
                         {% endif %}
                     </div>
@@ -89,7 +90,7 @@
         <div class="col-12">
             <div class="alert alert-warning">
                 <i class="fas fa-exclamation-triangle me-2"></i>
-                Parcel with no valid ID
+                {% translate "Parcel with no valid ID" %}
             </div>
         </div>
         {% endif %}
@@ -100,11 +101,11 @@
         <div class="mb-4">
             <i class="fas fa-map-marked-alt fa-4x text-muted"></i>
         </div>
-        <h4 class="text-muted mb-3">No parcels found</h4>
-        <p class="text-muted mb-4">Get started by registering your first land parcel</p>
+        <h4 class="text-muted mb-3">{% translate "No parcels found" %}</h4>
+        <p class="text-muted mb-4">{% translate "Get started by registering your first land parcel" %}</p>
         <a href="{% url 'parcel:parcel_register' %}" class="btn btn-primary btn-lg">
             <i class="fas fa-plus-circle me-2"></i>
-            Register First Parcel
+            {% translate "Register First Parcel" %}
         </a>
     </div>
     {% endif %}

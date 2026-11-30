@@ -33,3 +33,15 @@ class APIDocsView(TemplateView):
 class APIStatusView(TemplateView):
     template_name = 'api/status.html'
     extra_context = {'status': 'operational'}
+
+class DocsView(TemplateView):
+    """Documentation page in the visitor's language, falling back to English.
+
+    Each language has a full page in templates/core/docs/<code>.html, because
+    long prose with inline links translates badly string by string.
+    """
+
+    def get_template_names(self):
+        from django.utils.translation import get_language
+        lang = (get_language() or 'en').lower()
+        return [f'core/docs/{lang}.html', f'core/docs/{lang.split("-")[0]}.html', 'core/docs/en.html']

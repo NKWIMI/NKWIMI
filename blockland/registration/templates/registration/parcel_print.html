@@ -1,235 +1,206 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-    <title>Parcel Document - {{ parcel.land_id }}</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Certificat d'enregistrement – {{ parcel.land_id }}</title>
     <style>
-        @page {
-            size: A4;
-            margin: 1.5cm;
+        @page { size: A4; margin: 14mm 16mm; }
+        :root { --ink: #1b1b1b; --muted: #555; --line: #9a9a9a; --brand: #0d47a1; --accent: #c62828; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #e9e9e9; color: var(--ink);
+               font-family: "Times New Roman", Times, serif; font-size: 11.5pt; line-height: 1.45; }
+        .sheet { position: relative; width: 210mm; min-height: 297mm; margin: 12px auto; padding: 14mm 16mm;
+                 background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.18); overflow: hidden; }
+        .watermark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+                     pointer-events: none; z-index: 0; }
+        .watermark span { transform: rotate(-35deg); font: 700 64pt Arial, sans-serif; letter-spacing: 6px;
+                          color: rgba(13,71,161,.06); white-space: nowrap; }
+        .content { position: relative; z-index: 1; }
+
+        /* Header */
+        .header { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start;
+                  border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+        .brand { display: flex; gap: 10px; align-items: center; }
+        .brand svg { width: 54px; height: 54px; flex: none; }
+        .brand .name { font: 700 17pt Arial, sans-serif; letter-spacing: .5px; color: var(--brand); }
+        .brand .sub { font: 9.5pt Arial, sans-serif; color: var(--muted); }
+        .docno { text-align: right; }
+        .docno .no { font: 700 15pt Arial, sans-serif; }
+        .docno .no b { color: var(--accent); }
+        .docno div { font-size: 10.5pt; }
+        .title { text-align: center; margin: 12px 0 6px; font: 700 14pt Arial, sans-serif; letter-spacing: 1px;
+                 text-transform: uppercase; }
+
+        /* Reference block + recipients */
+        .refs { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 10px 0 14px; }
+        .kv { display: grid; grid-template-columns: 34mm 1fr; row-gap: 3px; }
+        .kv .k { font-weight: 700; }
+        .kv .v { border-bottom: 1px dotted var(--line); min-height: 1.3em; }
+        .copies { font-size: 10.5pt; }
+        .copies p { margin: 0 0 3px; }
+        .copies .fill { display: inline-block; min-width: 40mm; border-bottom: 1px dotted var(--line); }
+
+        /* Letter */
+        .addressee { margin: 6px 0 10px; }
+        .addressee .line { border-bottom: 1px dotted var(--line); font-family: "Courier New", monospace; font-size: 11pt;
+                           padding: 0 4px; }
+        .letter p { margin: 0 0 8px; text-align: justify; }
+        .letter .indent { text-indent: 12mm; }
+
+        /* Conditions */
+        .conditions { margin: 8px 0 12px 10mm; }
+        .cond { display: grid; grid-template-columns: 60mm 6mm 1fr; align-items: baseline; margin-bottom: 3px; }
+        .cond .v { border-bottom: 1px dotted var(--line); font-family: "Courier New", monospace; font-size: 10.5pt;
+                   padding: 0 4px; word-break: break-all; }
+        .cond .v.ok { color: #1b5e20; font-weight: 700; }
+        .cond .v.bad { color: var(--accent); font-weight: 700; }
+
+        /* Bottom */
+        .bottom { display: grid; grid-template-columns: 44mm 1fr 52mm; gap: 10mm; align-items: end; margin-top: 14px; }
+        .qr { text-align: center; font-size: 8.5pt; color: var(--muted); }
+        .qr img { width: 38mm; height: 38mm; display: block; margin: 0 auto 2px; }
+        .qr .url { word-break: break-all; }
+        .sign { text-align: center; }
+        .sign .place { margin-bottom: 18mm; }
+        .sign .place .fill { display: inline-block; min-width: 40mm; border-bottom: 1px dotted var(--line); }
+        .sign .who { border-top: 1px solid var(--ink); padding-top: 3px; font-size: 10.5pt; }
+        .stamp { height: 38mm; border: 1.5px dashed var(--line); border-radius: 50%; display: flex;
+                 align-items: center; justify-content: center; text-align: center; font-size: 9pt; color: var(--muted);
+                 padding: 6mm; }
+
+        .disclaimer { margin-top: 12px; padding: 6px 10px; border: 1px solid var(--accent); color: var(--accent);
+                      font: 700 9.5pt Arial, sans-serif; text-align: center; }
+        .footer { margin-top: 6px; display: flex; justify-content: space-between; font: 8.5pt Arial, sans-serif;
+                  color: var(--muted); }
+
+        /* Screen toolbar */
+        .toolbar { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; justify-content: center;
+                   padding: 8px; background: #263238; }
+        .toolbar button { font: 600 10.5pt Arial, sans-serif; padding: 7px 14px; border: 0; border-radius: 4px;
+                          cursor: pointer; background: #fff; color: #263238; }
+        .toolbar button.primary { background: #1976d2; color: #fff; }
+
+        @media screen and (max-width: 820px) {
+            .sheet { width: auto; min-height: 0; margin: 0; padding: 16px; box-shadow: none; }
+            .header, .refs, .bottom { grid-template-columns: 1fr; }
+            .docno { text-align: left; }
+            .cond { grid-template-columns: 1fr; }
+            .cond > span:nth-child(2) { display: none; }
+            .stamp { height: 30mm; }
         }
-        
-        body { 
-            font-family: "Times New Roman", serif; 
-            margin: 0;
-            padding: 0;
-            font-size: 12pt;
-            line-height: 1.4;
-        }
-        
-        .header {
-            text-align: center;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #000;
-            padding-bottom: 15px;
-        }
-        
-        .header h1 {
-            font-size: 16pt;
-            margin: 0;
-            text-transform: uppercase;
-            font-weight: bold;
-        }
-        
-        .header h2 {
-            font-size: 14pt;
-            margin: 5px 0 0 0;
-            font-style: italic;
-        }
-        
-        .section {
-            margin: 15px 0;
-        }
-        
-        .section h3 {
-            font-size: 13pt;
-            border-bottom: 1px solid #000;
-            padding-bottom: 5px;
-            margin-bottom: 10px;
-        }
-        
-        .info-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-        
-        .info-item {
-            margin-bottom: 8px;
-        }
-        
-        .info-label {
-            font-weight: bold;
-            display: inline-block;
-            width: 200px;
-        }
-        
-        .signature-area {
-            margin-top: 60px;
-            text-align: center;
-        }
-        
-        .signature-line {
-            width: 300px;
-            border-top: 1px solid #000;
-            margin: 40px auto 5px;
-            padding-top: 5px;
-        }
-        
-        .qr-code {
-            text-align: center;
-            margin: 20px 0;
-            page-break-inside: avoid;
-        }
-        
-        .attestation {
-            margin-top: 30px;
-            font-style: italic;
-            border: 1px solid #000;
-            padding: 15px;
-            background-color: #f9f9f9;
-        }
-        
-        .footer {
-            margin-top: 50px;
-            font-size: 10pt;
-            color: #666;
-            text-align: center;
-        }
-        
         @media print {
-            body { 
-                margin: 0;
-                padding: 0;
-            }
-            
-            .no-print {
-                display: none;
-            }
-            
-            .section {
-                page-break-inside: avoid;
-            }
+            body { background: #fff; }
+            .toolbar { display: none; }
+            .sheet { margin: 0; padding: 0; width: auto; min-height: 0; box-shadow: none; }
         }
     </style>
 </head>
 <body>
-    <!-- Header similar to the provided document -->
-    <div class="header">
-        <h1>Démarche de Terre</h1>
-        <h2>(PERSONNE PHYSIQUE)</h2>
+    <div class="toolbar">
+        <button class="primary" onclick="window.print()">Imprimer</button>
+        <button onclick="history.back()">Retour</button>
     </div>
 
-    <!-- Owner Information Section -->
-    <div class="section">
-        <h3>Informations du Propriétaire</h3>
-        
-        <div class="info-grid">
-            <div class="info-item">
-                <span class="info-label">Nom :</span> {{ user.last_name|default:"Non spécifié" }}
+    <main class="sheet">
+        <div class="watermark" aria-hidden="true"><span>BLOCKLAND</span></div>
+        <div class="content">
+
+            <!-- Header -->
+            <header class="header">
+                <div class="brand">
+                    <svg viewBox="0 0 64 64" role="img" aria-label="Logo Blockland">
+                        <polygon points="32,4 58,18 32,32 6,18" fill="#1976d2"/>
+                        <polygon points="6,18 32,32 32,60 6,46" fill="#0d47a1"/>
+                        <polygon points="58,18 32,32 32,60 58,46" fill="#42a5f5"/>
+                    </svg>
+                    <div>
+                        <div class="name">BLOCKLAND</div>
+                        <div class="sub">Registre foncier sur blockchain</div>
+                        <div class="sub">Service d'enregistrement des parcelles</div>
+                    </div>
+                </div>
+                <div class="docno">
+                    <div class="no">N° <b>{{ doc_number }}</b></div>
+                    <div>Le {{ generated_date|date:"d/m/Y" }}</div>
+                    <div>Réf. : {{ doc_reference }}</div>
+                </div>
+            </header>
+
+            <h1 class="title">Certificat d'enregistrement de parcelle</h1>
+
+            <!-- Reference block + copies -->
+            <section class="refs">
+                <div class="kv">
+                    <span class="k">Annexe</span><span class="v">1</span>
+                    <span class="k">Réf.</span><span class="v">{{ doc_reference }}</span>
+                    <span class="k">Objet</span><span class="v">Certificat d'enregistrement</span>
+                    <span class="k">Parcelle N°</span><span class="v">{{ parcel.land_id }}</span>
+                    <span class="k">Localisation</span>
+                    <span class="v">{% if parcel.coordinates.lat and parcel.coordinates.lng %}{{ parcel.coordinates.lat }}, {{ parcel.coordinates.lng }}{% else %}&nbsp;{% endif %}</span>
+                </div>
+                <div class="copies">
+                    <p>Copie pour information :</p>
+                    <p>– Le titulaire de la parcelle</p>
+                    <p>– Le service du cadastre de : <span class="fill">&nbsp;</span></p>
+                    <p>– Le dossier de la parcelle {{ parcel.land_id }}</p>
+                </div>
+            </section>
+
+            <!-- Addressee -->
+            <section class="addressee">
+                <div>Mlle, Mme, M. <span class="line">{{ owner.get_full_name|default:owner.username|upper }}</span></div>
+                <div>Résidant <span class="line">{{ owner.address_text|default:"…………………………………………………" }}</span></div>
+            </section>
+
+            <!-- Letter body -->
+            <section class="letter">
+                <p class="indent">Nous avons l'honneur de vous informer que la parcelle n° <strong>{{ parcel.land_id }}</strong>
+                    est enregistrée à votre nom dans le registre Blockland, et que cet enregistrement est inscrit sur la
+                    blockchain sous l'adresse de portefeuille <strong style="word-break: break-all;">{{ parcel.owner_address }}</strong>.</p>
+                <p>Cet enregistrement a été établi aux conditions suivantes :</p>
+            </section>
+
+            <!-- Conditions -->
+            <section class="conditions">
+                <div class="cond"><span>– Date d'enregistrement</span><span>:</span><span class="v">{{ parcel.created_at|date:"d/m/Y H:i" }}</span></div>
+                <div class="cond"><span>– Superficie</span><span>:</span><span class="v">{{ parcel.size_sqm }} m²</span></div>
+                <div class="cond"><span>– Statut de la parcelle</span><span>:</span>
+                    {% if parcel.is_frozen %}<span class="v bad">GELÉE – transfert impossible</span>{% else %}<span class="v ok">ACTIVE</span>{% endif %}</div>
+                <div class="cond"><span>– Versions des documents</span><span>:</span><span class="v">{{ metadata_count }}</span></div>
+                <div class="cond"><span>– Transaction blockchain</span><span>:</span><span class="v">{{ parcel.transaction_hash|default:"Non enregistrée sur la blockchain" }}</span></div>
+                <div class="cond"><span>– Empreinte du document</span><span>:</span><span class="v">{{ parcel.latest_ipfs_hash|default:"Aucun document" }}</span></div>
+            </section>
+
+            <section class="letter">
+                <p class="indent">L'authenticité de ce certificat peut être vérifiée à tout moment en consultant la fiche
+                    de la parcelle (code QR ci-dessous) et la transaction indiquée dans l'explorateur de la blockchain.
+                    Toute modification ultérieure de la propriété est inscrite sur la blockchain et rend ce certificat caduc.</p>
+                <p class="indent">Veuillez agréer, Mlle, Mme, M., l'assurance de notre considération distinguée.</p>
+            </section>
+
+            <!-- Bottom: QR, signature, stamp -->
+            <section class="bottom">
+                <div class="qr">
+                    <img src="data:image/png;base64,{{ qr_code }}" alt="Code QR de vérification de la parcelle {{ parcel.land_id }}">
+                    <div>Scannez pour vérifier</div>
+                    <div class="url">{{ qr_url }}</div>
+                </div>
+                <div class="sign">
+                    <div class="place">Fait à <span class="fill">&nbsp;</span>, le {{ generated_date|date:"d/m/Y" }}</div>
+                    <div class="who">Le responsable de l'enregistrement<br>(nom et signature)</div>
+                </div>
+                <div class="stamp">Cachet du<br>service d'enregistrement</div>
+            </section>
+
+            <div class="disclaimer">
+                Certificat généré par Blockland – registre blockchain. Ne remplace pas un titre foncier officiel.
             </div>
-            <div class="info-item">
-                <span class="info-label">Prénoms :</span> {{ user.first_name|default:"Non spécifié" }}
-            </div>
-            <div class="info-item">
-                <span class="info-label">Adresse Blockchain :</span> {{ parcel.owner_address }}
-            </div>
-            <div class="info-item">
-                <span class="info-label">Email :</span> {{ user.email|default:"Non spécifié" }}
-            </div>
+            <footer class="footer">
+                <span>{{ site_url }}</span>
+                <span>Document n° {{ doc_number }} – généré le {{ generated_date|date:"d/m/Y à H:i" }}</span>
+            </footer>
         </div>
-    </div>
-
-    <!-- Parcel Details Section -->
-    <div class="section">
-        <h3>Détails de la Parcelle</h3>
-        
-        <div class="info-grid">
-            <div class="info-item">
-                <span class="info-label">ID de la Parcelle :</span> {{ parcel.land_id }}
-            </div>
-            <div class="info-item">
-                <span class="info-label">Localisation :</span> {{ parcel.location|default:"Non spécifié" }}
-            </div>
-            <div class="info-item">
-                <span class="info-label">Superficie :</span> {{ parcel.area|default:"Non spécifié" }} m²
-            </div>
-            <div class="info-item">
-                <span class="info-label">Date d'enregistrement :</span> {{ parcel.created_at|date:"d/m/Y" }}
-            </div>
-        </div>
-        
-        <div class="info-item" style="margin-top: 10px;">
-            <span class="info-label">Description :</span> {{ parcel.description|default:"Aucune description" }}
-        </div>
-    </div>
-
-    <!-- Blockchain Verification Section -->
-    <div class="section">
-        <h3>Vérification Blockchain</h3>
-        
-        <div class="info-grid">
-            <div class="info-item">
-                <span class="info-label">Hash de transaction :</span> {{ parcel.transaction_hash|default:"Non enregistré sur la blockchain" }}
-            </div>
-            <div class="info-item">
-                <span class="info-label">Hash IPFS :</span> {{ parcel.latest_ipfs_hash|default:"Aucun document stocké" }}
-            </div>
-        </div>
-    </div>
-
-    <!-- QR Code Section -->
-    <div class="qr-code">
-        <h3>Code QR de Vérification</h3>
-        <img src="data:image/png;base64,{{ qr_code }}" alt="QR Code" width="150" height="150">
-        <p>Scannez pour vérifier ce document en ligne</p>
-    </div>
-
-    <!-- Attestation Section -->
-    <div class="attestation">
-        <p>Je soussigné(e) <strong>{{ user.get_full_name|default:user.username }}</strong>, propriétaire de la parcelle <strong>{{ parcel.land_id }}</strong>,</p>
-        <p>déclare sur l'honneur que les renseignements fournis ci-dessus sont exacts et conformes à la réalité.</p>
-        <p>J'atteste être le légitime propriétaire de cette parcelle et avoir régularisé sa situation auprès des autorités compétentes.</p>
-        <p><strong>N.B. :</strong> L'inexactitude des renseignements ci-dessus entraînerait l'invalidation de ce document.</p>
-    </div>
-
-    <!-- Signature Area -->
-    <div class="signature-area">
-        <div class="signature-line">
-            Fait à <strong>{{ parcel.location|default:"[Lieu]" }}</strong>, le <strong>{{ generated_date|date:"d/m/Y" }}</strong>
-        </div>
-        <div>(Signature)</div>
-    </div>
-
-    <!-- Footer -->
-    <div class="footer">
-        <p>Document généré par le Système BlockLand - {{ site_url }}</p>
-        <p>ID du document: {{ parcel.land_id }}-{{ generated_date|date:"YmdHis" }}</p>
-    </div>
-
-    <!-- Print Script -->
-    <script>
-        window.onload = function() {
-            window.print();
-            
-            // Optional: Add a button to go back
-            var backButton = document.createElement('button');
-            backButton.textContent = 'Retour';
-            backButton.className = 'no-print';
-            backButton.style.position = 'fixed';
-            backButton.style.top = '10px';
-            backButton.style.right = '10px';
-            backButton.style.padding = '10px 15px';
-            backButton.style.backgroundColor = '#007bff';
-            backButton.style.color = 'white';
-            backButton.style.border = 'none';
-            backButton.style.borderRadius = '5px';
-            backButton.style.cursor = 'pointer';
-            backButton.onclick = function() {
-                window.history.back();
-            };
-            
-            document.body.appendChild(backButton);
-        }
-    </script>
+    </main>
 </body>
 </html>

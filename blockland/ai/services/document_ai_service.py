@@ -57,7 +57,11 @@ class DocumentAIService:
             except ImportError:
                 logger.warning("Pytesseract not installed. OCR disabled.")
                 return ""
-            
+
+            tesseract_cmd = getattr(settings, 'TESSERACT_CMD', None)
+            if tesseract_cmd and os.path.exists(tesseract_cmd):
+                pytesseract.pytesseract.tesseract_cmd = tesseract_cmd
+
             text = pytesseract.image_to_string(Image.open(image_path))
             return text.strip()
         except Exception as e:

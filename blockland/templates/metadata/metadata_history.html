@@ -3,7 +3,7 @@
 {% block content %}
 <div class="container mt-4">
     <h2>Metadata History for {{ parcel.land_id }}</h2>
-    <a href="{% url 'parcel_detail' pk=parcel.pk %}" class="btn btn-secondary mb-3">
+    <a href="{% url 'parcel:parcel_detail' pk=parcel.pk %}" class="btn btn-secondary mb-3">
         Back to Parcel
     </a>
     

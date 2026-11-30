@@ -30,8 +30,8 @@
                     <tbody>
                         {% for transaction in transactions %}
                         <tr>
-                            <td><a href="{% url 'transaction_detail' tx_hash=transaction.tx_hash %}" class="hash hash-short">{{ transaction.tx_hash|slice:":16" }}...</a></td>
-                            <td><a href="{% url 'block_detail' height=transaction.block.height %}">#{{ transaction.block.height }}</a></td>
+                            <td><a href="{% url 'blockchain:transaction_detail' tx_hash=transaction.tx_hash %}" class="hash hash-short">{{ transaction.tx_hash|slice:":16" }}...</a></td>
+                            <td><a href="{% url 'blockchain:block_detail' height=transaction.block.height %}">#{{ transaction.block.height }}</a></td>
                             <td class="hash hash-short">{{ transaction.sender|slice:":12" }}...</td>
                             <td class="hash hash-short">{{ transaction.recipient|slice:":12" }}...</td>
                             <td>{{ transaction.value }} ETH</td>

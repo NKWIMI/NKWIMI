@@ -1,86 +1,87 @@
 {% extends 'base.html' %}
+{% load i18n %}
 
-{% block title %}Block Explorer{% endblock %}
+{% block title %}{% translate "Block Explorer" %}{% endblock %}
 
 {% block content %}
 <div class="card">
     <div class="card-header">
-        <h1 class="card-title">Block Explorer</h1>
+        <h1 class="card-title">{% translate "Block Explorer" %}</h1>
     </div>
     <div class="card-body">
         <form method="get" action="{% url 'blockchain-explorer' %}" class="search-box">
-            <input type="text" name="q" value="{{ search_query }}" class="search-input" placeholder="Search by block height, block hash, or transaction hash...">
-            <button type="submit" class="search-btn">Search</button>
+            <input type="text" name="q" value="{{ search_query }}" class="search-input" placeholder="{% translate "Search by block height, block hash, or transaction hash..." %}">
+            <button type="submit" class="search-btn">{% translate "Search" %}</button>
         </form>
 
         {% if current_block or current_transaction %}
             {% if current_block %}
                 <div class="card">
                     <div class="card-header">
-                        <h2 class="card-title">Block Details</h2>
+                        <h2 class="card-title">{% translate "Block Details" %}</h2>
                     </div>
                     <div class="card-body">
                         <div class="stats-grid">
                             <div class="stat-card">
                                 <div class="stat-value">{{ current_block.height }}</div>
-                                <div class="stat-label">Block Height</div>
+                                <div class="stat-label">{% translate "Block Height" %}</div>
                             </div>
                             <div class="stat-card">
                                 <div class="stat-value">{{ current_block.blockchain_transactions.count }}</div>
-                                <div class="stat-label">Transactions</div>
+                                <div class="stat-label">{% translate "Transactions" %}</div>
                             </div>
                             <div class="stat-card">
                                 <div class="stat-value">{{ current_block.timestamp|date:"M d, Y H:i:s" }}</div>
-                                <div class="stat-label">Timestamp</div>
+                                <div class="stat-label">{% translate "Timestamp" %}</div>
                             </div>
                         </div>
 
                         <div class="table-container">
                             <table>
                                 <tr>
-                                    <th>Hash</th>
+                                    <th>{% translate "Hash" %}</th>
                                     <td class="hash">{{ current_block.hash }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Parent Hash</th>
+                                    <th>{% translate "Parent Hash" %}</th>
                                     <td class="hash">{{ current_block.parent_hash }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Miner</th>
+                                    <th>{% translate "Miner" %}</th>
                                     <td class="hash">{{ current_block.miner }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Difficulty</th>
+                                    <th>{% translate "Difficulty" %}</th>
                                     <td>{{ current_block.difficulty }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Gas Used</th>
+                                    <th>{% translate "Gas Used" %}</th>
                                     <td>{{ current_block.gas_used }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Gas Limit</th>
+                                    <th>{% translate "Gas Limit" %}</th>
                                     <td>{{ current_block.gas_limit }}</td>
                                 </tr>
                             </table>
                         </div>
 
-                        <h3 style="margin: 1.5rem 0 1rem;">Transactions</h3>
+                        <h3 style="margin: 1.5rem 0 1rem;">{% translate "Transactions" %}</h3>
                         {% if current_block.blockchain_transactions.all %}
                             <div class="table-container">
                                 <table>
                                     <thead>
                                         <tr>
-                                            <th>Hash</th>
-                                            <th>From</th>
-                                            <th>To</th>
-                                            <th>Value</th>
-                                            <th>Timestamp</th>
+                                            <th>{% translate "Hash" %}</th>
+                                            <th>{% translate "From" %}</th>
+                                            <th>{% translate "To" %}</th>
+                                            <th>{% translate "Value" %}</th>
+                                            <th>{% translate "Timestamp" %}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         {% for tx in current_block.blockchain_transactions.all %}
                                         <tr>
-                                            <td><a href="{% url 'transaction_detail' tx_hash=tx.tx_hash %}" class="hash hash-short">{{ tx.tx_hash|slice:":16" }}...</a></td>
+                                            <td><a href="{% url 'blockchain:transaction_detail' tx_hash=tx.tx_hash %}" class="hash hash-short">{{ tx.tx_hash|slice:":16" }}...</a></td>
                                             <td class="hash hash-short">{{ tx.sender|slice:":12" }}...</td>
                                             <td class="hash hash-short">{{ tx.recipient|slice:":12" }}...</td>
                                             <td>{{ tx.value }} ETH</td>
@@ -91,7 +92,7 @@
                                 </table>
                             </div>
                         {% else %}
-                            <p>No transactions in this block.</p>
+                            <p>{% translate "No transactions in this block." %}</p>
                         {% endif %}
                     </div>
                 </div>
@@ -100,50 +101,50 @@
             {% if current_transaction %}
                 <div class="card">
                     <div class="card-header">
-                        <h2 class="card-title">Transaction Details</h2>
+                        <h2 class="card-title">{% translate "Transaction Details" %}</h2>
                     </div>
                     <div class="card-body">
                         <div class="table-container">
                             <table>
                                 <tr>
-                                    <th>Hash</th>
+                                    <th>{% translate "Hash" %}</th>
                                     <td class="hash">{{ current_transaction.tx_hash }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Block</th>
-                                    <td><a href="{% url 'block_detail' height=current_transaction.block.height %}" class="hash hash-short">#{{ current_transaction.block.height }}</a></td>
+                                    <th>{% translate "Block" %}</th>
+                                    <td><a href="{% url 'blockchain:block_detail' height=current_transaction.block.height %}" class="hash hash-short">#{{ current_transaction.block.height }}</a></td>
                                 </tr>
                                 <tr>
-                                    <th>From</th>
+                                    <th>{% translate "From" %}</th>
                                     <td class="hash">{{ current_transaction.sender }}</td>
                                 </tr>
                                 <tr>
-                                    <th>To</th>
+                                    <th>{% translate "To" %}</th>
                                     <td class="hash">{{ current_transaction.recipient }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Value</th>
+                                    <th>{% translate "Value" %}</th>
                                     <td>{{ current_transaction.value }} ETH</td>
                                 </tr>
                                 <tr>
-                                    <th>Gas Used</th>
+                                    <th>{% translate "Gas Used" %}</th>
                                     <td>{{ current_transaction.gas_used }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Gas Price</th>
-                                    <td>{{ current_transaction.gas_price }} Gwei</td>
+                                    <th>{% translate "Gas Price" %}</th>
+                                    <td>{{ current_transaction.gas_price }} {% translate "Gwei" %}</td>
                                 </tr>
                                 <tr>
-                                    <th>Timestamp</th>
+                                    <th>{% translate "Timestamp" %}</th>
                                     <td>{{ current_transaction.timestamp|date:"M d, Y H:i:s" }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Status</th>
+                                    <th>{% translate "Status" %}</th>
                                     <td>
                                         {% if current_transaction.status %}
-                                            <span class="badge badge-success">Success</span>
+                                            <span class="badge badge-success">{% translate "Success" %}</span>
                                         {% else %}
-                                            <span class="badge badge-error">Failed</span>
+                                            <span class="badge badge-error">{% translate "Failed" %}</span>
                                         {% endif %}
                                     </td>
                                 </tr>
@@ -151,19 +152,19 @@
                         </div>
 
                         {% if related_transfer %}
-                        <h3 style="margin: 1.5rem 0 1rem;">Related Transfer</h3>
+                        <h3 style="margin: 1.5rem 0 1rem;">{% translate "Related Transfer" %}</h3>
                         <div class="table-container">
                             <table>
                                 <tr>
-                                    <th>Token ID</th>
+                                    <th>{% translate "Token ID" %}</th>
                                     <td>{{ related_transfer.token_id }}</td>
                                 </tr>
                                 <tr>
-                                    <th>From</th>
+                                    <th>{% translate "From" %}</th>
                                     <td class="hash">{{ related_transfer.from_address }}</td>
                                 </tr>
                                 <tr>
-                                    <th>To</th>
+                                    <th>{% translate "To" %}</th>
                                     <td class="hash">{{ related_transfer.to_address }}</td>
                                 </tr>
                             </table>
@@ -174,49 +175,49 @@
             {% endif %}
         {% else %}
             <!-- Latest Blocks Section -->
-            <h2>Latest Blocks</h2>
+            <h2>{% translate "Latest Blocks" %}</h2>
             {% for block in latest_blocks %}
                 <div class="block-item">
-                    <strong>Height:</strong> {{ block.height }}<br>
-                    <strong>Hash:</strong> {{ block.short_hash }}<br>
-                    <strong>Timestamp:</strong> {{ block.timestamp }}<br>
-                    <strong>Transactions:</strong> {{ block.blockchain_transactions.count }}<br>
+                    <strong>{% translate "Height:" %}</strong> {{ block.height }}<br>
+                    <strong>{% translate "Hash:" %}</strong> {{ block.short_hash }}<br>
+                    <strong>{% translate "Timestamp:" %}</strong> {{ block.timestamp }}<br>
+                    <strong>{% translate "Transactions:" %}</strong> {{ block.blockchain_transactions.count }}<br>
                 </div>
             {% endfor %}
 
             <!-- Latest Transactions Section -->
-            <h2>Latest Transactions</h2>
+            <h2>{% translate "Latest Transactions" %}</h2>
             {% if latest_transactions %}
                 {% for transaction in latest_transactions %}
                     <div class="transaction-item">
-                        <strong>Hash:</strong> {{ transaction.short_tx_hash }}<br>
-                        <strong>From:</strong> {{ transaction.short_sender }}<br>
-                        <strong>To:</strong> {{ transaction.short_recipient }}<br>
-                        <strong>Amount:</strong> {{ transaction.amount }}<br>
-                        <strong>Block:</strong> {{ transaction.block.height }}<br>
+                        <strong>{% translate "Hash:" %}</strong> {{ transaction.short_tx_hash }}<br>
+                        <strong>{% translate "From:" %}</strong> {{ transaction.short_sender }}<br>
+                        <strong>{% translate "To:" %}</strong> {{ transaction.short_recipient }}<br>
+                        <strong>{% translate "Amount:" %}</strong> {{ transaction.amount }}<br>
+                        <strong>{% translate "Block:" %}</strong> {{ transaction.block.height }}<br>
                     </div>
                 {% endfor %}
             {% else %}
-                <p>No transactions found.</p>
+                <p>{% translate "No transactions found." %}</p>
             {% endif %}
             
             <div class="tabs">
-                <div class="tab active" data-tab="blocks">All Blocks</div>
-                <div class="tab" data-tab="transactions">All Transactions</div>
+                <div class="tab active" data-tab="blocks">{% translate "All Blocks" %}</div>
+                <div class="tab" data-tab="transactions">{% translate "All Transactions" %}</div>
             </div>
 
             <div class="tab-content active" id="blocks-tab">
-                <h2 style="margin-bottom: 1rem;">All Blocks</h2>
+                <h2 style="margin-bottom: 1rem;">{% translate "All Blocks" %}</h2>
                 {% if blocks %}
                     <div class="table-container">
                         <table>
                             <thead>
                                 <tr>
-                                    <th>Height</th>
-                                    <th>Hash</th>
-                                    <th>Transactions</th>
-                                    <th>Miner</th>
-                                    <th>Timestamp</th>
+                                    <th>{% translate "Height" %}</th>
+                                    <th>{% translate "Hash" %}</th>
+                                    <th>{% translate "Transactions" %}</th>
+                                    <th>{% translate "Miner" %}</th>
+                                    <th>{% translate "Timestamp" %}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -251,30 +252,30 @@
                         {% endif %}
                     </div>
                 {% else %}
-                    <p>No blocks found.</p>
+                    <p>{% translate "No blocks found." %}</p>
                 {% endif %}
             </div>
 
             <div class="tab-content" id="transactions-tab">
-                <h2 style="margin-bottom: 1rem;">All Transactions</h2>
+                <h2 style="margin-bottom: 1rem;">{% translate "All Transactions" %}</h2>
                 {% if transactions %}
                     <div class="table-container">
                         <table>
                             <thead>
                                 <tr>
-                                    <th>Hash</th>
-                                    <th>Block</th>
-                                    <th>From</th>
-                                    <th>To</th>
-                                    <th>Value</th>
-                                    <th>Timestamp</th>
+                                    <th>{% translate "Hash" %}</th>
+                                    <th>{% translate "Block" %}</th>
+                                    <th>{% translate "From" %}</th>
+                                    <th>{% translate "To" %}</th>
+                                    <th>{% translate "Value" %}</th>
+                                    <th>{% translate "Timestamp" %}</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {% for tx in transactions %}
                                 <tr>
-                                    <td><a href="{% url 'transaction_detail' tx_hash=tx.tx_hash %}" class="hash hash-short">{{ tx.tx_hash|slice:":16" }}...</a></td>
-                                    <td><a href="{% url 'block_detail' height=tx.block.height %}">#{{ tx.block.height }}</a></td>
+                                    <td><a href="{% url 'blockchain:transaction_detail' tx_hash=tx.tx_hash %}" class="hash hash-short">{{ tx.tx_hash|slice:":16" }}...</a></td>
+                                    <td><a href="{% url 'blockchain:block_detail' height=tx.block.height %}">#{{ tx.block.height }}</a></td>
                                     <td class="hash hash-short">{{ tx.sender|slice:":12" }}...</td>
                                     <td class="hash hash-short">{{ tx.recipient|slice:":12" }}...</td>
                                     <td>{{ tx.value }} ETH</td>
@@ -303,7 +304,7 @@
                         {% endif %}
                     </div>
                 {% else %}
-                    <p>No transactions found.</p>
+                    <p>{% translate "No transactions found." %}</p>
                 {% endif %}
             </div>
         {% endif %}

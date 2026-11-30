@@ -164,7 +164,7 @@ class VerifyEmailView(LoginRequiredMixin, FormView):
         token = default_token_generator.make_token(user)
         uid = urlsafe_base64_encode(force_bytes(user.pk))
         verification_url = self.request.build_absolute_uri(
-            reverse("verify_email_confirm", kwargs={"uidb64": uid, "token": token})
+            reverse("auth:verify_email_confirm", kwargs={"uidb64": uid, "token": token})
         )
         subject = "Verify your email address"
         message = render_to_string(
@@ -197,9 +197,9 @@ class VerifyEmailConfirmView(View):
             user.save()
 
             messages.success(request, "✅ Your email has been verified!")
-            return redirect("profile")
+            return redirect("profile:profile_detail")
         else:
             messages.error(
                 request, "⚠️ The verification link was invalid or has expired."
             )
-            return redirect("verify_email")
+            return redirect("auth:verify_email")

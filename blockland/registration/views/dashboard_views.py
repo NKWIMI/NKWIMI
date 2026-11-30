@@ -25,12 +25,9 @@ class UserDashboardView(LoginRequiredMixin, TemplateView):
         # Fetch user profile data
         custom_data = user
         
-        # Check if user has a profile with blockchain address
-        has_blockchain_profile = (
-            hasattr(user, 'profile') and 
-            hasattr(user.profile, 'blockchain_address') and 
-            user.profile.blockchain_address
-        )
+        # The wallet address lives on the User model itself (there is no profile model).
+        user_address = getattr(user, 'blockchain_address', None)
+        has_blockchain_profile = bool(user_address)
 
         # Blockchain data
         blockchain_connected = w3.is_connected()
@@ -44,7 +41,6 @@ class UserDashboardView(LoginRequiredMixin, TemplateView):
                 
                 # Get user's ETH balance if they have a blockchain address
                 if has_blockchain_profile:
-                    user_address = user.profile.blockchain_address
                     if w3.is_address(user_address):
                         balance_wei = w3.eth.get_balance(user_address)
                         balance_eth = w3.from_wei(balance_wei, 'ether')

@@ -60,10 +60,10 @@
             <h2>Transactions</h2>
             <div>
                 {% if previous_block %}
-                    <a href="{% url 'block_detail' height=previous_block.height %}" class="btn btn-secondary btn-sm">Previous Block</a>
+                    <a href="{% url 'blockchain:block_detail' height=previous_block.height %}" class="btn btn-secondary btn-sm">Previous Block</a>
                 {% endif %}
                 {% if next_block %}
-                    <a href="{% url 'block_detail' height=next_block.height %}" class="btn btn-secondary btn-sm">Next Block</a>
+                    <a href="{% url 'blockchain:block_detail' height=next_block.height %}" class="btn btn-secondary btn-sm">Next Block</a>
                 {% endif %}
             </div>
         </div>
@@ -83,7 +83,7 @@
                     <tbody>
                         {% for tx in transactions %}
                         <tr>
-                            <td><a href="{% url 'transaction_detail' tx_hash=tx.tx_hash %}" class="hash hash-short">{{ tx.tx_hash|slice:":16" }}...</a></td>
+                            <td><a href="{% url 'blockchain:transaction_detail' tx_hash=tx.tx_hash %}" class="hash hash-short">{{ tx.tx_hash|slice:":16" }}...</a></td>
                             <td class="hash hash-short">{{ tx.sender|slice:":12" }}...</td>
                             <td class="hash hash-short">{{ tx.recipient|slice:":12" }}...</td>
                             <td>{{ tx.value }} ETH</td>

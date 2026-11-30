@@ -8,8 +8,12 @@ from django.http import JsonResponse
 from django.core.exceptions import ObjectDoesNotExist
 from django.apps import apps
 
+import logging
+
 from registration.models import Block, BlockchainTransaction
 from registration.services.blockchain_service import BlockchainService
+
+logger = logging.getLogger(__name__)
 
 class BlockExplorerView(TemplateView):  # Removed LoginRequiredMixin
     template_name = 'registration/blockchain_templates/block_explorer.html'
@@ -17,7 +21,15 @@ class BlockExplorerView(TemplateView):  # Removed LoginRequiredMixin
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        
+
+        # Bring the explorer tables up to date with the node before showing them.
+        try:
+            from registration.services.explorer_sync import sync_explorer
+            sync_explorer()
+        except Exception as e:
+            logger.warning("Explorer sync failed: %s", e)
+            context['sync_error'] = str(e)
+
         search_query = self.request.GET.get('q', '').strip()
         block_hash = self.request.GET.get('block')
         tx_hash = self.request.GET.get('tx')
@@ -115,14 +127,20 @@ class TransactionDetailView(LoginRequiredMixin, DetailView):
     context_object_name = 'transaction'
     slug_field = 'tx_hash'
     slug_url_kwarg = 'tx_hash'
-    
+
+    def get_object(self, queryset=None):
+        # Stored without "0x" (64 chars); links elsewhere use the 0x form.
+        tx_hash = self.kwargs['tx_hash'].lower().removeprefix('0x')
+        return get_object_or_404(BlockchainTransaction.objects.select_related('block'), tx_hash=tx_hash)
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         # Add related transfer information if available
         try:
             TransferModel = apps.get_model('registration', 'Transfer')
+            tx = self.object.tx_hash
             context['related_transfer'] = TransferModel.objects.filter(
-                transaction_hash=self.object.tx_hash
+                Q(transaction_hash__iexact=tx) | Q(transaction_hash__iexact='0x' + tx)
             ).first()
         except Exception:
             context['related_transfer'] = None
@@ -136,9 +154,10 @@ class BlockDetailView(LoginRequiredMixin, DetailView):
     def get_object(self, queryset=None):
         # Try to get by height first, then by hash
         height = self.kwargs.get('height')
-        if height:
+        if height is not None:
             return get_object_or_404(Block, height=height)
-        return super().get_object(queryset)
+        block_hash = self.kwargs.get('hash', '').lower().removeprefix('0x')
+        return get_object_or_404(Block, hash=block_hash)
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -186,34 +205,39 @@ class AddressDetailView(LoginRequiredMixin, TemplateView):
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        address = self.kwargs.get('address', '').lower()
+        from registration.models import Parcel
+        from web3 import Web3
+
+        address = self.kwargs.get('address', '').strip()
         context['address'] = address
-        
-        if address:
-            try:
-                # Initialize blockchain service
-                blockchain_service = BlockchainService()
-                
-                # Get parcels owned by this address
-                parcels = blockchain_service.get_parcels_by_owner(address)
-                context['parcels'] = parcels
-                
-                # Get transactions involving this address
-                transactions = BlockchainTransaction.objects.filter(
-                    Q(sender__iexact=address) | Q(recipient__iexact=address)
-                ).select_related('block').order_by('-timestamp')[:50]
-                
-                context['transactions'] = transactions
-                context['transaction_count'] = transactions.count()
-                
-                # Calculate balance (sent vs received)
-                sent_amount = sum(tx.value for tx in transactions.filter(sender__iexact=address))
-                received_amount = sum(tx.value for tx in transactions.filter(recipient__iexact=address))
-                context['balance'] = received_amount - sent_amount
-                
-            except Exception as e:
-                context['error'] = str(e)
-        
+        context['address_lower'] = address.lower()
+
+        if not Web3.is_address(address):
+            context['error'] = "This is not a valid wallet address."
+            return context
+
+        # Parcels whose registered owner is this wallet
+        context['parcels'] = Parcel.objects.filter(owner_address__iexact=address).order_by('land_id')
+
+        # Transactions involving this address (from the explorer tables)
+        tx_qs = BlockchainTransaction.objects.filter(
+            Q(sender__iexact=address) | Q(recipient__iexact=address)
+        ).select_related('block').order_by('-timestamp')
+        context['transaction_count'] = tx_qs.count()
+        context['transactions'] = tx_qs[:50]
+
+        # Live balance from the node
+        try:
+            service = BlockchainService()
+            wei = service.w3.eth.get_balance(Web3.to_checksum_address(address))
+            context['balance'] = service.w3.from_wei(wei, 'ether')
+            context['is_contract'] = (
+                service.contract is not None
+                and service.contract.address.lower() == address.lower()
+            )
+        except Exception as e:
+            context['error'] = f"Could not read the balance from the blockchain: {e}"
+
         return context
 
 class BlockchainSyncView(LoginRequiredMixin, TemplateView):

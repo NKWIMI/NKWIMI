@@ -1,0 +1,276 @@
+{% extends "core/docs/_shell.html" %}
+{% block docs_title %}Documentation - Blockland{% endblock %}
+
+{% block docs %}
+<div class="row g-4 py-3">
+    <!-- Sidebar (desktop) -->
+    <aside class="col-lg-3 d-none d-lg-block">
+        <nav class="docs-nav card shadow-sm" id="docs-nav" aria-label="Documentation sections">
+            <div class="card-header fw-semibold">On this page</div>
+            <div class="list-group list-group-flush py-2">
+                <a class="list-group-item list-group-item-action" href="#overview">Overview</a>
+                <a class="list-group-item list-group-item-action" href="#accounts">Your account</a>
+                <a class="list-group-item list-group-item-action sub" href="#wallet">Your wallet</a>
+                <a class="list-group-item list-group-item-action sub" href="#verification">Identity verification</a>
+                <a class="list-group-item list-group-item-action" href="#parcels">Parcels</a>
+                <a class="list-group-item list-group-item-action" href="#transfers">Transferring a parcel</a>
+                <a class="list-group-item list-group-item-action sub" href="#transfer-steps">Step by step</a>
+                <a class="list-group-item list-group-item-action sub" href="#transfer-statuses">Statuses</a>
+                <a class="list-group-item list-group-item-action sub" href="#transfer-stop">Cancelling or rejecting</a>
+                <a class="list-group-item list-group-item-action" href="#verify">Checking a record</a>
+                <a class="list-group-item list-group-item-action" href="#staff">For registry staff</a>
+                <a class="list-group-item list-group-item-action" href="#developers">For developers</a>
+                <a class="list-group-item list-group-item-action" href="#troubleshooting">Troubleshooting</a>
+            </div>
+        </nav>
+    </aside>
+
+    <div class="col-lg-9">
+        <header class="mb-4">
+            <h1 class="mb-2">Blockland documentation</h1>
+            <p class="lead text-body-secondary mb-0">How land records, ownership and transfers work in Blockland, for owners, registry staff and developers.</p>
+        </header>
+
+        <!-- Mobile table of contents -->
+        <details class="card shadow-sm mb-4 d-lg-none">
+            <summary class="card-header fw-semibold">On this page</summary>
+            <div class="list-group list-group-flush">
+                <a class="list-group-item list-group-item-action" href="#overview">Overview</a>
+                <a class="list-group-item list-group-item-action" href="#accounts">Your account</a>
+                <a class="list-group-item list-group-item-action" href="#parcels">Parcels</a>
+                <a class="list-group-item list-group-item-action" href="#transfers">Transferring a parcel</a>
+                <a class="list-group-item list-group-item-action" href="#verify">Checking a record</a>
+                <a class="list-group-item list-group-item-action" href="#staff">For registry staff</a>
+                <a class="list-group-item list-group-item-action" href="#developers">For developers</a>
+                <a class="list-group-item list-group-item-action" href="#troubleshooting">Troubleshooting</a>
+            </div>
+        </details>
+
+        <!-- Overview -->
+        <section id="overview" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-map-marked-alt me-2 text-primary"></i>Overview</h2>
+                <p>Blockland is a land registry. Every parcel of land has an ID (for example <code>LOT05</code>) and an owner. Ownership is recorded in two places:</p>
+                <ul>
+                    <li><strong>The Blockland website</strong> stores the parcel details: size, location, documents and history.</li>
+                    <li><strong>A blockchain smart contract</strong> stores who owns each parcel. Records on the blockchain cannot be edited or deleted afterwards, so anyone can check that ownership was not changed behind the registry's back.</li>
+                </ul>
+                <p>Supporting documents, such as contracts, can be stored on IPFS. The blockchain keeps a fingerprint (hash) of each document version, so any later change to a document can be detected.</p>
+                <div class="alert alert-info mb-0">
+                    <i class="fas fa-info-circle me-1"></i>
+                    <strong>The rule that matters most:</strong> only a parcel's current owner can start a transfer, and the new owner must accept it themselves. The blockchain enforces this, not just the website.
+                    New to blockchains? See <a href="{% url 'info:how_it_works' %}">How it works</a>.
+                </div>
+            </div>
+        </section>
+
+        <!-- Accounts -->
+        <section id="accounts" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-user-circle me-2 text-primary"></i>Your account</h2>
+                <p>Accounts are created by registry staff; there is no public sign-up. When your account is ready you receive a username, and you can then:</p>
+                <ul>
+                    <li><a href="{% url 'auth:login' %}">Log in</a> with your username and password.</li>
+                    <li>Reset a forgotten password from the <a href="{% url 'auth:password_reset' %}">password reset</a> page.</li>
+                    {% if user.is_authenticated %}
+                    <li>Review your details on your <a href="{% url 'profile:profile_detail' %}">profile</a> and see your parcels and transfers on your <a href="{% url 'profile:user_dashboard' %}">dashboard</a>.</li>
+                    {% else %}
+                    <li>Review your details on your profile, and see your parcels and transfers on your dashboard, once logged in.</li>
+                    {% endif %}
+                </ul>
+
+                <h3 id="wallet" class="docs-section">Your wallet</h3>
+                <p>Every account gets a <strong>blockchain wallet</strong> automatically. Its address (it starts with <code>0x</code>) is shown on your profile, and it is the identity the blockchain knows you by. Parcels on the blockchain belong to wallet addresses, not to usernames.</p>
+                <p>Blockland signs blockchain transactions for you when you approve or accept a transfer, so you never need to handle the wallet directly.</p>
+
+                <h3 id="verification" class="docs-section">Identity verification</h3>
+                <p>Staff create your account with a copy of an identity document. A staff member reviews it and marks your account as <strong>verified</strong>. Verification is shown on your profile and in the registry records.</p>
+            </div>
+        </section>
+
+        <!-- Parcels -->
+        <section id="parcels" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-layer-group me-2 text-primary"></i>Parcels</h2>
+                <p>
+                    {% if user.is_authenticated %}<a href="{% url 'parcel:parcel_list' %}">My parcels</a>{% else %}<strong>My parcels</strong>{% endif %}
+                    lists the parcels you own. Open a parcel to see:
+                </p>
+                <ul>
+                    <li><strong>Land ID, size and location</strong> of the parcel.</li>
+                    <li><strong>Owner address</strong>: the wallet that owns it on the blockchain.</li>
+                    <li><strong>Metadata history</strong>: every version of the parcel's documents, newest first, each with its IPFS hash and date.</li>
+                    <li><strong>Transaction hash</strong>: the blockchain transaction that registered the parcel. You can look it up in the <a href="{% url 'blockchain-explorer' %}">block explorer</a>.</li>
+                </ul>
+                <p>From a parcel's page you can also <strong>print</strong> a certificate with a QR code that links back to the online record.</p>
+
+                <h3>Registering a new parcel</h3>
+                <p>New parcels are registered by registry staff. Staff enter the land ID, size and owner, attach the supporting documents, and the parcel is written to the blockchain under the owner's wallet. Each land ID can only be registered once.</p>
+
+                <h3>Frozen parcels</h3>
+                <p>The registry can <strong>freeze</strong> a parcel, for example during a dispute or a court order. A frozen parcel cannot be transferred, and the freeze is enforced by the blockchain. Only registry staff can freeze or unfreeze a parcel.</p>
+            </div>
+        </section>
+
+        <!-- Transfers -->
+        <section id="transfers" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-exchange-alt me-2 text-primary"></i>Transferring a parcel</h2>
+                <p>A transfer moves a parcel from its current owner (the <strong>sender</strong>) to someone else (the <strong>recipient</strong>). The recipient needs a Blockland account. A transfer always takes three steps, in this order:</p>
+
+                <div class="docs-flow my-3" role="img" aria-label="Sender starts the transfer, then sender approves, then recipient accepts, then the transfer is completed">
+                    <div class="stage"><strong>1. Start</strong><small>Sender</small></div>
+                    <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+                    <div class="stage"><strong>2. Approve</strong><small>Sender</small></div>
+                    <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+                    <div class="stage"><strong>3. Accept</strong><small>Recipient</small></div>
+                    <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+                    <div class="stage border-success"><strong class="text-success">Completed</strong><small>New owner recorded</small></div>
+                </div>
+
+                <h3 id="transfer-steps" class="docs-section">Step by step</h3>
+                <ol class="docs-steps">
+                    <li>
+                        <strong>The sender starts the transfer.</strong>
+                        Go to {% if user.is_authenticated %}<a href="{% url 'transfer:transfer_create' %}">New transfer</a>{% else %}<strong>Transfers → New transfer</strong>{% endif %}, choose one of your parcels and the recipient, add any terms, and attach the contract if you have one.
+                        Blockland checks on the blockchain that you really own the parcel and records the pending transfer there.
+                    </li>
+                    <li>
+                        <strong>The sender approves.</strong>
+                        Open the transfer and confirm your approval. This is your last chance to change your mind; after approving, the transfer waits for the recipient.
+                    </li>
+                    <li>
+                        <strong>The recipient accepts.</strong>
+                        The recipient opens the transfer from their
+                        {% if user.is_authenticated %}<a href="{% url 'transfer:transfer_list' %}">transfers</a>{% else %}transfers{% endif %}
+                        list and accepts it. Their acceptance is sent to the blockchain, which moves the parcel to their wallet.
+                    </li>
+                </ol>
+                <p>The transfer is marked <strong>Completed</strong>, and the parcel shows its new owner, only once the blockchain has confirmed the change. If the blockchain step fails, nothing changes, and the recipient can simply try to accept again.</p>
+
+                <h3 id="transfer-statuses" class="docs-section">Statuses</h3>
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle">
+                        <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th><th scope="col">Who acts next</th></tr></thead>
+                        <tbody>
+                            <tr><td><span class="badge bg-warning text-dark">Pending</span></td><td>Transfer started and recorded on the blockchain.</td><td>Sender approves (or cancels)</td></tr>
+                            <tr><td><span class="badge bg-info text-dark">Sender approved</span></td><td>The sender has confirmed the transfer.</td><td>Recipient accepts (or rejects)</td></tr>
+                            <tr><td><span class="badge bg-success">Completed</span></td><td>The blockchain has moved the parcel to the recipient.</td><td>No one; the transfer is final</td></tr>
+                            <tr><td><span class="badge bg-secondary">Canceled</span></td><td>The sender withdrew the transfer.</td><td>No one</td></tr>
+                            <tr><td><span class="badge bg-danger">Rejected</span></td><td>The recipient declined the transfer.</td><td>No one</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="mb-0">A parcel can only have one open transfer at a time. Once a transfer is completed, the new owner can transfer the parcel again.</p>
+
+                <h3 id="transfer-stop" class="docs-section">Cancelling or rejecting</h3>
+                <ul class="mb-0">
+                    <li><strong>Cancel</strong>: the sender can cancel while the transfer is still <em>Pending</em>, before approving it.</li>
+                    <li><strong>Reject</strong>: the recipient can reject while the transfer is <em>Pending</em> or <em>Sender approved</em>.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Verify -->
+        <section id="verify" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-search me-2 text-primary"></i>Checking a record</h2>
+                <p>Anyone can check registry activity in the <a href="{% url 'blockchain-explorer' %}">block explorer</a>, without logging in. Logged-in users can also search for a block, transaction or wallet address.</p>
+                <ul class="mb-0">
+                    <li>A <strong>transaction hash</strong> (shown on parcels and completed transfers) proves when an action happened and who signed it.</li>
+                    <li>A <strong>wallet address</strong> page shows the activity of that wallet.</li>
+                    <li>The QR code on a printed certificate leads back to the live record, so a paper copy can be checked against the registry.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Staff -->
+        <section id="staff" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-user-shield me-2 text-primary"></i>For registry staff</h2>
+                <p>Staff accounts see an <strong>Admin</strong> menu{% if user.is_staff %} (<a href="{% url 'admin_panel:admin_dashboard' %}">open the admin dashboard</a>){% endif %}. From there you can:</p>
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead><tr><th scope="col">Task</th><th scope="col">Where</th></tr></thead>
+                        <tbody>
+                            <tr><td>Create accounts and attach identity documents</td><td>Admin → Manage users → Create</td></tr>
+                            <tr><td>Verify a user's identity</td><td>Admin → Manage users → user → Verify</td></tr>
+                            <tr><td>Register a new parcel on the blockchain</td><td>Admin → Manage parcels → Create</td></tr>
+                            <tr><td>Freeze or unfreeze a parcel</td><td>Parcel page → Freeze</td></tr>
+                            <tr><td>Follow transfers and re-sync one with the blockchain</td><td>Admin → Transfer history</td></tr>
+                            <tr><td>Review blockchain transactions and system logs</td><td>Admin → Transactions / Logs</td></tr>
+                            <tr><td>Download user, parcel, transfer and system reports</td><td>Admin → Reports</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="mb-0">Registering and freezing parcels are recorded on the blockchain under the registry's own wallet, so they cannot be edited or erased later. Check the land ID carefully before you confirm.</p>
+            </div>
+        </section>
+
+        <!-- Developers -->
+        <section id="developers" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-code me-2 text-primary"></i>For developers</h2>
+
+                <h3 class="mt-0">HTTP API</h3>
+                <p>Blockland has one JSON endpoint: it lists a user's parcels.</p>
+<pre><code>GET /api/parcels/by-owner/&lt;owner_id&gt;/
+
+200 OK
+{
+  "success": true,
+  "parcels": [
+    { "id": 3, "land_id": "LOT05", "size_sqm": "250.00" }
+  ]
+}</code></pre>
+                <p><code>owner_id</code> is the user's numeric ID. Everything else in Blockland happens through the website.</p>
+
+                <h3>Smart contract</h3>
+                <p>The <code>LandRegistry</code> contract is the source of truth for ownership. Parcels are keyed by <code>keccak256(landId)</code>, so land IDs must be written exactly the same way every time.</p>
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead><tr><th scope="col">Function</th><th scope="col">Who can call it</th><th scope="col">What it does</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>registerParcel(landId, owner, ipfsHash)</code></td><td>Admin</td><td>Registers a new parcel</td></tr>
+                            <tr><td><code>initiateTransfer(landId, nominee, ipfsHash)</code></td><td>Current owner</td><td>Opens a pending transfer</td></tr>
+                            <tr><td><code>acceptTransfer(landId)</code></td><td>Nominated recipient</td><td>Moves ownership to the recipient</td></tr>
+                            <tr><td><code>cancelTransfer(landId)</code></td><td>Sender who started it</td><td>Closes a pending transfer</td></tr>
+                            <tr><td><code>adminTransfer(landId, newOwner, ipfsHash)</code></td><td>Admin</td><td>Registry transfer without acceptance</td></tr>
+                            <tr><td><code>freezeParcel(landId, frozen)</code></td><td>Admin</td><td>Blocks or unblocks transfers</td></tr>
+                            <tr><td><code>addMetadataVersion(landId, ipfsHash)</code></td><td>Admin</td><td>Adds a new document version</td></tr>
+                            <tr><td><code>getParcel</code>, <code>getPendingTransfer</code>, <code>getTransferHistory</code>, <code>getParcelsByOwner</code></td><td>Anyone</td><td>Read-only lookups</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Events: <code>ParcelRegistered</code>, <code>TransferInitiated</code>, <code>TransferAccepted</code>, <code>ParcelFrozen</code>, <code>MetadataVersioned</code>, <code>AdminTransferred</code>.</p>
+
+                <h3>Running Blockland locally</h3>
+                <p class="mb-0">Blockland is a Django app with a local Ethereum node, CouchDB and Tesseract OCR. The full setup is in <code>SETUP.md</code> in the project folder. To run the tests: <code>python manage.py test registration.tests</code>.</p>
+            </div>
+        </section>
+
+        <!-- Troubleshooting -->
+        <section id="troubleshooting" class="docs-section card shadow-sm mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-life-ring me-2 text-primary"></i>Troubleshooting</h2>
+                <dl class="mb-0">
+                    <dt>"You are not the owner of this parcel on the blockchain"</dt>
+                    <dd>The website and the blockchain disagree about who owns the parcel. Ask registry staff to re-sync it.</dd>
+
+                    <dt>"Your wallet could not be loaded"</dt>
+                    <dd>Blockland could not sign with your wallet, so nothing was sent. Contact registry staff.</dd>
+
+                    <dt>"Transfer was not completed on the blockchain"</dt>
+                    <dd>The acceptance did not go through and the transfer is unchanged. Try accepting again. If the message mentions <em>Parcel frozen</em>, the parcel is frozen and cannot be transferred until the registry unfreezes it.</dd>
+
+                    <dt>"The sender has to approve this transfer before you can accept it"</dt>
+                    <dd>Ask the sender to open the transfer and approve it first.</dd>
+
+                    <dt>"This parcel already has an active transfer"</dt>
+                    <dd class="mb-0">A parcel can only have one open transfer. Finish or cancel the existing one first.</dd>
+                </dl>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

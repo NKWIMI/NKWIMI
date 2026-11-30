@@ -44,7 +44,7 @@ class Parcel(models.Model):
         return f"Parcel {self.land_id}"
 
     def get_absolute_url(self):
-        return reverse('parcel_detail', kwargs={'pk': self.pk})
+        return reverse('parcel:parcel_detail', kwargs={'pk': self.pk})
 
     def clean(self):
         """Validate that owner_address matches owner's blockchain_address"""
@@ -138,7 +138,7 @@ class ParcelMetadata(models.Model):
         return f"Metadata v.{self.id} for {self.parcel.land_id}"
 
     def get_absolute_url(self):
-        return reverse('parcel_metadata', kwargs={'pk': self.parcel.pk})
+        return reverse('parcel:parcel_metadata', kwargs={'pk': self.parcel.pk})
 
     @property
     def short_hash(self):

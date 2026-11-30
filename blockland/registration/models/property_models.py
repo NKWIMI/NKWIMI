@@ -70,7 +70,7 @@ class Property(models.Model):
         """Sync property data to CouchDB"""
         from .utils import get_couchdb_connection
         db = get_couchdb_connection()
-        if db:
+        if db is not None:
             property_doc = {
                 'type': 'property',
                 'postgres_id': self.id,
@@ -111,7 +111,7 @@ class Property(models.Model):
         """Override delete to also remove from CouchDB"""
         from .utils import get_couchdb_connection
         db = get_couchdb_connection()
-        if db and self.couchdb_id:
+        if db is not None and self.couchdb_id:
             try:
                 doc = db[self.couchdb_id]
                 db.delete(doc)
@@ -242,7 +242,7 @@ class PropertyParcel(models.Model):
         """Sync parcel data to CouchDB"""
         from .utils import get_couchdb_connection
         db = get_couchdb_connection()
-        if db:
+        if db is not None:
             parcel_doc = {
                 'type': 'property_parcel',
                 'postgres_id': self.id,
@@ -287,7 +287,7 @@ class PropertyParcel(models.Model):
         """Override delete to also remove from CouchDB"""
         from .utils import get_couchdb_connection
         db = get_couchdb_connection()
-        if db and self.couchdb_id:
+        if db is not None and self.couchdb_id:
             try:
                 doc = db[self.couchdb_id]
                 db.delete(doc)
@@ -411,7 +411,7 @@ class PropertyParcelMetadata(models.Model):
         """Sync metadata to CouchDB"""
         from .utils import get_couchdb_connection
         db = get_couchdb_connection()
-        if db:
+        if db is not None:
             metadata_doc = {
                 'type': 'property_parcel_metadata',
                 'postgres_id': self.id,
@@ -450,7 +450,7 @@ class PropertyParcelMetadata(models.Model):
         """Override delete to also remove from CouchDB"""
         from .utils import get_couchdb_connection
         db = get_couchdb_connection()
-        if db and self.couchdb_id:
+        if db is not None and self.couchdb_id:
             try:
                 doc = db[self.couchdb_id]
                 db.delete(doc)

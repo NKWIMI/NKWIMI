@@ -1,39 +1,40 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block content %}
 <div class="container py-5">
-    <h1>Parcel Details: {{ parcel.land_id }}</h1>
+    <h1>{% translate "Parcel Details:" %} {{ parcel.land_id }}</h1>
 
     <div class="card mb-4">
         <div class="card-body">
-            <h5 class="card-title">Blockchain Owner Address: {{ parcel.owner_address }}</h5>
+            <h5 class="card-title">{% translate "Blockchain Owner Address:" %} {{ parcel.owner_address }}</h5>
             
             {% if parcel.owner %}
-                <p class="card-text"><strong>Registered Owner:</strong> {{ parcel.owner.username }}</p>
-                <p class="card-text"><strong>Email:</strong> {{ parcel.owner.email }}</p>
+                <p class="card-text"><strong>{% translate "Registered Owner:" %}</strong> {{ parcel.owner.username }}</p>
+                <p class="card-text"><strong>{% translate "Email:" %}</strong> {{ parcel.owner.email }}</p>
             {% else %}
-                <p class="card-text"><strong>Registered Owner:</strong> Not assigned</p>
+                <p class="card-text"><strong>{% translate "Registered Owner:" %}</strong> {% translate "Not assigned" %}</p>
             {% endif %}
             
-            <p class="card-text"><strong>Location:</strong> {{ parcel.coordinates|default:"Not specified" }}</p>
-            <p class="card-text"><strong>Size:</strong> {{ parcel.size_sqm|default:"0" }} sq.m</p>
-            <p class="card-text"><strong>Created:</strong> {{ parcel.created_at|date:"Y-m-d H:i" }}</p>
-            <p class="card-text"><strong>Last Updated:</strong> {{ parcel.updated_at|date:"Y-m-d H:i" }}</p>
+            <p class="card-text"><strong>{% translate "Location:" %}</strong> {{ parcel.coordinates|default:"Not specified" }}</p>
+            <p class="card-text"><strong>{% translate "Size:" %}</strong> {{ parcel.size_sqm|default:"0" }} {% translate "sq.m" %}</p>
+            <p class="card-text"><strong>{% translate "Created:" %}</strong> {{ parcel.created_at|date:"Y-m-d H:i" }}</p>
+            <p class="card-text"><strong>{% translate "Last Updated:" %}</strong> {{ parcel.updated_at|date:"Y-m-d H:i" }}</p>
             
-            <p class="card-text"><strong>Status:</strong> 
+            <p class="card-text"><strong>{% translate "Status:" %}</strong> 
                 <span class="badge bg-{% if parcel.is_frozen %}danger{% else %}success{% endif %}">
-                    {% if parcel.is_frozen %}Frozen{% else %}Active{% endif %}
+                    {% if parcel.is_frozen %}{% translate "Frozen" %}{% else %}{% translate "Active" %}{% endif %}
                 </span>
             </p>
             
             {% if parcel.transaction_hash %}
-                <p class="card-text"><strong>Blockchain TX:</strong> 
+                <p class="card-text"><strong>{% translate "Blockchain TX:" %}</strong> 
                     <code>{{ parcel.transaction_hash|truncatechars:20 }}</code>
                 </p>
             {% endif %}
             
             {% if parcel.latest_ipfs_hash %}
-                <p class="card-text"><strong>Latest IPFS Hash:</strong> 
+                <p class="card-text"><strong>{% translate "Latest IPFS Hash:" %}</strong> 
                     <code>{{ parcel.latest_ipfs_hash }}</code>
                 </p>
             {% endif %}
@@ -42,24 +43,24 @@
 
     {% if can_edit %}
         <div class="alert alert-info">
-            <i class="fas fa-edit"></i> You have permission to edit this parcel.
+            <i class="fas fa-edit"></i> {% translate "You have permission to edit this parcel." %}
             <a href="{% url 'parcel:parcel_update' parcel.pk %}" class="btn btn-sm btn-primary ms-2">
-                <i class="fas fa-edit"></i> Edit Parcel
+                <i class="fas fa-edit"></i> {% translate "Edit Parcel" %}
             </a>
         </div>
     {% endif %}
 
-    <h3>Metadata History</h3>
+    <h3>{% translate "Metadata History" %}</h3>
     {% if parcel.metadata_versions.all %}
         <div class="table-responsive">
             <table class="table table-striped">
                 <thead>
                     <tr>
-                        <th>Version</th>
-                        <th>IPFS Hash</th>
-                        <th>Uploaded By</th>
-                        <th>Date</th>
-                        <th>Notes</th>
+                        <th>{% translate "Version" %}</th>
+                        <th>{% translate "IPFS Hash" %}</th>
+                        <th>{% translate "Uploaded By" %}</th>
+                        <th>{% translate "Date" %}</th>
+                        <th>{% translate "Notes" %}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -76,21 +77,37 @@
             </table>
         </div>
     {% else %}
-        <p class="text-muted">No metadata history available.</p>
+        <p class="text-muted">{% translate "No metadata history available." %}</p>
     {% endif %}
     
     <div class="mt-4">
         <a href="{% url 'parcel:parcel_list' %}" class="btn btn-secondary">
-            <i class="fas fa-arrow-left"></i> Back to Parcel List
+            <i class="fas fa-arrow-left"></i> {% translate "Back to Parcel List" %}
         </a>
         <a href="{% url 'profile:user_dashboard' %}" class="btn btn-outline-secondary ms-2">
-            <i class="fas fa-home"></i> Back to Dashboard
+            <i class="fas fa-home"></i> {% translate "Back to Dashboard" %}
         </a>
         
         {% if can_edit %}
         <a href="{% url 'parcel:parcel_update' parcel.pk %}" class="btn btn-primary ms-2">
-            <i class="fas fa-edit"></i> Edit Parcel
+            <i class="fas fa-edit"></i> {% translate "Edit Parcel" %}
         </a>
+        {% endif %}
+
+        <a href="{% url 'parcel:parcel_print' parcel.pk %}" class="btn btn-outline-primary ms-2">
+            <i class="fas fa-print"></i> {% translate "Print Certificate" %}
+        </a>
+
+        {% if user.is_staff or user.is_superuser %}
+        <form method="post" action="{% url 'parcel:parcel_freeze' parcel.pk %}" class="d-inline ms-2"
+              onsubmit="return confirm('{% if parcel.is_frozen %}Unfreeze{% else %}Freeze{% endif %} parcel {{ parcel.land_id|escapejs }}? This is recorded on the blockchain.');">
+            {% csrf_token %}
+            {% if parcel.is_frozen %}
+            <button type="submit" class="btn btn-outline-success"><i class="fas fa-unlock"></i> {% translate "Unfreeze Parcel" %}</button>
+            {% else %}
+            <button type="submit" class="btn btn-outline-danger"><i class="fas fa-lock"></i> {% translate "Freeze Parcel" %}</button>
+            {% endif %}
+        </form>
         {% endif %}
     </div>
 </div>

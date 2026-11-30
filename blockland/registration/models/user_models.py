@@ -119,7 +119,15 @@ class User(AbstractUser):
         """Assign a Ganache test wallet to the user with fallback options"""
         if self.blockchain_address and self.encrypted_private_key:
             return False  # Already has a wallet
-            
+
+        if not getattr(settings, 'BLOCKCHAIN_IS_LOCAL', True):
+            # Public network: the test keys below are public knowledge, so
+            # every user gets a fresh random wallet instead.
+            created = self._create_fallback_wallet()
+            if created:
+                self._auto_fund_account()
+            return created
+
         # Extended Ganache private keys - add more as needed
         ganache_private_keys = [
             # Your original 10 wallets
@@ -177,9 +185,10 @@ class User(AbstractUser):
             self.blockchain_address = account.address
             self._encrypt_private_key(account.key.hex())
             
-            print(f"🆕 Created fallback wallet for {self.username}: {account.address}")
-            print(f"⚠ NOTE: This wallet has no ETH and cannot make transactions")
-            print(f"💡 Solution: Fund this address manually in Ganache GUI")
+            print(f"🆕 Created wallet for {self.username}: {account.address}")
+            if getattr(settings, 'BLOCKCHAIN_IS_LOCAL', True):
+                print(f"⚠ NOTE: This wallet has no ETH and cannot make transactions")
+                print(f"💡 Solution: Fund this address manually in Ganache GUI")
             
             return True
             
@@ -187,7 +196,16 @@ class User(AbstractUser):
             print(f"❌ Failed to create fallback wallet: {e}")
             return False
     def _auto_fund_account(self):
-        """Automatically fund new user accounts in development"""
+        """Give a new wallet test ETH (local chain in DEBUG, or a public test network)."""
+        try:
+            from registration.services.blockchain_service import BlockchainService
+            return BlockchainService().fund_user_account(self.blockchain_address)
+        except Exception as e:
+            print(f"❌ Auto-funding failed for {self.username}: {e}")
+            return False
+
+    def _auto_fund_account_legacy(self):
+        """Old local-only funding through an unlocked node account; no longer called."""
         try:
             from registration.services.blockchain_service import BlockchainService
             blockchain = BlockchainService()
@@ -251,8 +269,9 @@ class User(AbstractUser):
         from .utils import get_couchdb_connection
         try:
             db = get_couchdb_connection()
-            if not db:
-                print("CouchDB connection failed")
+            if db is None:
+                if getattr(settings, 'COUCHDB_ENABLED', True):
+                    print("CouchDB connection failed")
                 return False
                 
             user_doc = {
@@ -300,7 +319,7 @@ class User(AbstractUser):
         """Override delete to also remove from CouchDB"""
         from .utils import get_couchdb_connection
         db = get_couchdb_connection()
-        if db and self.couchdb_id:
+        if db is not None and self.couchdb_id:
             try:
                 doc = db[self.couchdb_id]
                 db.delete(doc)

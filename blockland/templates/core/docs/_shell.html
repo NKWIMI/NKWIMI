@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{# Shared shell for the documentation page; each language file fills "docs". #}
+{% block title %}{% block docs_title %}Documentation - Blockland{% endblock %}{% endblock %}
+
+{% block content %}
+<style>
+    .docs-nav { position: sticky; top: 5.5rem; }
+    .docs-nav .list-group-item { border: 0; padding: .35rem 1rem; font-size: .925rem; }
+    .docs-nav .list-group-item.sub { padding-left: 2rem; font-size: .85rem; color: var(--bs-secondary-color); }
+    .docs-nav .list-group-item.active { background: var(--bs-primary-bg-subtle); color: var(--bs-primary-text-emphasis); font-weight: 600; }
+    .docs-section { scroll-margin-top: 5.5rem; }
+    .docs-section h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+    .docs-section h3 { font-size: 1.1rem; margin-top: 1.5rem; }
+    .docs-steps { counter-reset: step; list-style: none; padding-left: 0; }
+    .docs-steps > li { counter-increment: step; position: relative; padding-left: 2.75rem; margin-bottom: 1rem; }
+    .docs-steps > li::before {
+        content: counter(step); position: absolute; left: 0; top: 0;
+        width: 2rem; height: 2rem; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        background: var(--bs-primary); color: #fff; font-weight: 600;
+    }
+    .docs-flow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+    .docs-flow .stage { border: 1px solid var(--bs-border-color); border-radius: .5rem; padding: .5rem .75rem; background: var(--bs-body-bg); }
+    .docs-flow .stage small { display: block; color: var(--bs-secondary-color); }
+    .docs-flow .arrow { color: var(--bs-secondary-color); }
+    .docs-section pre { background: var(--bs-tertiary-bg); padding: 1rem; border-radius: .5rem; overflow-x: auto; }
+    .docs-section table { font-size: .925rem; }
+    @media (max-width: 575.98px) { .docs-flow .arrow { display: none; } .docs-flow .stage { width: 100%; } }
+</style>
+
+{% block docs %}{% endblock %}
+
+<script>
+    // Highlight the sidebar link for the section currently in view.
+    (function () {
+        var links = document.querySelectorAll('#docs-nav a[href^="#"]');
+        if (!links.length || !('IntersectionObserver' in window)) return;
+        var byId = {};
+        links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                links.forEach(function (a) { a.classList.remove('active'); });
+                var link = byId[entry.target.id];
+                if (link) link.classList.add('active');
+            });
+        }, { rootMargin: '-20% 0px -70% 0px' });
+        Object.keys(byId).forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) observer.observe(el);
+        });
+    })();
+</script>
+{% endblock %}

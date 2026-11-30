@@ -7,6 +7,11 @@ import sys
 def main():
     """Run administrative tasks."""
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'blockland.settings')
+    # The code prints emoji; non-UTF-8 Windows consoles (e.g. cp949) would crash on them.
+    os.environ.setdefault('PYTHONIOENCODING', 'utf-8')  # runserver's autoreload child
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, 'reconfigure'):
+            stream.reconfigure(encoding='utf-8', errors='replace')
     try:
         from django.core.management import execute_from_command_line
     except ImportError as exc:
