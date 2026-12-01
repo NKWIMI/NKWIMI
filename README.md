@@ -46,8 +46,10 @@ A web app that grades tomatoes as **fresh or rotten** from a photo and **shows w
 
 - **PyTorch**: fine-tuned a **MobileNetV3** CNN by transfer learning on **1,986 real tomato photos** (Google Colab GPU)
 - **FastAPI** web app: single and batch grading, **Grad-CAM** heatmaps explaining each decision, a "needs review" flag when the model is unsure
+- **Not-a-tomato check**: a general ImageNet model rejects screenshots, logos and documents before grading (all 20 test images rejected, 396 of 397 real tomatoes accepted). Photos unlike the training data are graded but sent to review (**Mahalanobis** distance on the CNN features)
+- **Human review loop**: flagged photos go to a review queue where a person confirms or corrects the grade. The dashboard measures the model against reviewers (agreement, confusion table), and the corrected photos export as a ready-to-train dataset
 - Inspection history in **SQLite** with CSV export, and a quality dashboard
-- Packaged with **Docker**; automated tests with **pytest**
+- 38 automated tests with **pytest** on every push (**GitHub Actions**); deployed with **Docker** on Render
 - 🌐 [Live demo](https://tomatograde.onrender.com) (the first visit can take up to a minute to start) · 💻 [Source code](https://github.com/NKWIMI/tomatograde)
 
 #### ⛓️ [BlockLand](https://github.com/NKWIMI/NKWIMI/tree/main/blockland) — Blockchain-Based Land Registration System
