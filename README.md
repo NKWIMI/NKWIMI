@@ -48,6 +48,7 @@ A web app that grades tomatoes as **fresh or rotten** from a photo and **shows w
 - **FastAPI** web app: single and batch grading, **Grad-CAM** heatmaps explaining each decision, a "needs review" flag when the model is unsure
 - Inspection history in **SQLite** with CSV export, and a quality dashboard
 - Packaged with **Docker**; automated tests with **pytest**
+- 🌐 [Live demo](https://tomatograde.onrender.com) (the first visit can take up to a minute to start) · 💻 [Source code](https://github.com/NKWIMI/tomatograde)
 
 #### ⛓️ [BlockLand](https://github.com/NKWIMI/NKWIMI/tree/main/blockland) — Blockchain-Based Land Registration System
 *Master's thesis · Hanyang University ERICA · 2025–2026 · built alone*
