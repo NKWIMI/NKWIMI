@@ -52,6 +52,18 @@ A web app that grades tomatoes as **fresh or rotten** from a photo and **shows w
 - 38 automated tests with **pytest** on every push (**GitHub Actions**); deployed with **Docker** on Render
 - 🌐 [Live demo](https://tomatograde.onrender.com) (the first visit can take up to a minute to start) · 💻 [Source code](https://github.com/NKWIMI/tomatograde)
 
+#### 🏗️ [ModuMat](https://github.com/NKWIMI/modumat) — Explainable AI material recommendation for modular construction
+*Research prototype · based on my PhD research plan · 2026*
+
+A web app that helps off-site (modular) construction teams **choose the material system for each part of a module** (walls, floors, roofs, structural frame) and **explains why**, with every number traceable.
+
+- **Multi-agent design**: five specialist agents (cost, sustainability, structural, compliance & durability, supply chain) evaluate 17 factory-built systems and veto what they cannot accept. A coordinator ranks the rest with **weighted multi-criteria scoring**, marks the **Pareto front**, shows how much each agent concedes, and tests whether the winner survives changes in priorities
+- Metrics derived from each system's layers (mass, **embodied carbon A1–A3**, biogenic carbon, cost, **U-value**) for 4 regions: South Korea, DR Congo, Europe and North America
+- Optional **Claude API** agents: a reasoning agent explains the decision, and a **number checker** flags any figure that is not in the data; a **vision agent** reads requirements from uploaded drawings and spec sheets, validating every value and quoting its source
+- **FastAPI** + **Pydantic** backend; plain HTML/JavaScript front end with image upload and a **printable A4 report** (executive summary, trade-offs, sign-off block)
+- 57 automated tests with **pytest**, including live end-to-end tests against the running server, on every push (**GitHub Actions**); deployed with **Docker** on Render behind a sign-in page
+- 🌐 [Live demo](https://modumat.onrender.com) (access on request; the first visit can take up to a minute to start) · 💻 [Source code](https://github.com/NKWIMI/modumat)
+
 #### ⛓️ [BlockLand](https://github.com/NKWIMI/NKWIMI/tree/main/blockland) — Blockchain-Based Land Registration System
 *Master's thesis · Hanyang University ERICA · 2025–2026 · built alone*
 
