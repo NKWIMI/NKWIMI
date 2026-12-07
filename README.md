@@ -66,6 +66,17 @@ A web application that keeps land records **transparent and tamper-resistant**, 
 - 53 automated tests
 - 🌐 [Live demo](https://blockland-y7xe.onrender.com) (Sepolia test network; the first visit can take up to a minute to start) · 📘 [Setup guide](https://github.com/NKWIMI/NKWIMI/blob/main/blockland/SETUP.md) · ☁️ [Hosting guide](https://github.com/NKWIMI/NKWIMI/blob/main/blockland/HOSTING.md)
 
+#### 💬 Lisolo — Messaging app for the DR Congo (in development)
+*Mobile & backend project · 2026 · private repository for now*
+
+A messaging app in the spirit of WhatsApp, WeChat and KakaoTalk, designed for how people in the DR Congo communicate. *Lisolo* means "conversation" in Lingala.
+
+- **Node.js / Express + Socket.IO** backend for real-time messaging (send, delivered, read, typing), with **PostgreSQL** and **Redis**, run locally with **Docker Compose**
+- **Phone-number sign-up** with one-time SMS codes and **JWT** tokens, built for DRC numbers (+243)
+- **Flutter** app (Android first) with an **offline queue** and automatic retry, so messages survive weak networks
+- Duplicate-safe delivery (each message carries a client ID) and automated tests with Node's built-in test runner
+- Planned: French, Lingala, Swahili, Kikongo and Tshiluba; groups, voice notes, calls and mobile-money payments (M-Pesa, Orange Money, Airtel Money)
+
 ---
 
 ### 🛠️ Tech stack
