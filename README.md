@@ -67,15 +67,25 @@ A web application that keeps land records **transparent and tamper-resistant**, 
 - 🌐 [Live demo](https://blockland-y7xe.onrender.com) (Sepolia test network; the first visit can take up to a minute to start) · 📘 [Setup guide](https://github.com/NKWIMI/NKWIMI/blob/main/blockland/SETUP.md) · ☁️ [Hosting guide](https://github.com/NKWIMI/NKWIMI/blob/main/blockland/HOSTING.md)
 
 #### 💬 Lisolo — Messaging app for the DR Congo (in development)
-*Mobile & backend project · 2026 · private repository for now*
+*Mobile & backend project · 2026 · private repository until the first public test*
 
-A messaging app in the spirit of WhatsApp, WeChat and KakaoTalk, designed for how people in the DR Congo communicate. *Lisolo* means "conversation" in Lingala.
+A messaging app in the spirit of WhatsApp, WeChat and KakaoTalk, designed for how people in the DR Congo communicate: phone-number sign-up, weak networks, low data and local languages. *Lisolo* means "conversation" in Lingala.
 
-- **Node.js / Express + Socket.IO** backend for real-time messaging (send, delivered, read, typing), with **PostgreSQL** and **Redis**, run locally with **Docker Compose**
-- **Phone-number sign-up** with one-time SMS codes and **JWT** tokens, built for DRC numbers (+243)
-- **Flutter** app (Android first) with an **offline queue** and automatic retry, so messages survive weak networks
-- Duplicate-safe delivery (each message carries a client ID) and automated tests with Node's built-in test runner
-- Planned: French, Lingala, Swahili, Kikongo and Tshiluba; groups, voice notes, calls and mobile-money payments (M-Pesa, Orange Money, Airtel Money)
+**Technologies:** Node.js 20 · Express · Socket.IO · PostgreSQL · Redis · JWT · Docker Compose · Flutter / Dart (http, socket_io_client, shared_preferences, uuid)
+
+**✅ Done so far**
+- Project structure, roadmap and architecture documents
+- **Backend API**: phone sign-in with one-time codes (printed in the terminal during development) and **JWT** tokens, built for DRC numbers (+243); REST endpoints for conversations and messages
+- **Real-time messaging** with Socket.IO (new message, delivered, read, typing) and a **PostgreSQL** schema with duplicate-safe messages (each message carries a client ID)
+- **Flutter app** skeleton (Android first): login, conversation list and chat screens, with an **offline queue** that resends messages when the network comes back
+- Local setup with **Docker Compose** and a first automated test with Node's built-in test runner
+
+**🔜 Before going public**
+- Test the full sign-in → chat flow end to end and add more automated tests
+- Connect a real SMS provider for codes (e.g. Africa's Talking or Twilio) and add user profiles (name, photo)
+- French and Lingala interface, then Swahili, Kikongo, Tshiluba and English
+- Push notifications (Firebase), compressed photos, voice notes and group chats
+- Security review, privacy policy and terms (DRC personal-data law), name check, hosting, and a first test with 10–20 users
 
 ---
 
