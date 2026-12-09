@@ -49,7 +49,7 @@ A web app that grades tomatoes as **fresh or rotten** from a photo and **shows w
 - **Not-a-tomato check**: a general ImageNet model rejects screenshots, logos and documents before grading (all 20 test images rejected, 396 of 397 real tomatoes accepted). Photos unlike the training data are graded but sent to review (**Mahalanobis** distance on the CNN features)
 - **Human review loop**: flagged photos go to a review queue where a person confirms or corrects the grade. The dashboard measures the model against reviewers (agreement, confusion table), and the corrected photos export as a ready-to-train dataset
 - Inspection history in **SQLite** with CSV export, and a quality dashboard
-- 38 automated tests with **pytest** on every push (**GitHub Actions**); deployed with **Docker** on Render
+- 40 automated tests with **pytest** on every push (**GitHub Actions**); deployed with **Docker** on Render
 - 🌐 [Live demo](https://tomatograde.onrender.com) (the first visit can take up to a minute to start) · 💻 [Source code](https://github.com/NKWIMI/tomatograde)
 
 #### 🏗️ [ModuMat](https://github.com/NKWIMI/modumat) — Explainable AI material recommendation for modular construction
@@ -61,8 +61,19 @@ A web app that helps off-site (modular) construction teams **choose the material
 - Metrics derived from each system's layers (mass, **embodied carbon A1–A3**, biogenic carbon, cost, **U-value**) for 4 regions: South Korea, DR Congo, Europe and North America
 - Optional **Claude API** agents: a reasoning agent explains the decision, and a **number checker** flags any figure that is not in the data; a **vision agent** reads requirements from uploaded drawings and spec sheets, validating every value and quoting its source
 - **FastAPI** + **Pydantic** backend; plain HTML/JavaScript front end with image upload and a **printable A4 report** (executive summary, trade-offs, sign-off block)
-- 57 automated tests with **pytest**, including live end-to-end tests against the running server, on every push (**GitHub Actions**); deployed with **Docker** on Render behind a sign-in page
+- 60 automated tests with **pytest**, including live end-to-end tests against the running server, on every push (**GitHub Actions**); deployed with **Docker** on Render behind a sign-in page
 - 🌐 [Live demo](https://modumat.onrender.com) (access on request; the first visit can take up to a minute to start) · 💻 [Source code](https://github.com/NKWIMI/modumat)
+
+#### 🎥 MoveSight — Live video activity recognition and movement prediction
+*Computer vision project · 2026 · private repository*
+
+A **Django** web app that watches live video (browser webcam, IP/RTSP, USB cameras or files), follows every person, says what each one is doing (standing, walking, running, cycling, sitting, lying down, a possible fall) with **the reason for each label**, and predicts where they will be over the next two seconds.
+
+- **YOLO11 pose** (17 keypoints per person) plus **YOLO11** object detection for bicycles and motorcycles, on **PyTorch**; video input with **OpenCV**
+- **Kalman filter** tracking with **Hungarian matching** (SciPy) keeps a stable ID per person; forecasts at 0.5–2 s drawn with uncertainty circles
+- Explainable activity rules from speed, step rate and body angles; events log and possible-fall alerts
+- **Benchmarked on public datasets** with the same pipeline as a live camera: 21 of 30 indoor falls flagged (UR Fall Detection), 84% of frames agree on lying vs upright; weaker on HMDB51 film footage, the baseline a learned classifier should beat
+- 45 automated tests (**pytest** + Django) on synthetic people with a fake detector, on every push (**GitHub Actions**)
 
 #### ⛓️ [BlockLand](https://github.com/NKWIMI/NKWIMI/tree/main/blockland) — Blockchain-Based Land Registration System
 *Master's thesis · Hanyang University ERICA · 2025–2026 · built alone*
@@ -90,10 +101,11 @@ A messaging app in the spirit of WhatsApp, WeChat and KakaoTalk, designed for ho
 - **Backend API**: phone sign-in with one-time codes (printed in the terminal during development) and **JWT** tokens, built for DRC numbers (+243); REST endpoints for conversations and messages
 - **Real-time messaging** with Socket.IO (new message, delivered, read, typing) and a **PostgreSQL** schema with duplicate-safe messages (each message carries a client ID)
 - **Flutter app** skeleton (Android first): login, conversation list and chat screens, with an **offline queue** that resends messages when the network comes back
-- Local setup with **Docker Compose** and a first automated test with Node's built-in test runner
+- Local setup with **Docker Compose**
+- **End-to-end tests** of the full sign-in → chat flow against a real PostgreSQL (embedded) and Socket.IO: one-time codes, lockout after 5 wrong codes, real-time delivery, duplicate-safe retries and access control, on every push (**GitHub Actions**)
 
 **🔜 Before going public**
-- Test the full sign-in → chat flow end to end and add more automated tests
+- Tests for the Flutter app (offline queue, screens)
 - Connect a real SMS provider for codes (e.g. Africa's Talking or Twilio) and add user profiles (name, photo)
 - French and Lingala interface, then Swahili, Kikongo, Tshiluba and English
 - Push notifications (Firebase), compressed photos, voice notes and group chats
