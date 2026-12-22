@@ -75,6 +75,19 @@ A **Django** web app that watches live video (browser webcam, IP/RTSP, USB camer
 - **Benchmarked on public datasets** with the same pipeline as a live camera: 21 of 30 indoor falls flagged (UR Fall Detection), 84% of frames agree on lying vs upright; weaker on HMDB51 film footage, the baseline a learned classifier should beat
 - 45 automated tests (**pytest** + Django) on synthetic people with a fake detector, on every push (**GitHub Actions**)
 
+#### 📞 [AegisPulse Global](https://github.com/NKWIMI/aegispulse-global-overview) — AI command center for customer calls, emails and visits
+*AI / speech & mobile project · 2026 · private repository*
+
+A **Django** web app that **captures every customer call automatically**, turns it into text, fills in who called and what they need, and lets a team of AI agents decide the next step, in **English, Korean and French**.
+
+- **Native Android app (Kotlin)**, about 60 KB with no third-party libraries: after each call it sends the Samsung call recording with the number and contact from the call log. **WhatsApp and KakaoTalk** calls, which cannot be recorded, are detected from their notifications and the phone asks for a 30-second voice summary. Phones pair by **QR code** with a per-phone key (stored as a SHA-256 hash) and show a live status light
+- **Browser Call Listener**: energy-based voice detection with an adaptive noise floor starts recording when a conversation begins and stops after a period of silence, then uploads the call
+- **Speech-to-text on our own server** with **Whisper** (faster-whisper, CPU int8), language detection limited to Korean, English and French; extracts caller name, company and phone number, including **Korean numbers spoken in words**
+- **Multi-agent pipeline**: collector, classifier, sentiment & urgency, advisor and follow-up scheduler. Each case gets a domain, urgency, UN SDG, recommended action and scheduled follow-ups; optional **Claude API** enrichment
+- Executive dashboard (**Chart.js**), printable management report, business-rescue diagnostics and a multilingual ad studio. All AI output is stored in all three languages
+- 32 automated tests (Django); tested end to end on an Android emulator and in live use on a Samsung Galaxy; deployed on **Render** (Gunicorn, persistent disk) behind a sign-in page
+- 🌐 [Project overview & screenshots](https://github.com/NKWIMI/aegispulse-global-overview) · [Live app](https://aegispulse-global.onrender.com) (access on request)
+
 #### ⛓️ [BlockLand](https://blockland-y7xe.onrender.com) — Blockchain-Based Land Registration System
 *Master's thesis · Hanyang University ERICA · 2025–2026 · built alone · private repository*
 
