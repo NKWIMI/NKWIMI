@@ -75,7 +75,7 @@ A **Django** web app that watches live video (browser webcam, IP/RTSP, USB camer
 - **Benchmarked on public datasets** with the same pipeline as a live camera: 21 of 30 indoor falls flagged (UR Fall Detection), 84% of frames agree on lying vs upright; weaker on HMDB51 film footage, the baseline a learned classifier should beat
 - 45 automated tests (**pytest** + Django) on synthetic people with a fake detector, on every push (**GitHub Actions**)
 
-#### 📞 [AegisPulse Global](https://github.com/NKWIMI/aegispulse-global-overview) — AI command center for customer calls, emails and visits
+#### 📞 [AegisPulse Global](https://aegispulse-global.onrender.com) — AI command center for customer calls, emails and visits
 *AI / speech & mobile project · 2026 · private repository*
 
 A **Django** web app that **captures every customer call automatically**, turns it into text, fills in who called and what they need, and lets a team of AI agents decide the next step, in **English, Korean and French**.
@@ -86,7 +86,7 @@ A **Django** web app that **captures every customer call automatically**, turns 
 - **Multi-agent pipeline**: collector, classifier, sentiment & urgency, advisor and follow-up scheduler. Each case gets a domain, urgency, UN SDG, recommended action and scheduled follow-ups; optional **Claude API** enrichment
 - Executive dashboard (**Chart.js**), printable management report, business-rescue diagnostics and a multilingual ad studio. All AI output is stored in all three languages
 - 32 automated tests (Django); tested end to end on an Android emulator and in live use on a Samsung Galaxy; deployed on **Render** (Gunicorn, persistent disk) behind a sign-in page
-- 🌐 [Project overview & screenshots](https://github.com/NKWIMI/aegispulse-global-overview) · [Live app](https://aegispulse-global.onrender.com) (access on request)
+- 🌐 [Live demo](https://aegispulse-global.onrender.com) (access on request)
 
 #### ⛓️ [BlockLand](https://blockland-y7xe.onrender.com) — Blockchain-Based Land Registration System
 *Master's thesis · Hanyang University ERICA · 2025–2026 · built alone · private repository*
