@@ -80,12 +80,14 @@ A **Django** web app that watches live video (browser webcam, IP/RTSP, USB camer
 
 A **Django** web app that **captures every customer call automatically**, turns it into text, fills in who called and what they need, and lets a team of AI agents decide the next step, in **English, Korean and French**.
 
-- **Native Android app (Kotlin)**, about 60 KB with no third-party libraries: after each call it sends the Samsung call recording with the number and contact from the call log. **WhatsApp and KakaoTalk** calls, which cannot be recorded, are detected from their notifications and the phone asks for a 30-second voice summary. Phones pair by **QR code** with a per-phone key (stored as a SHA-256 hash) and show a live status light
+- **Multi-company**: each partner company signs in with its own CEO and secretary accounts and sees only its own data (secretaries cannot delete); a platform super admin oversees all companies
+- **Installable on phones and laptops (PWA)**: works offline, saves new records and call recordings on the device and syncs them automatically when the connection returns
+- **Native Android app (Kotlin)**, about 65 KB with no third-party libraries: the full app plus automatic call capture. After each call it sends the Samsung call recording with the number and contact from the call log. **WhatsApp and KakaoTalk** calls, which cannot be recorded, are detected from their notifications and the phone asks for a 30-second voice summary. Phones pair by **QR code** with a per-phone key (stored as a SHA-256 hash) and show a live status light
 - **Browser Call Listener**: energy-based voice detection with an adaptive noise floor starts recording when a conversation begins and stops after a period of silence, then uploads the call
 - **Speech-to-text on our own server** with **Whisper** (faster-whisper, CPU int8), language detection limited to Korean, English and French; extracts caller name, company and phone number, including **Korean numbers spoken in words**
 - **Multi-agent pipeline**: collector, classifier, sentiment & urgency, advisor and follow-up scheduler. Each case gets a domain, urgency, UN SDG, recommended action and scheduled follow-ups; optional **Claude API** enrichment
 - Executive dashboard (**Chart.js**), printable management report, business-rescue diagnostics and a multilingual ad studio. All AI output is stored in all three languages
-- 32 automated tests (Django); tested end to end on an Android emulator and in live use on a Samsung Galaxy; deployed on **Render** (Gunicorn, persistent disk) behind a sign-in page
+- 44 automated tests (Django); tested end to end on an Android emulator and in live use on a Samsung Galaxy; deployed on **Render** (Gunicorn, persistent disk) behind a sign-in page
 - 🌐 [Live demo](https://aegispulse-global.onrender.com) (access on request)
 
 #### ⛓️ [BlockLand](https://blockland-y7xe.onrender.com) — Blockchain-Based Land Registration System
