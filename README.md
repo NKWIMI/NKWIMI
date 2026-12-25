@@ -78,16 +78,18 @@ A **Django** web app that watches live video (browser webcam, IP/RTSP, USB camer
 #### 📞 [AegisPulse Global](https://aegispulse-global.onrender.com) — AI command center for customer calls, emails and visits
 *AI / speech & mobile project · 2026 · private repository*
 
-A **Django** web app that **captures every customer call automatically**, turns it into text, fills in who called and what they need, and lets a team of AI agents decide the next step, in **English, Korean and French**.
+A **Django** web app that **captures every customer call and business email automatically**, turns it into text, fills in who contacted the company and what they need, and lets a team of AI agents decide the next step, in **English, Korean and French**.
 
-- **Multi-company**: each partner company signs in with its own CEO and secretary accounts and sees only its own data (secretaries cannot delete); a platform super admin oversees all companies
-- **Installable on phones and laptops (PWA)**: works offline, saves new records and call recordings on the device and syncs them automatically when the connection returns
-- **Native Android app (Kotlin)**, about 65 KB with no third-party libraries: the full app plus automatic call capture. After each call it sends the Samsung call recording with the number and contact from the call log. **WhatsApp and KakaoTalk** calls, which cannot be recorded, are detected from their notifications and the phone asks for a 30-second voice summary. Phones pair by **QR code** with a per-phone key (stored as a SHA-256 hash) and show a live status light
+- **Multi-company**: each partner company signs in with its own CEO and secretary accounts and sees only its own data (secretaries cannot delete, deletions go to a recycle bin); a platform super admin oversees all companies
+- **Automatic email capture (IMAP)**: the CEO links the company mailbox once; a background worker reads new emails every minute (read-only, nothing marked as read), turns each one into an Inbox case and matches it to the right partner company. Mailbox passwords are encrypted (Fernet), and only public mail servers on ports 993/143 are allowed
+- **Native Android app (Kotlin)**, about 75 KB with no third-party libraries: the full app plus automatic call capture and in-app updates. After each call it sends the Samsung call recording with the number and contact from the call log. **WhatsApp and KakaoTalk** calls, which cannot be recorded, are detected from their notifications and the phone asks for a 30-second voice summary; staff can mark any call as personal so it is never sent. Phones connect when staff sign in, with a per-phone key stored as a SHA-256 hash, and show a live status light
+- **Installable on laptops and iPhones (PWA)**: works offline, saves new records and call recordings on the device and syncs them when the connection returns; iPhones are guided to *Add to Home Screen* instead of the Android file
 - **Browser Call Listener**: energy-based voice detection with an adaptive noise floor starts recording when a conversation begins and stops after a period of silence, then uploads the call
 - **Speech-to-text on our own server** with **Whisper** (faster-whisper, CPU int8), language detection limited to Korean, English and French; extracts caller name, company and phone number, including **Korean numbers spoken in words**
-- **Multi-agent pipeline**: collector, classifier, sentiment & urgency, advisor and follow-up scheduler. Each case gets a domain, urgency, UN SDG, recommended action and scheduled follow-ups; optional **Claude API** enrichment
-- Executive dashboard (**Chart.js**), printable management report, business-rescue diagnostics and a multilingual ad studio. All AI output is stored in all three languages
-- 44 automated tests (Django); tested end to end on an Android emulator and in live use on a Samsung Galaxy; deployed on **Render** (Gunicorn, persistent disk) behind a sign-in page
+- **Multi-agent pipeline**: collector, classifier, sentiment & urgency, advisor and follow-up scheduler. Each case gets a domain, type, urgency, customer mood, recommended action and scheduled follow-ups; optional **Claude API** enrichment
+- Executive dashboard (**Chart.js**) with background video, a print-ready **executive brief** (A4 PDF), business-rescue diagnostics with a 0–100 failure-risk score and a multilingual ad studio. All AI output is stored in all three languages
+- Built-in **user manual** in English, Korean and French with screenshots and downloadable PDFs
+- 74 automated tests (Django); tested end to end on an Android emulator and in live use on Samsung Galaxy phones; deployed on **Render** (Gunicorn, persistent disk) behind a sign-in page
 - 🌐 [Live demo](https://aegispulse-global.onrender.com) (access on request)
 
 #### ⛓️ [BlockLand](https://blockland-y7xe.onrender.com) — Blockchain-Based Land Registration System
