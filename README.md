@@ -87,9 +87,17 @@ A **Django** web app that **captures every customer call and business email auto
 - **Browser Call Listener**: energy-based voice detection with an adaptive noise floor starts recording when a conversation begins and stops after a period of silence, then uploads the call
 - **Speech-to-text on our own server** with **Whisper** (faster-whisper, CPU int8), language detection limited to Korean, English and French; extracts caller name, company and phone number, including **Korean numbers spoken in words**
 - **Multi-agent pipeline**: collector, classifier, sentiment & urgency, advisor and follow-up scheduler. Each case gets a domain, type, urgency, customer mood, recommended action and scheduled follow-ups; optional **Claude API** enrichment
+- **Explainable AI (XAI)**: every case shows *why* the AI chose its summary, urgency and next steps. The explanations are **glass-box by design** (the decisions come from transparent rules, so the explanation is the actual reasoning, not an approximation like LIME or SHAP):
+  - **evidence attribution**: the exact words behind each decision (topic, type, mood, urgency) are recorded and **highlighted in the transcript**, with a per-topic score chart and the runner-up topic
+  - **rule tracing**: each urgency rule that fired is listed (e.g. *complaint → at least Medium*, *two urgent words → Critical*), plus the reply deadline it sets
+  - **counterfactual explanations**: what would change the urgency (e.g. *it would become High if the customer used an urgent word*)
+  - **extractive-summary rationale**: why each sentence was kept (business words, a request, a date or an amount) and how many were dropped as small talk
+  - **step-by-step plan justification**: the reason for each recommended next step (apology because it is a complaint, phone because the customer called, billing steps because of the words *invoice*, *refund*)
+  - **speech-recognition confidence**: per-segment confidence from Whisper's average log-probability (exp(avg_logprob)) marks badly heard parts in red, click to replay; language-detection probabilities are shown
+  - an overall **high / medium / low confidence** badge with its reasons; when the Claude API writes the text, the page says so and keeps the rule-based evidence for checking
 - Executive dashboard (**Chart.js**) with background video, a print-ready **executive brief** (A4 PDF), business-rescue diagnostics with a 0–100 failure-risk score and a multilingual ad studio. All AI output is stored in all three languages
 - Built-in **user manual** in English, Korean and French with screenshots and downloadable PDFs
-- 74 automated tests (Django); tested end to end on an Android emulator and in live use on Samsung Galaxy phones; deployed on **Render** (Gunicorn, persistent disk) behind a sign-in page
+- 79 automated tests (Django); tested end to end on an Android emulator and in live use on Samsung Galaxy phones; deployed on **Render** (Gunicorn, persistent disk) behind a sign-in page
 - 🌐 [Live demo](https://aegispulse-global.onrender.com) (access on request)
 
 #### ⛓️ [BlockLand](https://blockland-y7xe.onrender.com) — Blockchain-Based Land Registration System
