@@ -58,10 +58,13 @@ A web app that grades tomatoes as **fresh or rotten** from a photo and **shows w
 A web app that helps off-site (modular) construction teams **choose the material system for each part of a module** (walls, floors, roofs, structural frame) and **explains why**, with every number traceable.
 
 - **Multi-agent design**: five specialist agents (cost, sustainability, structural, compliance & durability, supply chain) evaluate 17 factory-built systems and veto what they cannot accept. A coordinator ranks the rest with **weighted multi-criteria scoring**, marks the **Pareto front**, shows how much each agent concedes, and tests whether the winner survives changes in priorities
+- **Agents that talk to each other and to the user**: after each run, agents defend their favourite system, propose compromises and object with their own figures before the coordinator concludes. The user can also question a single agent, for example *what would make you accept W4?* → *raise the module mass limit to at least 20.4 t*. Rule-based, so every figure comes from the calculations
+- **Built-in assistant** that fills in the form from a plain description (*"floor in Kinshasa, 60 min fire, low carbon"*) and explains the result
+- **Korean steel carbon data** taken from Korean manufacturers' published environmental declarations (**EPDs**); the other values are indicative
 - Metrics derived from each system's layers (mass, **embodied carbon A1–A3**, biogenic carbon, cost, **U-value**) for 4 regions: South Korea, DR Congo, Europe and North America
 - Optional **Claude API** agents: a reasoning agent explains the decision, and a **number checker** flags any figure that is not in the data; a **vision agent** reads requirements from uploaded drawings and spec sheets, validating every value and quoting its source
 - **FastAPI** + **Pydantic** backend; plain HTML/JavaScript front end with image upload and a **printable A4 report** (executive summary, trade-offs, sign-off block); interface in **English, French and Korean**
-- 67 automated tests with **pytest**, including live end-to-end tests against the running server, on every push (**GitHub Actions**); deployed with **Docker** on Render behind a sign-in page
+- 95 automated tests with **pytest**, including live end-to-end tests against the running server, on every push (**GitHub Actions**); deployed with **Docker** on Render behind a sign-in page
 - 🌐 [Live demo](https://modumat.onrender.com) (access on request; the first visit can take up to a minute to start)
 
 #### 🎥 MoveSight — Live video activity recognition and movement prediction
@@ -95,9 +98,11 @@ A **Django** web app that **captures every customer call and business email auto
   - **step-by-step plan justification**: the reason for each recommended next step (apology because it is a complaint, phone because the customer called, billing steps because of the words *invoice*, *refund*)
   - **speech-recognition confidence**: per-segment confidence from Whisper's average log-probability (exp(avg_logprob)) marks badly heard parts in red, click to replay; language-detection probabilities are shown
   - an overall **high / medium / low confidence** badge with its reasons; when the Claude API writes the text, the page says so and keeps the rule-based evidence for checking
+- **Ask AI**: staff ask about cases, follow-ups and partners by text or voice on every page; answers are read-only and limited to their own company
+- **Measured AI accuracy**: staff confirm or correct the AI's answers, and an **Explainable Boosting Machine (EBM)** learns urgency from those checks. It only advises until it has enough checked cases and beats the current rules
 - Executive dashboard (**Chart.js**) with background video, a print-ready **executive brief** (A4 PDF), business-rescue diagnostics with a 0–100 failure-risk score and a multilingual ad studio. All AI output is stored in all three languages
 - Built-in **user manual** in English, Korean and French with screenshots and downloadable PDFs
-- 79 automated tests (Django); tested end to end on an Android emulator and in live use on Samsung Galaxy phones; deployed on **Render** (Gunicorn, persistent disk) behind a sign-in page
+- 117 automated tests (Django); tested end to end on an Android emulator and in live use on Samsung Galaxy phones; deployed on **Render** (Gunicorn, persistent disk) behind a sign-in page
 - 🌐 [Live demo](https://aegispulse-global.onrender.com) (access on request)
 
 #### ⛓️ [BlockLand](https://blockland-y7xe.onrender.com) — Blockchain-Based Land Registration System
@@ -111,7 +116,8 @@ A web application that keeps land records **transparent and tamper-resistant**, 
 - Hosted for free on **Render**, with **PostgreSQL** on **Neon**; each user gets their own wallet, funded automatically with test ETH
 - Available in 5 languages: English, French, Korean, Chinese and Swahili
 - Documents on **IPFS** (Pinata) with file hashes recorded on-chain; metadata copy in **CouchDB**; AI-assisted document checks (**OpenCV**, Tesseract OCR)
-- 53 automated tests
+- **Built-in assistant** in all 5 languages that answers questions about the app and links to the right page
+- 159 automated tests (142 for the web app, 17 for the smart contract) on every push (**GitHub Actions**)
 - 🌐 [Live demo](https://blockland-y7xe.onrender.com) (Sepolia test network; the first visit can take up to a minute to start)
 
 #### 💬 Lisolo — Messaging app for the DR Congo (in development)
